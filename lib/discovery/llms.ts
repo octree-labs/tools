@@ -22,7 +22,7 @@ const SUMMARY =
 
 const OCTREE_ABOUT = [
   "Octree (https://www.useoctree.com) is an AI-powered, browser-based LaTeX editor at https://app.useoctree.com: write or import a project, let the AI propose edits you accept or reject, and compile to PDF with TeX Live. Templates and most tools have an \"Open in Octree\" button that continues in the editor.",
-  "Octree pricing: Free ($0, 5 AI edits a day); Pro $9.99/month, $79/year or $29 for a 4-month semester pass, with lower regional prices (about 40% or 60% off) in many countries. Details: https://www.useoctree.com/learn/what-is-octree",
+  "The Octree editor is separate from these free browser tools. New accounts may need to choose a paid plan during onboarding before accessing the editor. Current pricing and plan limits: https://www.useoctree.com/learn/what-is-octree",
 ];
 
 const localeNote = `Pages exist in ${LOCALES.length} languages (${LOCALES.join(", ")}); English URLs are listed here, and localized versions live under /<locale>/ with hreflang alternates (for example ${TOOLS}/fr/tools/math-to-latex).`;
@@ -36,7 +36,7 @@ const crossSite = [
   link("What is Octree?", `${WWW}/learn/what-is-octree`, "What the editor does, pricing and current limits."),
   link("Octree vs Overleaf", `${WWW}/learn/octree-vs-overleaf`, "Honest comparison, including where Overleaf is better."),
   link("Best AI LaTeX editors (2026)", `${WWW}/learn/best-ai-latex-editors`, "Octree, Overleaf AI, Bibby, OpenAI Prism and local options."),
-  link("Octree editor", APP, "Sign in or sign up free to edit and compile LaTeX with AI."),
+  link("Octree editor", APP, "Sign in to edit and compile LaTeX with AI; editor access is subject to onboarding and plan requirements."),
   link("Developer documentation", `${WWW}/developers`, "Hosted LaTeX compile REST API and MCP server for AI agents, separate from these browser tools."),
 ];
 
