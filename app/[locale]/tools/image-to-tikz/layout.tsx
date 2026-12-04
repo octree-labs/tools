@@ -46,6 +46,7 @@ const defaultMetadata: Metadata = {
     'tikz examples',
   ],
   openGraph: {
+    url: 'https://tools.useoctree.com/tools/image-to-tikz',
     title: 'Image to TikZ Converter - Upload Any Diagram, Get Editable LaTeX',
     description:
       'Turn screenshots & diagrams into editable TikZ code in seconds. AI converts flowcharts, graphs & sketches to clean LaTeX.',
