@@ -99,7 +99,7 @@ export default function CitationGeneratorSeoContent({ locale }: { locale?: strin
             volume, pages, publisher and DOI.
           </p>
           <p>
-            An AI model (OpenAI gpt-4o-mini) writes the entries from the text you paste. It does
+            An AI model (OpenAI gpt-5.4-nano) writes the entries from the text you paste. It does
             not query Crossref, PubMed or a library catalogue, so a bare DOI or URL is not
             enough for a reliable result: include the title and authors and check the output
             against the source. The tool is free, needs no account, and exports a

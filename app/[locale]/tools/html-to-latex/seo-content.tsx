@@ -68,7 +68,7 @@ const faq: FaqJsonLdItem[] = [
   {
     question: "Is the HTML to LaTeX converter free?",
     answer:
-      "Yes, it is free and needs no account. The conversion uses an AI model (OpenAI gpt-4o-mini), so proofread the output, especially tables with merged cells.",
+      "Yes, it is free and needs no account. The conversion uses an AI model (OpenAI gpt-5.4-nano), so proofread the output, especially tables with merged cells.",
   },
 ];
 
@@ -82,7 +82,7 @@ export default function HtmlToLatexSeoContent({ locale }: { locale?: string }) {
         <>
           <p>
             This HTML to LaTeX converter turns web markup into a complete, compilable LaTeX
-            document. Paste HTML into the editor and an AI model (OpenAI gpt-4o-mini) maps each
+            document. Paste HTML into the editor and an AI model (OpenAI gpt-5.4-nano) maps each
             element to its LaTeX equivalent: <Cmd>{"<h1>"}</Cmd> to <Cmd>{"<h3>"}</Cmd> headings
             to sections, <Cmd>{"<ul>"}</Cmd> and <Cmd>{"<ol>"}</Cmd> to itemize and enumerate,{" "}
             <Cmd>{"<table>"}</Cmd> to tabular, and <Cmd>{"<strong>"}</Cmd>, <Cmd>{"<em>"}</Cmd>,{" "}

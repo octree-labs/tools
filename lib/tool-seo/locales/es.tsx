@@ -587,7 +587,7 @@ const translations: ToolSeoLocale = {
         <p>
           Este generador de tablas LaTeX convierte un archivo CSV en una tabla LaTeX compuesta.
           Sube un .csv exportado desde Excel, Google Sheets o cualquier hoja de cálculo y un modelo
-          de IA (OpenAI gpt-4o-mini) escribe un documento LaTeX completo alrededor de un entorno{" "}
+          de IA (OpenAI gpt-5.4-nano) escribe un documento LaTeX completo alrededor de un entorno{" "}
           <Cmd>tabular</Cmd>, cargando booktabs para obtener líneas horizontales limpias y
           definiendo la fila de encabezado y la alineación de las columnas. Es la forma más rápida
           de convertir Excel a LaTeX: guarda primero la hoja como CSV, ya que los archivos .xlsx no
@@ -665,7 +665,7 @@ const translations: ToolSeoLocale = {
       {
         question: "¿El conversor de CSV a LaTeX es gratis?",
         answer:
-          "Sí, es gratis y no necesita cuenta. La tabla la escribe un modelo de IA (OpenAI gpt-4o-mini), así que revisa los números y la alineación de las columnas en la vista previa antes de usarla.",
+          "Sí, es gratis y no necesita cuenta. La tabla la escribe un modelo de IA (OpenAI gpt-5.4-nano), así que revisa los números y la alineación de las columnas en la vista previa antes de usarla.",
       },
     ],
     related: (
@@ -842,7 +842,7 @@ const translations: ToolSeoLocale = {
           páginas, editorial y DOI.
         </p>
         <p>
-          Un modelo de IA (OpenAI gpt-4o-mini) escribe las entradas a partir del texto que pegas.
+          Un modelo de IA (OpenAI gpt-5.4-nano) escribe las entradas a partir del texto que pegas.
           No consulta Crossref, PubMed ni el catálogo de ninguna biblioteca, así que un DOI o una
           URL sin más datos no bastan para obtener un resultado fiable: incluye el título y los
           autores, y compara el resultado con la fuente. La herramienta es gratuita, no necesita
@@ -955,7 +955,7 @@ const translations: ToolSeoLocale = {
       <>
         <p>
           Este conversor de HTML a LaTeX transforma marcado web en un documento LaTeX completo y
-          compilable. Pega HTML en el editor y un modelo de IA (OpenAI gpt-4o-mini) traduce cada
+          compilable. Pega HTML en el editor y un modelo de IA (OpenAI gpt-5.4-nano) traduce cada
           elemento a su equivalente en LaTeX: los encabezados <Cmd>{"<h1>"}</Cmd> a{" "}
           <Cmd>{"<h3>"}</Cmd> pasan a secciones, <Cmd>{"<ul>"}</Cmd> y <Cmd>{"<ol>"}</Cmd> a
           itemize y enumerate, <Cmd>{"<table>"}</Cmd> a tabular, y <Cmd>{"<strong>"}</Cmd>,{" "}
@@ -1039,7 +1039,7 @@ const translations: ToolSeoLocale = {
       {
         question: "¿El conversor de HTML a LaTeX es gratis?",
         answer:
-          "Sí, es gratis y no necesita cuenta. La conversión usa un modelo de IA (OpenAI gpt-4o-mini), así que revisa el resultado, sobre todo las tablas con celdas combinadas.",
+          "Sí, es gratis y no necesita cuenta. La conversión usa un modelo de IA (OpenAI gpt-5.4-nano), así que revisa el resultado, sobre todo las tablas con celdas combinadas.",
       },
     ],
     related: (
@@ -1063,7 +1063,7 @@ const translations: ToolSeoLocale = {
         <p>
           Este conversor de LaTeX a Word transforma un documento .tex en un archivo .docx de
           Microsoft Word editable. Funciona en dos pasadas. Primero, un modelo de IA (OpenAI
-          gpt-4o-mini) lee tu LaTeX y lo reescribe como HTML semántico limpio: conserva los
+          gpt-5.4-nano) lee tu LaTeX y lo reescribe como HTML semántico limpio: conserva los
           encabezados <GuideCode>\section</GuideCode>, las listas, las tablas{" "}
           <GuideCode>tabular</GuideCode>, la negrita y la cursiva, los enlaces y las notas al pie,
           y descarta el preámbulo y los comandos de maquetación que no significan nada en Word.
@@ -1285,7 +1285,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
       <>
         <p>
           Este conversor de Markdown a LaTeX transforma texto .md en un documento LaTeX completo y
-          compilable. Un modelo de IA (OpenAI gpt-4o-mini) reescribe los encabezados como
+          compilable. Un modelo de IA (OpenAI gpt-5.4-nano) reescribe los encabezados como
           secciones, la negrita y la cursiva como <Cmd>\textbf</Cmd> y <Cmd>\textit</Cmd>, las
           listas con viñetas y numeradas como itemize y enumerate, las tablas como tabular, los
           bloques de código como listados de código y los enlaces como hipervínculos, y carga
@@ -1367,7 +1367,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
       {
         question: "¿En qué se diferencia de Pandoc?",
         answer:
-          "Pandoc (pandoc notes.md -o notes.tex) es un conversor determinista de línea de comandos que se instala en local. Esta herramienta funciona en el navegador, usa un modelo de IA (OpenAI gpt-4o-mini) para escribir el LaTeX y compila al momento una vista previa en PDF. Revisa el resultado, porque la IA puede reformular o reestructurar el contenido.",
+          "Pandoc (pandoc notes.md -o notes.tex) es un conversor determinista de línea de comandos que se instala en local. Esta herramienta funciona en el navegador, usa un modelo de IA (OpenAI gpt-5.4-nano) para escribir el LaTeX y compila al momento una vista previa en PDF. Revisa el resultado, porque la IA puede reformular o reestructurar el contenido.",
       },
       {
         question: "¿Puedo convertir un archivo .md a .tex?",
@@ -1483,7 +1483,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
       <>
         <p>
           Este conversor de LaTeX a Markdown transforma un documento o fragmento .tex en Markdown
-          limpio y estándar. Un modelo de IA (OpenAI gpt-4o-mini) reescribe las secciones como
+          limpio y estándar. Un modelo de IA (OpenAI gpt-5.4-nano) reescribe las secciones como
           encabezados <Cmd>#</Cmd>, itemize y enumerate como listas, las tablas tabular y booktabs
           como tablas de Markdown, <Cmd>\textbf</Cmd> y <Cmd>\emph</Cmd> como negrita y cursiva,
           los entornos de código como bloques de código delimitados y <Cmd>\href</Cmd> como
@@ -1569,7 +1569,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
       {
         question: "¿Es gratis? ¿Es mejor que Pandoc?",
         answer:
-          "Es gratis y no necesita cuenta. Usa un modelo de IA (OpenAI gpt-4o-mini), que se las arregla con paquetes poco habituales y código desordenado, pero conviene revisar el resultado. Pandoc (pandoc paper.tex -o paper.md) es determinista y mejor para documentos muy largos, pero hay que instalarlo en local.",
+          "Es gratis y no necesita cuenta. Usa un modelo de IA (OpenAI gpt-5.4-nano), que se las arregla con paquetes poco habituales y código desordenado, pero conviene revisar el resultado. Pandoc (pandoc paper.tex -o paper.md) es determinista y mejor para documentos muy largos, pero hay que instalarlo en local.",
       },
     ],
     related: (
@@ -1667,7 +1667,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
         <p>
           Este conversor de MathML a LaTeX transforma marcado MathML en matemáticas LaTeX que
           puedes pegar en un artículo. Pega un elemento <Cmd>{"<math>"}</Cmd> y un modelo de IA
-          (OpenAI gpt-4o-mini) reescribe el árbol como código amsmath: <Cmd>{"<mfrac>"}</Cmd> pasa
+          (OpenAI gpt-5.4-nano) reescribe el árbol como código amsmath: <Cmd>{"<mfrac>"}</Cmd> pasa
           a <Cmd>\frac</Cmd>, <Cmd>{"<msqrt>"}</Cmd> a <Cmd>\sqrt</Cmd>, <Cmd>{"<msup>"}</Cmd> y{" "}
           <Cmd>{"<msub>"}</Cmd> a superíndices y subíndices, y <Cmd>{"<mtable>"}</Cmd> a una matriz
           o a un bloque alineado. Las letras griegas y los operadores escritos como caracteres
@@ -1748,7 +1748,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
       {
         question: "¿El conversor de MathML a LaTeX es gratis?",
         answer:
-          "Sí, es gratis y no necesita cuenta. La conversión usa OpenAI gpt-4o-mini, y la vista previa compila con una distribución completa de TeX Live, así que puedes comprobar la ecuación antes de usarla.",
+          "Sí, es gratis y no necesita cuenta. La conversión usa OpenAI gpt-5.4-nano, y la vista previa compila con una distribución completa de TeX Live, así que puedes comprobar la ecuación antes de usarla.",
       },
     ],
     related: (
@@ -1772,7 +1772,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
           Este conversor transforma código de diagramas Mermaid en TikZ, para que un diagrama de
           flujo esbozado en un archivo Markdown, un README de GitHub o Notion pueda ir a un
           artículo en LaTeX como gráfico vectorial nativo. Pega la definición de Mermaid y un
-          modelo de IA (OpenAI gpt-4o-mini) reescribe cada nodo, etiqueta y flecha como un{" "}
+          modelo de IA (OpenAI gpt-5.4-nano) reescribe cada nodo, etiqueta y flecha como un{" "}
           <Cmd>tikzpicture</Cmd>, con posiciones explícitas para que los nodos no se solapen,
           dentro de un documento standalone o article completo que carga tikz y las bibliotecas
           que necesita.
@@ -1855,7 +1855,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
       {
         question: "¿El conversor de Mermaid a LaTeX es gratis?",
         answer:
-          "Sí, es gratis y no necesita cuenta. La conversión usa OpenAI gpt-4o-mini y devuelve hasta unos 2000 tokens de LaTeX, y la vista previa compila con una distribución completa de TeX Live.",
+          "Sí, es gratis y no necesita cuenta. La conversión usa OpenAI gpt-5.4-nano y devuelve hasta unos 2000 tokens de LaTeX, y la vista previa compila con una distribución completa de TeX Live.",
       },
     ],
     related: (

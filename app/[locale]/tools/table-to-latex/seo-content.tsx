@@ -63,7 +63,7 @@ const faq: FaqJsonLdItem[] = [
   {
     question: "Is the CSV to LaTeX converter free?",
     answer:
-      "Yes, it is free and needs no account. The table is written by an AI model (OpenAI gpt-4o-mini), so check numbers and column alignment in the preview before you use it.",
+      "Yes, it is free and needs no account. The table is written by an AI model (OpenAI gpt-5.4-nano), so check numbers and column alignment in the preview before you use it.",
   },
 ];
 
@@ -78,7 +78,7 @@ export default function TableToLatexSeoContent({ locale }: { locale?: string }) 
           <p>
             This LaTeX table generator turns a CSV file into a typeset LaTeX table. Upload a
             .csv exported from Excel, Google Sheets or any spreadsheet and an AI model (OpenAI
-            gpt-4o-mini) writes a complete LaTeX document around a <Cmd>tabular</Cmd>{" "}
+            gpt-5.4-nano) writes a complete LaTeX document around a <Cmd>tabular</Cmd>{" "}
             environment, loading booktabs for clean horizontal rules and setting the header row
             and column alignment. It is the quickest way to convert Excel to LaTeX: save the sheet as CSV first,
             since .xlsx files are not read directly.

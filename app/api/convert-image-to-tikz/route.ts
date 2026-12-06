@@ -1,6 +1,7 @@
 import { NextRequest } from 'next/server';
 import { AI_UNAVAILABLE, aiErrorResponse } from '@/lib/api-error';
 import { streamTextResponse } from '@/lib/openai-stream';
+import { OPENAI_MODEL_LARGE, OPENAI_REASONING } from '@/lib/openai-model';
 
 const SYSTEM_PROMPT = `You are an expert LaTeX and TikZ engineer. Your task is to convert images of diagrams, flowcharts, shapes, and visual elements into clean, compilable TikZ code.
 
@@ -59,7 +60,8 @@ export async function POST(request: NextRequest) {
         'Authorization': `Bearer ${process.env.OPENAI_API_KEY || ''}`,
       },
       body: JSON.stringify({
-        model: 'gpt-4o',
+        model: OPENAI_MODEL_LARGE,
+        ...OPENAI_REASONING,
         messages: [
           {
             role: 'system',
@@ -82,7 +84,7 @@ export async function POST(request: NextRequest) {
             ],
           },
         ],
-        max_tokens: 8192,
+        max_completion_tokens: 8192,
         stream: true,
       }),
     });

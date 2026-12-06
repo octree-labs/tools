@@ -580,7 +580,7 @@ const translations: ToolSeoLocale = {
         <p>
           Trình tạo bảng LaTeX này biến tệp CSV thành một bảng LaTeX đã định dạng. Tải lên tệp
           .csv xuất từ Excel, Google Sheets hay bất kỳ bảng tính nào: một mô hình AI (OpenAI
-          gpt-4o-mini) viết tài liệu LaTeX hoàn chỉnh quanh môi trường <Cmd>tabular</Cmd>, nạp
+          gpt-5.4-nano) viết tài liệu LaTeX hoàn chỉnh quanh môi trường <Cmd>tabular</Cmd>, nạp
           booktabs để có các đường kẻ ngang gọn gàng, và thiết lập hàng tiêu đề cùng căn chỉnh cột.
           Đây là cách nhanh nhất để chuyển Excel sang LaTeX: hãy lưu trang tính thành CSV trước,
           vì tệp .xlsx không được đọc trực tiếp.
@@ -656,7 +656,7 @@ const translations: ToolSeoLocale = {
       {
         question: "Công cụ chuyển CSV sang LaTeX có miễn phí không?",
         answer:
-          "Có, miễn phí và không cần tài khoản. Bảng được viết bởi một mô hình AI (OpenAI gpt-4o-mini), nên hãy kiểm tra số liệu và căn chỉnh cột trong bản xem trước trước khi dùng.",
+          "Có, miễn phí và không cần tài khoản. Bảng được viết bởi một mô hình AI (OpenAI gpt-5.4-nano), nên hãy kiểm tra số liệu và căn chỉnh cột trong bản xem trước trước khi dùng.",
       },
     ],
     related: (
@@ -831,7 +831,7 @@ const translations: ToolSeoLocale = {
           title, year, journal hoặc booktitle, volume, pages, publisher và DOI).
         </p>
         <p>
-          Một mô hình AI (OpenAI gpt-4o-mini) viết các mục dựa trên văn bản bạn dán. Nó không tra
+          Một mô hình AI (OpenAI gpt-5.4-nano) viết các mục dựa trên văn bản bạn dán. Nó không tra
           cứu Crossref, PubMed hay danh mục thư viện, nên chỉ một DOI hoặc URL thì không đủ để có
           kết quả đáng tin cậy. Hãy cung cấp tiêu đề và tác giả, rồi đối chiếu kết quả với nguồn.
           Công cụ miễn phí, không cần tài khoản và xuất tệp references.bib tương thích với BibTeX,
@@ -942,7 +942,7 @@ const translations: ToolSeoLocale = {
       <>
         <p>
           Công cụ chuyển HTML sang LaTeX này biến mã đánh dấu web thành một tài liệu LaTeX hoàn
-          chỉnh, biên dịch được. Dán HTML vào trình soạn thảo: một mô hình AI (OpenAI gpt-4o-mini)
+          chỉnh, biên dịch được. Dán HTML vào trình soạn thảo: một mô hình AI (OpenAI gpt-5.4-nano)
           ánh xạ từng phần tử sang phần tương đương trong LaTeX. Các tiêu đề <Cmd>{"<h1>"}</Cmd>{" "}
           đến <Cmd>{"<h3>"}</Cmd> thành các mục, <Cmd>{"<ul>"}</Cmd> và <Cmd>{"<ol>"}</Cmd> thành
           itemize và enumerate, <Cmd>{"<table>"}</Cmd> thành tabular, còn{" "}
@@ -1024,7 +1024,7 @@ const translations: ToolSeoLocale = {
       {
         question: "Công cụ chuyển HTML sang LaTeX có miễn phí không?",
         answer:
-          "Có, miễn phí và không cần tài khoản. Việc chuyển đổi dùng một mô hình AI (OpenAI gpt-4o-mini), nên hãy soát lại kết quả, nhất là bảng có ô gộp.",
+          "Có, miễn phí và không cần tài khoản. Việc chuyển đổi dùng một mô hình AI (OpenAI gpt-5.4-nano), nên hãy soát lại kết quả, nhất là bảng có ô gộp.",
       },
     ],
     related: (
@@ -1048,7 +1048,7 @@ const translations: ToolSeoLocale = {
         <p>
           Công cụ chuyển LaTeX sang Word này biến tài liệu .tex thành tệp Microsoft Word .docx
           chỉnh sửa được. Nó làm việc qua hai lượt. Trước tiên, một mô hình AI (OpenAI
-          gpt-4o-mini) đọc LaTeX của bạn và viết lại thành HTML ngữ nghĩa gọn gàng: giữ các tiêu
+          gpt-5.4-nano) đọc LaTeX của bạn và viết lại thành HTML ngữ nghĩa gọn gàng: giữ các tiêu
           đề <GuideCode>\section</GuideCode>, danh sách, bảng <GuideCode>tabular</GuideCode>, chữ
           đậm và chữ nghiêng, liên kết và chú thích cuối trang, đồng thời bỏ phần preamble và các
           lệnh bố cục vốn vô nghĩa trong Word. Sau đó, HTML này được chuyển một cách tất định
@@ -1264,7 +1264,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
       <>
         <p>
           Công cụ chuyển Markdown sang LaTeX này biến văn bản .md thành một tài liệu LaTeX hoàn
-          chỉnh, biên dịch được. Một mô hình AI (OpenAI gpt-4o-mini) viết lại tiêu đề thành các
+          chỉnh, biên dịch được. Một mô hình AI (OpenAI gpt-5.4-nano) viết lại tiêu đề thành các
           mục, chữ đậm và chữ nghiêng thành <Cmd>\textbf</Cmd> và <Cmd>\textit</Cmd>, danh sách
           gạch đầu dòng và đánh số thành itemize và enumerate, bảng thành tabular, khối mã có rào
           thành listing mã và liên kết thành hyperlink. Nó nạp các gói như booktabs, listings và
@@ -1343,7 +1343,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
       {
         question: "Khác gì so với Pandoc?",
         answer:
-          "Pandoc (pandoc notes.md -o notes.tex) là công cụ dòng lệnh chuyển đổi tất định, phải cài trên máy. Công cụ này chạy trong trình duyệt, dùng một mô hình AI (OpenAI gpt-4o-mini) để viết LaTeX và biên dịch ngay bản xem trước PDF. Hãy soát lại kết quả, vì AI có thể diễn đạt lại hoặc sắp xếp lại nội dung.",
+          "Pandoc (pandoc notes.md -o notes.tex) là công cụ dòng lệnh chuyển đổi tất định, phải cài trên máy. Công cụ này chạy trong trình duyệt, dùng một mô hình AI (OpenAI gpt-5.4-nano) để viết LaTeX và biên dịch ngay bản xem trước PDF. Hãy soát lại kết quả, vì AI có thể diễn đạt lại hoặc sắp xếp lại nội dung.",
       },
       {
         question: "Có thể chuyển tệp .md thành .tex không?",
@@ -1457,7 +1457,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
       <>
         <p>
           Công cụ chuyển LaTeX sang Markdown này biến một tài liệu hoặc đoạn .tex thành Markdown
-          chuẩn, gọn gàng. Một mô hình AI (OpenAI gpt-4o-mini) viết lại các mục thành tiêu đề{" "}
+          chuẩn, gọn gàng. Một mô hình AI (OpenAI gpt-5.4-nano) viết lại các mục thành tiêu đề{" "}
           <Cmd>#</Cmd>, itemize và enumerate thành danh sách, bảng tabular và booktabs thành bảng
           Markdown, <Cmd>\textbf</Cmd> và <Cmd>\emph</Cmd> thành chữ đậm và chữ nghiêng, môi trường
           mã thành khối mã có rào và <Cmd>\href</Cmd> thành liên kết. Công thức toán vẫn ở dạng
@@ -1541,7 +1541,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
       {
         question: "Có miễn phí không, và có tốt hơn Pandoc không?",
         answer:
-          "Miễn phí và không cần tài khoản. Công cụ dùng một mô hình AI (OpenAI gpt-4o-mini), xử lý tốt các gói ít gặp và mã nguồn lộn xộn, nhưng kết quả cần được soát lại. Pandoc (pandoc paper.tex -o paper.md) là công cụ tất định, phù hợp hơn với tài liệu rất dài, nhưng phải cài trên máy.",
+          "Miễn phí và không cần tài khoản. Công cụ dùng một mô hình AI (OpenAI gpt-5.4-nano), xử lý tốt các gói ít gặp và mã nguồn lộn xộn, nhưng kết quả cần được soát lại. Pandoc (pandoc paper.tex -o paper.md) là công cụ tất định, phù hợp hơn với tài liệu rất dài, nhưng phải cài trên máy.",
       },
     ],
     related: (
@@ -1637,7 +1637,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
       <>
         <p>
           Công cụ chuyển MathML sang LaTeX này biến mã MathML thành công thức LaTeX để dán vào bài
-          báo. Dán một phần tử <Cmd>{"<math>"}</Cmd>: một mô hình AI (OpenAI gpt-4o-mini) viết lại
+          báo. Dán một phần tử <Cmd>{"<math>"}</Cmd>: một mô hình AI (OpenAI gpt-5.4-nano) viết lại
           cây phần tử thành mã amsmath. <Cmd>{"<mfrac>"}</Cmd> thành <Cmd>\frac</Cmd>,{" "}
           <Cmd>{"<msqrt>"}</Cmd> thành <Cmd>\sqrt</Cmd>, <Cmd>{"<msup>"}</Cmd> và{" "}
           <Cmd>{"<msub>"}</Cmd> thành chỉ số trên và chỉ số dưới, còn <Cmd>{"<mtable>"}</Cmd>{" "}
@@ -1719,7 +1719,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
       {
         question: "Công cụ chuyển MathML sang LaTeX có miễn phí không?",
         answer:
-          "Có, miễn phí và không cần tài khoản. Việc chuyển đổi dùng OpenAI gpt-4o-mini, và bản xem trước biên dịch bằng bản phân phối TeX Live đầy đủ, nên bạn có thể kiểm tra phương trình trước khi dùng.",
+          "Có, miễn phí và không cần tài khoản. Việc chuyển đổi dùng OpenAI gpt-5.4-nano, và bản xem trước biên dịch bằng bản phân phối TeX Live đầy đủ, nên bạn có thể kiểm tra phương trình trước khi dùng.",
       },
     ],
     related: (
@@ -1742,7 +1742,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
         <p>
           Công cụ này chuyển mã sơ đồ Mermaid sang TikZ, để một lưu đồ phác trong tệp Markdown,
           README trên GitHub hay Notion có thể đưa vào bài báo LaTeX dưới dạng đồ họa vector gốc.
-          Dán định nghĩa Mermaid: một mô hình AI (OpenAI gpt-4o-mini) viết lại từng node, nhãn và
+          Dán định nghĩa Mermaid: một mô hình AI (OpenAI gpt-5.4-nano) viết lại từng node, nhãn và
           mũi tên thành một <Cmd>tikzpicture</Cmd>, với vị trí tường minh để các node không chồng
           lên nhau, trong một tài liệu standalone hoặc article hoàn chỉnh có nạp tikz và các thư
           viện cần thiết.
@@ -1824,7 +1824,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
       {
         question: "Công cụ chuyển Mermaid sang LaTeX có miễn phí không?",
         answer:
-          "Có, miễn phí và không cần tài khoản. Việc chuyển đổi dùng OpenAI gpt-4o-mini và trả về tối đa khoảng 2.000 token LaTeX, còn bản xem trước biên dịch bằng bản phân phối TeX Live đầy đủ.",
+          "Có, miễn phí và không cần tài khoản. Việc chuyển đổi dùng OpenAI gpt-5.4-nano và trả về tối đa khoảng 2.000 token LaTeX, còn bản xem trước biên dịch bằng bản phân phối TeX Live đầy đủ.",
       },
     ],
     related: (

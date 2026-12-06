@@ -16,7 +16,7 @@ export const MAX_UPLOAD_LABEL = '3 MB';
 /**
  * Page ceiling for PDFs. The tools are anonymous and there is no per-IP rate
  * limiter (an in-memory one does not hold on serverless), so cost per request
- * is bounded here instead: gpt-4o-mini reads every page as text plus an image,
+ * is bounded here instead: gpt-5.4-nano reads every page as text plus an image,
  * and the reply is capped at 12k tokens anyway, so longer PDFs only cost more
  * without converting more.
  */

@@ -1,6 +1,7 @@
 import { NextRequest } from 'next/server';
 import { AI_UNAVAILABLE, aiErrorResponse } from '@/lib/api-error';
 import { streamTextResponse } from '@/lib/openai-stream';
+import { OPENAI_MODEL_LARGE, OPENAI_REASONING } from '@/lib/openai-model';
 
 export async function POST(request: NextRequest) {
   try {
@@ -13,7 +14,8 @@ export async function POST(request: NextRequest) {
         'Authorization': `Bearer ${process.env.OPENAI_API_KEY || ''}`,
       },
       body: JSON.stringify({
-        model: 'gpt-5',
+        model: OPENAI_MODEL_LARGE,
+        ...OPENAI_REASONING,
         messages: [
           {
             role: 'user',

@@ -6,17 +6,17 @@ Use the [live tools](https://tools.useoctree.com), browse the [tool inventory](h
 
 ## Tools
 
-- **Image to LaTeX** - Convert images of handwritten math and equations to clean LaTeX code using GPT-4o-mini
-- **PDF to LaTeX** - Convert PDF documents with mathematical content to clean LaTeX code using GPT-4o-mini
-- **Excel to LaTeX** - Convert CSV, JSON, and Excel tables to clean LaTeX code using GPT-4o-mini
+- **Image to LaTeX** - Convert images of handwritten math and equations to clean LaTeX code using GPT-5.4 nano
+- **PDF to LaTeX** - Convert PDF documents with mathematical content to clean LaTeX code using GPT-5.4 nano
+- **Excel to LaTeX** - Convert CSV, JSON, and Excel tables to clean LaTeX code using GPT-5.4 nano
 - **TikZ Generator** - Generate TikZ diagrams and graphics from text descriptions
 - **LaTeX Preview** - Live LaTeX editor with instant PDF preview
-- **Markdown to LaTeX** - Convert Markdown documents to clean LaTeX code using GPT-4o-mini
-- **Citation Generator** - Generate BibTeX citations from DOIs, article details, or URLs using GPT-4o-mini
-- **MathML to LaTeX** - Convert MathML (Mathematical Markup Language) to clean LaTeX code using GPT-4o-mini
-- **AI LaTeX Generator** - Generate complete LaTeX documents from text descriptions using GPT-4o-mini
-- **HTML to LaTeX** - Convert HTML markup to clean LaTeX code using GPT-4o-mini
-- **Mermaid to LaTeX** - Convert Mermaid diagram syntax to LaTeX TikZ code using GPT-4o-mini
+- **Markdown to LaTeX** - Convert Markdown documents to clean LaTeX code using GPT-5.4 nano
+- **Citation Generator** - Generate BibTeX citations from DOIs, article details, or URLs using GPT-5.4 nano
+- **MathML to LaTeX** - Convert MathML (Mathematical Markup Language) to clean LaTeX code using GPT-5.4 nano
+- **AI LaTeX Generator** - Generate complete LaTeX documents from text descriptions using GPT-5.4 nano
+- **HTML to LaTeX** - Convert HTML markup to clean LaTeX code using GPT-5.4 nano
+- **Mermaid to LaTeX** - Convert Mermaid diagram syntax to LaTeX TikZ code using GPT-5.4 nano
 
 ## Setup
 
@@ -31,7 +31,7 @@ npm install
 Create a `.env.local` file in the root directory:
 
 ```bash
-# OpenAI API Key for GPT-4o-mini
+# OpenAI API Key (GPT-5.4 nano / mini)
 # Get your API key from: https://platform.openai.com/api-keys
 OPENAI_API_KEY=your_openai_api_key_here
 ```
@@ -129,7 +129,7 @@ AI converters use OpenAI models to process different file types; the model varie
 - Next.js 15 with Turbopack
 - TypeScript
 - Tailwind CSS v4
-- OpenAI GPT-4o-mini API
+- OpenAI GPT-5.4 nano / mini API
 - Monaco Editor for LaTeX syntax highlighting
 - React-PDF for professional PDF rendering
 - Octree LaTeX Compilation Server
