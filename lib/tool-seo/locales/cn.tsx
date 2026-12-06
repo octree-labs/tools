@@ -547,7 +547,7 @@ const translations: ToolSeoLocale = {
       <>
         <p>
           这款 LaTeX 表格生成器可以把 CSV 文件转换为排版好的 LaTeX 表格。上传从 Excel、Google Sheets 或其他电子表格导出的
-          .csv 文件，AI 模型（OpenAI gpt-4o-mini）会围绕 <Cmd>tabular</Cmd>{" "}
+          .csv 文件，AI 模型（OpenAI gpt-5.4-nano）会围绕 <Cmd>tabular</Cmd>{" "}
           环境写出一份完整的 LaTeX 文档，加载 booktabs 以获得简洁的横线，并设置好表头行和列对齐方式。这是把 Excel 转成
           LaTeX 最快的方法：先把工作表另存为 CSV，因为工具不能直接读取 .xlsx 文件。
         </p>
@@ -617,7 +617,7 @@ const translations: ToolSeoLocale = {
       {
         question: "CSV 转 LaTeX 工具免费吗？",
         answer:
-          "免费，而且无需账号。表格由 AI 模型（OpenAI gpt-4o-mini）生成，使用前请在预览中核对数字和列对齐。",
+          "免费，而且无需账号。表格由 AI 模型（OpenAI gpt-5.4-nano）生成，使用前请在预览中核对数字和列对齐。",
       },
     ],
     related: (
@@ -776,7 +776,7 @@ const translations: ToolSeoLocale = {
           这款 BibTeX 引用生成器可以把图书、期刊文章、会议论文或网页的信息转换为 BibTeX 条目，粘贴到 .bib 文件中即可在 LaTeX 中引用。粘贴结构化字段或自由格式的参考文献，生成器就会写出一个条目，包含条目类型、引用键，以及它能识别的字段：author、title、year、journal 或 booktitle、volume、pages、publisher 和 DOI。
         </p>
         <p>
-          条目由 AI 模型（OpenAI gpt-4o-mini）根据你粘贴的文字编写。它不会查询 Crossref、PubMed 或图书馆目录，因此只给出 DOI 或 URL 不足以得到可靠的结果：请附上标题和作者，并对照原始文献核对输出。本工具免费、无需账号，可导出适用于 BibTeX、natbib 和 biblatex 的 references.bib 文件。
+          条目由 AI 模型（OpenAI gpt-5.4-nano）根据你粘贴的文字编写。它不会查询 Crossref、PubMed 或图书馆目录，因此只给出 DOI 或 URL 不足以得到可靠的结果：请附上标题和作者，并对照原始文献核对输出。本工具免费、无需账号，可导出适用于 BibTeX、natbib 和 biblatex 的 references.bib 文件。
         </p>
       </>
     ),
@@ -877,7 +877,7 @@ const translations: ToolSeoLocale = {
     intro: (
       <>
         <p>
-          这款 HTML 转 LaTeX 转换器可以把网页标记转换为一份完整、可编译的 LaTeX 文档。把 HTML 粘贴到编辑器中，AI 模型（OpenAI gpt-4o-mini）会把每个元素映射为对应的 LaTeX 写法：
+          这款 HTML 转 LaTeX 转换器可以把网页标记转换为一份完整、可编译的 LaTeX 文档。把 HTML 粘贴到编辑器中，AI 模型（OpenAI gpt-5.4-nano）会把每个元素映射为对应的 LaTeX 写法：
           <Cmd>{"<h1>"}</Cmd> 到 <Cmd>{"<h3>"}</Cmd> 标题转为章节，<Cmd>{"<ul>"}</Cmd> 和 <Cmd>{"<ol>"}</Cmd>
           转为 itemize 和 enumerate，<Cmd>{"<table>"}</Cmd> 转为 tabular，<Cmd>{"<strong>"}</Cmd>、
           <Cmd>{"<em>"}</Cmd>、<Cmd>{"<code>"}</Cmd>
@@ -953,7 +953,7 @@ const translations: ToolSeoLocale = {
       {
         question: "HTML 转 LaTeX 转换器免费吗？",
         answer:
-          "免费，而且无需账号。转换使用 AI 模型（OpenAI gpt-4o-mini），请校对输出，尤其是包含合并单元格的表格。",
+          "免费，而且无需账号。转换使用 AI 模型（OpenAI gpt-5.4-nano），请校对输出，尤其是包含合并单元格的表格。",
       },
     ],
     related: (
@@ -973,7 +973,7 @@ const translations: ToolSeoLocale = {
     intro: (
       <>
         <p>
-          这款 LaTeX 转 Word 工具可以把 .tex 文档转换为可编辑的 Microsoft Word .docx 文件。转换分两步进行。第一步，AI 模型（OpenAI gpt-4o-mini）读取你的 LaTeX，将其改写为干净的语义化 HTML，保留
+          这款 LaTeX 转 Word 工具可以把 .tex 文档转换为可编辑的 Microsoft Word .docx 文件。转换分两步进行。第一步，AI 模型（OpenAI gpt-5.4-nano）读取你的 LaTeX，将其改写为干净的语义化 HTML，保留
           <GuideCode>\section</GuideCode> 标题、列表、<GuideCode>tabular</GuideCode>
           表格、粗体和斜体文字、链接以及脚注，同时丢弃导言区和在 Word 中没有意义的版式命令。第二步，这份 HTML 会按固定规则映射为 Word 自身的构件：“标题 1”到“标题 6”样式、项目符号列表和编号列表、带标题行的表格，以及带格式的文本。
         </p>
@@ -1171,7 +1171,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
     intro: (
       <>
         <p>
-          这款 Markdown 转 LaTeX 转换器可以把 .md 文本转换为一份完整、可编译的 LaTeX 文档。AI 模型（OpenAI gpt-4o-mini）会把标题改写为章节，把粗体和斜体改写为
+          这款 Markdown 转 LaTeX 转换器可以把 .md 文本转换为一份完整、可编译的 LaTeX 文档。AI 模型（OpenAI gpt-5.4-nano）会把标题改写为章节，把粗体和斜体改写为
           <Cmd>\textbf</Cmd> 和 <Cmd>\textit</Cmd>
           ，把无序列表和编号列表改写为 itemize 和 enumerate，把表格改写为 tabular，把围栏代码块改写为代码清单，把链接改写为超链接，并加载 booktabs、listings 和 hyperref 等宏包，同时把行内公式和行间公式保留为 LaTeX 数学公式。
         </p>
@@ -1240,7 +1240,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
       {
         question: "它和 Pandoc 有什么区别？",
         answer:
-          "Pandoc（pandoc notes.md -o notes.tex）是需要在本地安装的确定性命令行转换工具。本工具在浏览器中运行，借助 AI 模型（OpenAI gpt-4o-mini）编写 LaTeX，并立即编译出 PDF 预览。由于 AI 可能改写措辞或调整结构，请校对输出。",
+          "Pandoc（pandoc notes.md -o notes.tex）是需要在本地安装的确定性命令行转换工具。本工具在浏览器中运行，借助 AI 模型（OpenAI gpt-5.4-nano）编写 LaTeX，并立即编译出 PDF 预览。由于 AI 可能改写措辞或调整结构，请校对输出。",
       },
       {
         question: "可以把 .md 文件转换为 .tex 吗？",
@@ -1342,7 +1342,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
     intro: (
       <>
         <p>
-          这款 LaTeX 转 Markdown 转换器可以把 .tex 文档或代码片段转换为干净、标准的 Markdown。AI 模型（OpenAI gpt-4o-mini）会把章节改写为 <Cmd>#</Cmd>
+          这款 LaTeX 转 Markdown 转换器可以把 .tex 文档或代码片段转换为干净、标准的 Markdown。AI 模型（OpenAI gpt-5.4-nano）会把章节改写为 <Cmd>#</Cmd>
           标题，把 itemize 和 enumerate 改写为列表，把 tabular 和 booktabs 表格改写为 Markdown 表格，把 <Cmd>\textbf</Cmd> 和 <Cmd>\emph</Cmd>
           改写为粗体和斜体，把代码环境改写为围栏代码块，把 <Cmd>\href</Cmd> 改写为链接。数学公式保留为 <Cmd>$...$</Cmd> 和 <Cmd>$$...$$</Cmd>
           之间的 LaTeX，GitHub、Obsidian 以及其他使用 KaTeX 或 MathJax 的渲染器都能显示。
@@ -1415,7 +1415,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
       {
         question: "它免费吗？比 Pandoc 更好吗？",
         answer:
-          "免费，而且无需账号。它使用 AI 模型（OpenAI gpt-4o-mini），能应对不常见的宏包和杂乱的源码，但输出需要校对。Pandoc（pandoc paper.tex -o paper.md）是确定性的，更适合很长的文档，但需要在本地安装。",
+          "免费，而且无需账号。它使用 AI 模型（OpenAI gpt-5.4-nano），能应对不常见的宏包和杂乱的源码，但输出需要校对。Pandoc（pandoc paper.tex -o paper.md）是确定性的，更适合很长的文档，但需要在本地安装。",
       },
     ],
     related: (
@@ -1507,7 +1507,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
       <>
         <p>
           这款 MathML 转 LaTeX 转换器可以把 MathML 标记转换为能直接粘贴到论文中的 LaTeX 数学公式。粘贴一个 <Cmd>{"<math>"}</Cmd>
-          元素，AI 模型（OpenAI gpt-4o-mini）就会把整棵树改写为 amsmath 代码：<Cmd>{"<mfrac>"}</Cmd> 变为 <Cmd>\frac</Cmd>，
+          元素，AI 模型（OpenAI gpt-5.4-nano）就会把整棵树改写为 amsmath 代码：<Cmd>{"<mfrac>"}</Cmd> 变为 <Cmd>\frac</Cmd>，
           <Cmd>{"<msqrt>"}</Cmd> 变为 <Cmd>\sqrt</Cmd>，<Cmd>{"<msup>"}</Cmd> 和 <Cmd>{"<msub>"}</Cmd>
           变为上标和下标，<Cmd>{"<mtable>"}</Cmd>
           变为矩阵或对齐块。以 Unicode 字符给出的希腊字母和运算符通常会转换为对应的 LaTeX 命令。
@@ -1581,7 +1581,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
       {
         question: "MathML 转 LaTeX 转换器免费吗？",
         answer:
-          "免费，而且无需账号。转换使用 OpenAI gpt-4o-mini，预览使用完整的 TeX Live 发行版编译，因此你可以在使用前确认公式无误。",
+          "免费，而且无需账号。转换使用 OpenAI gpt-5.4-nano，预览使用完整的 TeX Live 发行版编译，因此你可以在使用前确认公式无误。",
       },
     ],
     related: (
@@ -1601,7 +1601,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
     intro: (
       <>
         <p>
-          这款转换工具可以把 Mermaid 图代码转换为 TikZ，让你在 Markdown 文件、GitHub README 或 Notion 中画好的流程图，以原生矢量图形的形式放进 LaTeX 论文。粘贴 Mermaid 定义，AI 模型（OpenAI gpt-4o-mini）会把每个节点、标签和箭头改写为一个
+          这款转换工具可以把 Mermaid 图代码转换为 TikZ，让你在 Markdown 文件、GitHub README 或 Notion 中画好的流程图，以原生矢量图形的形式放进 LaTeX 论文。粘贴 Mermaid 定义，AI 模型（OpenAI gpt-5.4-nano）会把每个节点、标签和箭头改写为一个
           <Cmd>tikzpicture</Cmd>
           ，并给出明确的位置以避免节点重叠，整体放在一份加载了 tikz 及所需库的完整 standalone 或 article 文档中。
         </p>
@@ -1675,7 +1675,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
       {
         question: "Mermaid 转 LaTeX 转换器免费吗？",
         answer:
-          "免费，而且无需账号。转换使用 OpenAI gpt-4o-mini，每次最多返回约 2,000 个 token 的 LaTeX，预览使用完整的 TeX Live 发行版编译。",
+          "免费，而且无需账号。转换使用 OpenAI gpt-5.4-nano，每次最多返回约 2,000 个 token 的 LaTeX，预览使用完整的 TeX Live 发行版编译。",
       },
     ],
     related: (

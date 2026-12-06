@@ -66,7 +66,7 @@ const faq: FaqJsonLdItem[] = [
   {
     question: "Is the MathML to LaTeX converter free?",
     answer:
-      "Yes, it is free and needs no account. The conversion uses OpenAI gpt-4o-mini, and the preview compiles with a full TeX Live distribution, so you can confirm the equation before using it.",
+      "Yes, it is free and needs no account. The conversion uses OpenAI gpt-5.4-nano, and the preview compiles with a full TeX Live distribution, so you can confirm the equation before using it.",
   },
 ];
 
@@ -80,7 +80,7 @@ export default function MathmlToLatexSeoContent({ locale }: { locale?: string })
         <>
           <p>
             This MathML to LaTeX converter turns MathML markup into LaTeX math you can paste into
-            a paper. Paste a <Cmd>{"<math>"}</Cmd> element and an AI model (OpenAI gpt-4o-mini)
+            a paper. Paste a <Cmd>{"<math>"}</Cmd> element and an AI model (OpenAI gpt-5.4-nano)
             rewrites the tree as amsmath code: <Cmd>{"<mfrac>"}</Cmd> becomes <Cmd>\frac</Cmd>,{" "}
             <Cmd>{"<msqrt>"}</Cmd> becomes <Cmd>\sqrt</Cmd>, <Cmd>{"<msup>"}</Cmd> and{" "}
             <Cmd>{"<msub>"}</Cmd> become superscripts and subscripts, and <Cmd>{"<mtable>"}</Cmd>{" "}

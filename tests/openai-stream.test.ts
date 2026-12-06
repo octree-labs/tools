@@ -69,6 +69,8 @@ test('extractDeltaText reads string and array content and ignores role/tool-call
   assert.equal(extractDeltaText({ choices: [{ delta: { content: [{ type: 'text', text: 'a' }, { text: 'b' }] } }] }), 'ab');
   assert.equal(extractDeltaText({ choices: [{ delta: { role: 'assistant' } }] }), '');
   assert.equal(extractDeltaText({ choices: [] }), '');
+  // gpt-5.x opens with an empty-content delta and adds an obfuscation field to every chunk.
+  assert.equal(extractDeltaText({ choices: [{ delta: { role: 'assistant', content: '' } }], obfuscation: 'k2' }), '');
 });
 
 test('an error event mid-stream errors the output instead of ending quietly', async () => {

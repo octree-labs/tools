@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { AI_UNAVAILABLE, aiErrorResponse } from '@/lib/api-error';
 import { streamTextResponse } from '@/lib/openai-stream';
+import { OPENAI_MODEL, OPENAI_REASONING } from '@/lib/openai-model';
 
 export async function POST(request: NextRequest) {
   try {
@@ -94,9 +95,10 @@ Rules:
         Authorization: `Bearer ${process.env.OPENAI_API_KEY || ''}`,
       },
       body: JSON.stringify({
-        model: 'gpt-4o-mini',
+        model: OPENAI_MODEL,
+        ...OPENAI_REASONING,
         messages,
-        max_tokens: 1000,
+        max_completion_tokens: 1000,
         stream: true,
       }),
     });

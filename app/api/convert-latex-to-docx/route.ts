@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { htmlToDocx } from '@/lib/html-to-docx';
+import { OPENAI_MODEL, OPENAI_REASONING } from '@/lib/openai-model';
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
@@ -64,9 +65,11 @@ export async function POST(request: NextRequest) {
       },
       signal: AbortSignal.timeout(OPENAI_TIMEOUT_MS),
       body: JSON.stringify({
-        model: 'gpt-4o-mini',
+        model: OPENAI_MODEL,
+        ...OPENAI_REASONING,
+        // Only legal while OPENAI_REASONING is 'none': gpt-5.x rejects temperature once it reasons.
         temperature: 0,
-        max_tokens: 8000,
+        max_completion_tokens: 8000,
         messages: [
           { role: 'system', content: SYSTEM_PROMPT },
           { role: 'user', content: `LaTeX input:\n\n${latex}` },

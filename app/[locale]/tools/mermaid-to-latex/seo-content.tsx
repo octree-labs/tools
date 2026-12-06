@@ -69,7 +69,7 @@ const faq: FaqJsonLdItem[] = [
   {
     question: "Is the Mermaid to LaTeX converter free?",
     answer:
-      "Yes, it is free and needs no account. The conversion uses OpenAI gpt-4o-mini and returns up to about 2,000 tokens of LaTeX, and the preview compiles with a full TeX Live distribution.",
+      "Yes, it is free and needs no account. The conversion uses OpenAI gpt-5.4-nano and returns up to about 2,000 tokens of LaTeX, and the preview compiles with a full TeX Live distribution.",
   },
 ];
 
@@ -84,7 +84,7 @@ export default function MermaidToLatexSeoContent({ locale }: { locale?: string }
           <p>
             This converter turns Mermaid diagram code into TikZ, so a flowchart drafted in a
             Markdown file, a GitHub README or Notion can go into a LaTeX paper as native vector
-            graphics. Paste the Mermaid definition and an AI model (OpenAI gpt-4o-mini) rewrites
+            graphics. Paste the Mermaid definition and an AI model (OpenAI gpt-5.4-nano) rewrites
             each node, label and arrow as a <Cmd>tikzpicture</Cmd>, with explicit positions so
             nodes do not overlap, inside a complete standalone or article document that loads
             tikz and the libraries it needs.

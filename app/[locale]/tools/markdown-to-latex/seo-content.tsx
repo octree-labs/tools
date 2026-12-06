@@ -63,7 +63,7 @@ const faq: FaqJsonLdItem[] = [
   {
     question: "How is this different from Pandoc?",
     answer:
-      "Pandoc (pandoc notes.md -o notes.tex) is a deterministic command-line converter you install locally. This tool runs in the browser, uses an AI model (OpenAI gpt-4o-mini) to write the LaTeX, and compiles a PDF preview straight away. Proofread the output, since the AI can reword or restructure content.",
+      "Pandoc (pandoc notes.md -o notes.tex) is a deterministic command-line converter you install locally. This tool runs in the browser, uses an AI model (OpenAI gpt-5.4-nano) to write the LaTeX, and compiles a PDF preview straight away. Proofread the output, since the AI can reword or restructure content.",
   },
   {
     question: "Can I convert a .md file to .tex?",
@@ -82,7 +82,7 @@ export default function MarkdownToLatexSeoContent({ locale }: { locale?: string 
         <>
           <p>
             This Markdown to LaTeX converter turns .md text into a complete, compilable LaTeX
-            document. An AI model (OpenAI gpt-4o-mini) rewrites headings as sections, bold and
+            document. An AI model (OpenAI gpt-5.4-nano) rewrites headings as sections, bold and
             italic as <Cmd>\textbf</Cmd> and <Cmd>\textit</Cmd>, bullet and numbered lists as
             itemize and enumerate, tables as tabular, fenced code as code listings and links as
             hyperlinks, loading packages such as booktabs, listings and hyperref, while keeping inline and display math as LaTeX math.

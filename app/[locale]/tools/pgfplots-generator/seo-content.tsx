@@ -73,7 +73,7 @@ const faq: FaqJsonLdItem[] = [
   {
     question: "Is the PGFPlots generator free?",
     answer:
-      "Yes, it is free and needs no account. The code is written by an AI model (OpenAI GPT-5) and compiled with a full TeX Live distribution, so check the preview against what you asked for.",
+      "Yes, it is free and needs no account. The code is written by an AI model (OpenAI gpt-5.4-mini) and compiled with a full TeX Live distribution, so check the preview against what you asked for.",
   },
 ];
 
@@ -88,7 +88,7 @@ export default function PgfplotsGeneratorSeoContent({ locale }: { locale?: strin
           <p>
             This PGFPlots generator turns a plain-English description of a chart into pgfplots
             code. Describe a function, a set of data points or a plot type, and an AI model
-            (OpenAI GPT-5) writes a complete LaTeX document with a commented{" "}
+            (OpenAI gpt-5.4-mini) writes a complete LaTeX document with a commented{" "}
             <Cmd>tikzpicture</Cmd> and <Cmd>axis</Cmd> environment: line and function plots, bar
             charts, scatter plots, histograms and 3D surfaces, with the axis labels, ranges,
             legend and colours you asked for.

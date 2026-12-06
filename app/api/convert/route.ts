@@ -1,11 +1,12 @@
 import { NextRequest } from 'next/server';
 import { parseConvertRequest, type UploadKind } from '@/lib/convert-input';
 import { streamTextResponse } from '@/lib/openai-stream';
+import { OPENAI_MODEL, OPENAI_REASONING } from '@/lib/openai-model';
 
 // PDFs take longer than a single handwritten equation.
 export const maxDuration = 60;
 
-const MODEL = 'gpt-4o-mini';
+const MODEL = OPENAI_MODEL;
 
 const PROMPTS: Record<UploadKind, string> = {
   image:
@@ -52,8 +53,9 @@ export async function POST(request: NextRequest) {
       },
       body: JSON.stringify({
         model: MODEL,
+        ...OPENAI_REASONING,
         messages: [{ role: 'user', content: [{ type: 'text', text: PROMPTS[input.kind] }, filePart] }],
-        max_tokens: MAX_TOKENS[input.kind],
+        max_completion_tokens: MAX_TOKENS[input.kind],
         stream: true,
       }),
     });

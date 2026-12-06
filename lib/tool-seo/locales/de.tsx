@@ -586,7 +586,7 @@ const translations: ToolSeoLocale = {
         <p>
           Dieser LaTeX-Tabellengenerator macht aus einer CSV-Datei eine formatierte LaTeX-Tabelle.
           Laden Sie eine .csv-Datei aus Excel, Google Sheets oder einer anderen Tabellenkalkulation
-          hoch: Ein KI-Modell (OpenAI gpt-4o-mini) schreibt ein vollständiges LaTeX-Dokument um eine{" "}
+          hoch: Ein KI-Modell (OpenAI gpt-5.4-nano) schreibt ein vollständiges LaTeX-Dokument um eine{" "}
           <Cmd>tabular</Cmd>-Umgebung, lädt booktabs für saubere horizontale Linien und richtet
           Kopfzeile und Spaltenausrichtung ein. Das ist der schnellste Weg, Excel in LaTeX
           umzuwandeln: Speichern Sie das Blatt zuerst als CSV, denn .xlsx-Dateien werden nicht direkt
@@ -665,7 +665,7 @@ const translations: ToolSeoLocale = {
       {
         question: "Ist der CSV-zu-LaTeX-Konverter kostenlos?",
         answer:
-          "Ja, er ist kostenlos und erfordert kein Konto. Die Tabelle wird von einem KI-Modell (OpenAI gpt-4o-mini) geschrieben: Prüfen Sie Zahlen und Spaltenausrichtung in der Vorschau, bevor Sie sie verwenden.",
+          "Ja, er ist kostenlos und erfordert kein Konto. Die Tabelle wird von einem KI-Modell (OpenAI gpt-5.4-nano) geschrieben: Prüfen Sie Zahlen und Spaltenausrichtung in der Vorschau, bevor Sie sie verwenden.",
       },
     ],
     related: (
@@ -844,7 +844,7 @@ const translations: ToolSeoLocale = {
           booktitle, volume, pages, publisher und DOI).
         </p>
         <p>
-          Ein KI-Modell (OpenAI gpt-4o-mini) schreibt die Einträge aus dem eingefügten Text. Es fragt
+          Ein KI-Modell (OpenAI gpt-5.4-nano) schreibt die Einträge aus dem eingefügten Text. Es fragt
           weder Crossref noch PubMed noch einen Bibliothekskatalog ab: Eine DOI oder URL allein
           reicht daher nicht für ein verlässliches Ergebnis. Geben Sie Titel und Autoren an und
           vergleichen Sie das Ergebnis mit der Quelle. Das Tool ist kostenlos, erfordert kein Konto
@@ -956,7 +956,7 @@ const translations: ToolSeoLocale = {
       <>
         <p>
           Dieser HTML-zu-LaTeX-Konverter macht aus Web-Markup ein vollständiges, kompilierbares
-          LaTeX-Dokument. Fügen Sie HTML in den Editor ein: Ein KI-Modell (OpenAI gpt-4o-mini) ordnet
+          LaTeX-Dokument. Fügen Sie HTML in den Editor ein: Ein KI-Modell (OpenAI gpt-5.4-nano) ordnet
           jedem Element seine LaTeX-Entsprechung zu. Die Überschriften <Cmd>{"<h1>"}</Cmd> bis{" "}
           <Cmd>{"<h3>"}</Cmd> werden zu Abschnitten, <Cmd>{"<ul>"}</Cmd> und <Cmd>{"<ol>"}</Cmd>{" "}
           werden zu itemize und enumerate, <Cmd>{"<table>"}</Cmd> wird zu tabular, und{" "}
@@ -1040,7 +1040,7 @@ const translations: ToolSeoLocale = {
       {
         question: "Ist der HTML-zu-LaTeX-Konverter kostenlos?",
         answer:
-          "Ja, er ist kostenlos und erfordert kein Konto. Die Umwandlung nutzt ein KI-Modell (OpenAI gpt-4o-mini): Prüfen Sie das Ergebnis, besonders Tabellen mit verbundenen Zellen.",
+          "Ja, er ist kostenlos und erfordert kein Konto. Die Umwandlung nutzt ein KI-Modell (OpenAI gpt-5.4-nano): Prüfen Sie das Ergebnis, besonders Tabellen mit verbundenen Zellen.",
       },
     ],
     related: (
@@ -1064,7 +1064,7 @@ const translations: ToolSeoLocale = {
         <p>
           Dieser LaTeX-zu-Word-Konverter macht aus einem .tex-Dokument eine bearbeitbare Microsoft
           Word-Datei (.docx). Er arbeitet in zwei Durchgängen. Zuerst liest ein KI-Modell (OpenAI
-          gpt-4o-mini) Ihr LaTeX und schreibt es in sauberes, semantisches HTML um: Es behält{" "}
+          gpt-5.4-nano) Ihr LaTeX und schreibt es in sauberes, semantisches HTML um: Es behält{" "}
           <GuideCode>\section</GuideCode>-Überschriften, Listen, <GuideCode>tabular</GuideCode>
           -Tabellen, Fett- und Kursivschrift, Links und Fußnoten bei und entfernt die Präambel und
           Layoutbefehle, die in Word keinen Sinn ergeben. Danach wird dieses HTML deterministisch in
@@ -1286,7 +1286,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
       <>
         <p>
           Dieser Markdown-zu-LaTeX-Konverter macht aus .md-Text ein vollständiges, kompilierbares
-          LaTeX-Dokument. Ein KI-Modell (OpenAI gpt-4o-mini) schreibt Überschriften in Abschnitte
+          LaTeX-Dokument. Ein KI-Modell (OpenAI gpt-5.4-nano) schreibt Überschriften in Abschnitte
           um, Fett- und Kursivschrift in <Cmd>\textbf</Cmd> und <Cmd>\textit</Cmd>, Aufzählungen und
           nummerierte Listen in itemize und enumerate, Tabellen in tabular, abgegrenzte Codeblöcke in
           Code-Listings und Links in Hyperlinks. Es lädt Pakete wie booktabs, listings und hyperref
@@ -1367,7 +1367,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
       {
         question: "Was ist der Unterschied zu Pandoc?",
         answer:
-          "Pandoc (pandoc notes.md -o notes.tex) ist ein deterministischer Kommandozeilen-Konverter, den Sie lokal installieren. Dieses Tool läuft im Browser, nutzt ein KI-Modell (OpenAI gpt-4o-mini), um das LaTeX zu schreiben, und kompiliert sofort eine PDF-Vorschau. Prüfen Sie das Ergebnis, denn die KI kann Inhalte umformulieren oder umstrukturieren.",
+          "Pandoc (pandoc notes.md -o notes.tex) ist ein deterministischer Kommandozeilen-Konverter, den Sie lokal installieren. Dieses Tool läuft im Browser, nutzt ein KI-Modell (OpenAI gpt-5.4-nano), um das LaTeX zu schreiben, und kompiliert sofort eine PDF-Vorschau. Prüfen Sie das Ergebnis, denn die KI kann Inhalte umformulieren oder umstrukturieren.",
       },
       {
         question: "Kann ich eine .md-Datei in eine .tex-Datei umwandeln?",
@@ -1483,7 +1483,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
       <>
         <p>
           Dieser LaTeX-zu-Markdown-Konverter macht aus einem .tex-Dokument oder -Ausschnitt sauberes
-          Standard-Markdown. Ein KI-Modell (OpenAI gpt-4o-mini) schreibt Abschnitte in{" "}
+          Standard-Markdown. Ein KI-Modell (OpenAI gpt-5.4-nano) schreibt Abschnitte in{" "}
           <Cmd>#</Cmd>-Überschriften um, itemize und enumerate in Listen, tabular- und
           booktabs-Tabellen in Markdown-Tabellen, <Cmd>\textbf</Cmd> und <Cmd>\emph</Cmd> in Fett-
           und Kursivschrift, Code-Umgebungen in abgegrenzte Codeblöcke und <Cmd>\href</Cmd> in
@@ -1568,7 +1568,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
       {
         question: "Ist es kostenlos, und ist es besser als Pandoc?",
         answer:
-          "Es ist kostenlos und ohne Konto nutzbar. Das Tool nutzt ein KI-Modell (OpenAI gpt-4o-mini), das mit ungewöhnlichen Paketen und unordentlichem Quelltext zurechtkommt, dessen Ausgabe aber geprüft werden muss. Pandoc (pandoc paper.tex -o paper.md) ist deterministisch und für sehr lange Dokumente besser geeignet, muss aber lokal installiert werden.",
+          "Es ist kostenlos und ohne Konto nutzbar. Das Tool nutzt ein KI-Modell (OpenAI gpt-5.4-nano), das mit ungewöhnlichen Paketen und unordentlichem Quelltext zurechtkommt, dessen Ausgabe aber geprüft werden muss. Pandoc (pandoc paper.tex -o paper.md) ist deterministisch und für sehr lange Dokumente besser geeignet, muss aber lokal installiert werden.",
       },
     ],
     related: (
@@ -1666,7 +1666,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
         <p>
           Dieser MathML-zu-LaTeX-Konverter macht aus MathML-Markup LaTeX-Mathematik, die Sie in einen
           Artikel einfügen können. Fügen Sie ein <Cmd>{"<math>"}</Cmd>-Element ein: Ein KI-Modell
-          (OpenAI gpt-4o-mini) schreibt den Baum in amsmath-Code um. <Cmd>{"<mfrac>"}</Cmd> wird zu{" "}
+          (OpenAI gpt-5.4-nano) schreibt den Baum in amsmath-Code um. <Cmd>{"<mfrac>"}</Cmd> wird zu{" "}
           <Cmd>\frac</Cmd>, <Cmd>{"<msqrt>"}</Cmd> zu <Cmd>\sqrt</Cmd>, <Cmd>{"<msup>"}</Cmd> und{" "}
           <Cmd>{"<msub>"}</Cmd> werden zu Hoch- und Tiefstellungen, und <Cmd>{"<mtable>"}</Cmd> wird
           zu einer Matrix oder einem ausgerichteten Block. Griechische Buchstaben und Operatoren, die
@@ -1747,7 +1747,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
       {
         question: "Ist der MathML-zu-LaTeX-Konverter kostenlos?",
         answer:
-          "Ja, er ist kostenlos und erfordert kein Konto. Die Umwandlung nutzt OpenAI gpt-4o-mini, und die Vorschau kompiliert mit einer vollständigen TeX-Live-Distribution: So können Sie die Gleichung prüfen, bevor Sie sie verwenden.",
+          "Ja, er ist kostenlos und erfordert kein Konto. Die Umwandlung nutzt OpenAI gpt-5.4-nano, und die Vorschau kompiliert mit einer vollständigen TeX-Live-Distribution: So können Sie die Gleichung prüfen, bevor Sie sie verwenden.",
       },
     ],
     related: (
@@ -1771,7 +1771,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
           Dieser Konverter macht aus dem Code eines Mermaid-Diagramms TikZ: So kann ein
           Flussdiagramm, das in einer Markdown-Datei, einer GitHub-README oder in Notion skizziert
           wurde, als native Vektorgrafik in einen LaTeX-Artikel gelangen. Fügen Sie die
-          Mermaid-Definition ein: Ein KI-Modell (OpenAI gpt-4o-mini) schreibt jeden Knoten, jede
+          Mermaid-Definition ein: Ein KI-Modell (OpenAI gpt-5.4-nano) schreibt jeden Knoten, jede
           Beschriftung und jeden Pfeil in ein <Cmd>tikzpicture</Cmd> um, mit expliziten Positionen,
           damit sich keine Knoten überlappen, innerhalb eines vollständigen standalone- oder
           article-Dokuments, das tikz und die nötigen Bibliotheken lädt.
@@ -1854,7 +1854,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
       {
         question: "Ist der Mermaid-zu-LaTeX-Konverter kostenlos?",
         answer:
-          "Ja, er ist kostenlos und erfordert kein Konto. Die Umwandlung nutzt OpenAI gpt-4o-mini und liefert bis zu etwa 2.000 Tokens LaTeX, und die Vorschau kompiliert mit einer vollständigen TeX-Live-Distribution.",
+          "Ja, er ist kostenlos und erfordert kein Konto. Die Umwandlung nutzt OpenAI gpt-5.4-nano und liefert bis zu etwa 2.000 Tokens LaTeX, und die Vorschau kompiliert mit einer vollständigen TeX-Live-Distribution.",
       },
     ],
     related: (
@@ -1877,7 +1877,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
         <p>
           Dieser PGFPlots-Generator macht aus der Beschreibung eines Diagramms in Alltagssprache
           pgfplots-Code. Beschreiben Sie eine Funktion, eine Datenreihe oder einen Diagrammtyp: Ein
-          KI-Modell (OpenAI GPT-5) schreibt ein vollständiges LaTeX-Dokument mit einer kommentierten{" "}
+          KI-Modell (OpenAI gpt-5.4-mini) schreibt ein vollständiges LaTeX-Dokument mit einer kommentierten{" "}
           <Cmd>tikzpicture</Cmd>- und <Cmd>axis</Cmd>-Umgebung. Funktionsgraphen und
           Liniendiagramme, Balkendiagramme, Streudiagramme, Histogramme und 3D-Flächen, mit den
           gewünschten Achsenbeschriftungen, Bereichen, Legende und Farben.
@@ -1964,7 +1964,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
       {
         question: "Ist der PGFPlots-Generator kostenlos?",
         answer:
-          "Ja, er ist kostenlos und erfordert kein Konto. Der Code wird von einem KI-Modell (OpenAI GPT-5) geschrieben und mit einer vollständigen TeX-Live-Distribution kompiliert: Prüfen Sie in der Vorschau, ob er Ihrer Anfrage entspricht.",
+          "Ja, er ist kostenlos und erfordert kein Konto. Der Code wird von einem KI-Modell (OpenAI gpt-5.4-mini) geschrieben und mit einer vollständigen TeX-Live-Distribution kompiliert: Prüfen Sie in der Vorschau, ob er Ihrer Anfrage entspricht.",
       },
     ],
     related: (

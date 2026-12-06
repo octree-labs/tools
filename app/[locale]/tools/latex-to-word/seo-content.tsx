@@ -73,7 +73,7 @@ export default function LatexToWordSeoContent({ locale }: { locale?: string }) {
         <>
           <p>
             This LaTeX to Word converter turns a .tex document into an editable Microsoft Word
-            .docx file. It works in two passes. First, an AI model (OpenAI gpt-4o-mini) reads
+            .docx file. It works in two passes. First, an AI model (OpenAI gpt-5.4-nano) reads
             your LaTeX and rewrites it as clean semantic HTML, keeping <GuideCode>\section</GuideCode>{" "}
             headings, lists, <GuideCode>tabular</GuideCode> tables, bold and italic text, links
             and footnotes, and dropping the preamble and layout commands that mean nothing in

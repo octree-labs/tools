@@ -68,7 +68,7 @@ const faq: FaqJsonLdItem[] = [
   {
     question: "Is it free, and is it better than Pandoc?",
     answer:
-      "It is free and needs no account. It uses an AI model (OpenAI gpt-4o-mini), which copes with unusual packages and messy source but should be proofread. Pandoc (pandoc paper.tex -o paper.md) is deterministic and better for very long documents, but needs a local install.",
+      "It is free and needs no account. It uses an AI model (OpenAI gpt-5.4-nano), which copes with unusual packages and messy source but should be proofread. Pandoc (pandoc paper.tex -o paper.md) is deterministic and better for very long documents, but needs a local install.",
   },
 ];
 
@@ -82,7 +82,7 @@ export default function LatexToMarkdownSeoContent({ locale }: { locale?: string 
         <>
           <p>
             This LaTeX to Markdown converter turns a .tex document or snippet into clean,
-            standard Markdown. An AI model (OpenAI gpt-4o-mini) rewrites sections as{" "}
+            standard Markdown. An AI model (OpenAI gpt-5.4-nano) rewrites sections as{" "}
             <Cmd>#</Cmd> headings, itemize and enumerate as lists, tabular and booktabs tables as
             Markdown tables, <Cmd>\textbf</Cmd> and <Cmd>\emph</Cmd> as bold and italic, code
             environments as fenced code blocks and <Cmd>\href</Cmd> as links. Math stays as LaTeX
