@@ -1877,7 +1877,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
         <p>
           Dieser PGFPlots-Generator macht aus der Beschreibung eines Diagramms in Alltagssprache
           pgfplots-Code. Beschreiben Sie eine Funktion, eine Datenreihe oder einen Diagrammtyp: Ein
-          KI-Modell (OpenAI GPT-5) schreibt ein vollständiges LaTeX-Dokument mit einer kommentierten{" "}
+          KI-Modell (OpenAI gpt-5.4-mini) schreibt ein vollständiges LaTeX-Dokument mit einer kommentierten{" "}
           <Cmd>tikzpicture</Cmd>- und <Cmd>axis</Cmd>-Umgebung. Funktionsgraphen und
           Liniendiagramme, Balkendiagramme, Streudiagramme, Histogramme und 3D-Flächen, mit den
           gewünschten Achsenbeschriftungen, Bereichen, Legende und Farben.
@@ -1964,7 +1964,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
       {
         question: "Ist der PGFPlots-Generator kostenlos?",
         answer:
-          "Ja, er ist kostenlos und erfordert kein Konto. Der Code wird von einem KI-Modell (OpenAI GPT-5) geschrieben und mit einer vollständigen TeX-Live-Distribution kompiliert: Prüfen Sie in der Vorschau, ob er Ihrer Anfrage entspricht.",
+          "Ja, er ist kostenlos und erfordert kein Konto. Der Code wird von einem KI-Modell (OpenAI gpt-5.4-mini) geschrieben und mit einer vollständigen TeX-Live-Distribution kompiliert: Prüfen Sie in der Vorschau, ob er Ihrer Anfrage entspricht.",
       },
     ],
     related: (

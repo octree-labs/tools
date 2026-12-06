@@ -1883,7 +1883,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
         <p>
           Ce générateur PGFPlots transforme la description d’un graphique en langage courant en
           code pgfplots. Décrivez une fonction, une série de points ou un type de graphique : un
-          modèle d’IA (OpenAI GPT-5) écrit un document LaTeX complet avec un environnement{" "}
+          modèle d’IA (OpenAI gpt-5.4-mini) écrit un document LaTeX complet avec un environnement{" "}
           <Cmd>tikzpicture</Cmd> et <Cmd>axis</Cmd> commenté. Courbes de fonctions et graphiques
           linéaires, diagrammes en barres, nuages de points, histogrammes et surfaces 3D, avec les
           étiquettes d’axes, les plages, la légende et les couleurs demandées.
@@ -1970,7 +1970,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
       {
         question: "Le générateur PGFPlots est-il gratuit ?",
         answer:
-          "Oui, il est gratuit et ne demande aucun compte. Le code est écrit par un modèle d’IA (OpenAI GPT-5) et compilé avec une distribution TeX Live complète : vérifiez dans l’aperçu qu’il correspond à ce que vous avez demandé.",
+          "Oui, il est gratuit et ne demande aucun compte. Le code est écrit par un modèle d’IA (OpenAI gpt-5.4-mini) et compilé avec une distribution TeX Live complète : vérifiez dans l’aperçu qu’il correspond à ce que vous avez demandé.",
       },
     ],
     related: (

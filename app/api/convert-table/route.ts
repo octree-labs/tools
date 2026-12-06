@@ -8,7 +8,7 @@ export async function POST(request: NextRequest) {
     const { image, type } = await request.json();
     const fileData = image;
 
-    // For now, use GPT-4o-mini to convert table data to LaTeX
+    // Ask the model to convert the table data to LaTeX
     // In production, you might want to parse the files directly
     const response = await fetch('https://api.openai.com/v1/chat/completions', {
       method: 'POST',

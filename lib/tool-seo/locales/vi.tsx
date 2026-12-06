@@ -1847,7 +1847,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
         <p>
           Trình tạo PGFPlots này biến mô tả biểu đồ bằng ngôn ngữ thông thường thành mã pgfplots.
           Mô tả một hàm số, một tập điểm dữ liệu hoặc một loại biểu đồ: một mô hình AI (OpenAI
-          GPT-5) viết tài liệu LaTeX hoàn chỉnh với môi trường <Cmd>tikzpicture</Cmd> và{" "}
+          gpt-5.4-mini) viết tài liệu LaTeX hoàn chỉnh với môi trường <Cmd>tikzpicture</Cmd> và{" "}
           <Cmd>axis</Cmd> có chú thích. Đồ thị hàm số và biểu đồ đường, biểu đồ cột, biểu đồ phân
           tán, histogram và mặt 3D, với nhãn trục, khoảng giá trị, chú giải và màu sắc theo yêu
           cầu của bạn.
@@ -1932,7 +1932,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
       {
         question: "Trình tạo PGFPlots có miễn phí không?",
         answer:
-          "Có, miễn phí và không cần tài khoản. Mã được viết bởi một mô hình AI (OpenAI GPT-5) và biên dịch bằng bản phân phối TeX Live đầy đủ, nên hãy kiểm tra trong bản xem trước xem nó có đúng với yêu cầu của bạn không.",
+          "Có, miễn phí và không cần tài khoản. Mã được viết bởi một mô hình AI (OpenAI gpt-5.4-mini) và biên dịch bằng bản phân phối TeX Live đầy đủ, nên hãy kiểm tra trong bản xem trước xem nó có đúng với yêu cầu của bạn không.",
       },
     ],
     related: (

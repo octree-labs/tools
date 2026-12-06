@@ -1870,7 +1870,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
         <p>
           Questo generatore PGFPlots trasforma la descrizione a parole di un grafico in codice
           pgfplots. Descrivi una funzione, una serie di punti o un tipo di grafico: un modello di IA
-          (OpenAI GPT-5) scrive un documento LaTeX completo con un ambiente <Cmd>tikzpicture</Cmd>{" "}
+          (OpenAI gpt-5.4-mini) scrive un documento LaTeX completo con un ambiente <Cmd>tikzpicture</Cmd>{" "}
           e <Cmd>axis</Cmd> commentato. Grafici di funzioni e a linee, grafici a barre, grafici a
           dispersione, istogrammi e superfici 3D, con le etichette degli assi, gli intervalli, la
           legenda e i colori richiesti.
@@ -1956,7 +1956,7 @@ $\\displaystyle \\hat{H}\\psi = E\\psi$
       {
         question: "Il generatore PGFPlots è gratuito?",
         answer:
-          "Sì, è gratuito e non richiede alcun account. Il codice è scritto da un modello di IA (OpenAI GPT-5) e compilato con una distribuzione TeX Live completa: controlla nell’anteprima che corrisponda a ciò che hai chiesto.",
+          "Sì, è gratuito e non richiede alcun account. Il codice è scritto da un modello di IA (OpenAI gpt-5.4-mini) e compilato con una distribuzione TeX Live completa: controlla nell’anteprima che corrisponda a ciò che hai chiesto.",
       },
     ],
     related: (

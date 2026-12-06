@@ -67,6 +67,7 @@ export async function POST(request: NextRequest) {
       body: JSON.stringify({
         model: OPENAI_MODEL,
         ...OPENAI_REASONING,
+        // Only legal while OPENAI_REASONING is 'none': gpt-5.x rejects temperature once it reasons.
         temperature: 0,
         max_completion_tokens: 8000,
         messages: [
