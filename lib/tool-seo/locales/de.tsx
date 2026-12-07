@@ -216,11 +216,10 @@ const translations: ToolSeoLocale = {
     intro: (
       <>
         <p>
-          Ein PDF enthält die fertigen Seiten, nicht das LaTeX, aus dem sie entstanden sind. Ein PDF
-          in LaTeX umzuwandeln heißt daher, Text und Mathematik als bearbeitbaren Quelltext neu zu
-          erstellen. Der Weg hängt von der Herkunft des PDFs ab: Zu arXiv-Artikeln gibt es meist den
-          Originalquelltext, und für alles andere erstellt der Konverter auf dieser Seite das LaTeX
-          mit KI neu.
+          Dieser Konverter erstellt Text und Mathematik aus dem PDF als bearbeitbares LaTeX neu,
+          statt den Originalquelltext wiederherzustellen. Der Weg hängt von der Herkunft des PDFs
+          ab: Zu arXiv-Artikeln gibt es meist den Originalquelltext, und für alles andere erstellt
+          der Konverter auf dieser Seite das LaTeX mit KI neu.
         </p>
         <p>
           Laden Sie ein PDF mit höchstens 3 MB und 20 Seiten hoch und erhalten Sie ein vollständiges
@@ -258,7 +257,7 @@ const translations: ToolSeoLocale = {
       },
       {
         title: "Prüfen Sie die Mathematik",
-        body: "Die Erkennung macht bei dichten Formeln und Tabellen Fehler. Vergleichen Sie Indizes, Vorzeichen und Ausrichtung mit dem Original.",
+        body: "Vergleichen Sie Vorzeichen und Indizes in Gleichungen, jede Tabellenzelle und Literaturverweise mit dem Original-PDF. Eine erfolgreiche Kompilierung zeigt nur, dass der Code dargestellt werden kann, nicht, dass der Inhalt korrekt ist.",
       },
     ],
     faqHeading: "FAQ: PDF in LaTeX",
@@ -266,12 +265,12 @@ const translations: ToolSeoLocale = {
       {
         question: "Wie wandle ich ein PDF in LaTeX um?",
         answer:
-          "Ein PDF enthält seinen LaTeX-Quelltext nicht, Text und Mathematik müssen also neu erstellt werden. Für arXiv-Artikel laden Sie den Originalquelltext über den Link „TeX Source“ auf der arXiv-Seite des Artikels herunter. Für andere PDFs laden Sie die Datei (höchstens 3 MB und 20 Seiten) in den Konverter auf dieser Seite hoch und vergleichen die kompilierte Vorschau mit dem Original.",
+          "Dieser Konverter erstellt Text und Mathematik als LaTeX neu, statt den Originalquelltext wiederherzustellen. Für arXiv-Artikel laden Sie den Originalquelltext über den Link „TeX Source“ auf der arXiv-Seite des Artikels herunter. Für andere PDFs laden Sie die Datei (höchstens 3 MB und 20 Seiten) in den Konverter auf dieser Seite hoch und vergleichen die kompilierte Vorschau mit dem Original.",
       },
       {
         question: "Ist die Umwandlung von PDF in LaTeX kostenlos?",
         answer:
-          "Ja. Der PDF-Konverter, der Mathe-zu-LaTeX-Konverter und der Online-LaTeX-Editor erfordern kein Konto. Ein kostenloses Octree-Konto brauchen Sie nur, um das Ergebnis als Projekt zu speichern.",
+          "Ja. Die PDF-Konvertierung und die kompilierte Vorschau auf dieser Seite sind kostenlos und erfordern kein Konto. Um das Ergebnis als Projekt im Octree-Editor zu speichern, benötigen Sie ein Konto und müssen die Onboarding- und Tarifanforderungen erfüllen; dazu kann ein kostenpflichtiger Tarif gehören.",
       },
       {
         question: "Kann ich einen ganzen Artikel oder eine Abschlussarbeit umwandeln?",

@@ -216,11 +216,10 @@ const translations: ToolSeoLocale = {
     intro: (
       <>
         <p>
-          Un PDF contient les pages finales, pas le LaTeX qui les a produites : convertir un PDF
-          en LaTeX revient donc à recréer son texte et ses maths sous forme de source éditable. La
-          méthode dépend de l’origine du PDF : les articles arXiv sont généralement accompagnés de
-          leur source d’origine, et pour tout le reste, le convertisseur de cette page recrée le
-          LaTeX avec l’IA.
+          Ce convertisseur recrée le texte et les maths du PDF en LaTeX éditable plutôt que de
+          récupérer la source originale. La méthode dépend de l’origine du PDF : les articles arXiv
+          sont généralement accompagnés de leur source d’origine, et pour tout le reste, le
+          convertisseur de cette page recrée le LaTeX avec l’IA.
         </p>
         <p>
           Importez un PDF de 3 Mo et 20 pages maximum et récupérez un document LaTeX complet,
@@ -258,7 +257,7 @@ const translations: ToolSeoLocale = {
       },
       {
         title: "Relisez les maths",
-        body: "La reconnaissance fait des erreurs dans les formules et tableaux denses. Comparez indices, signes et alignements avec l’original.",
+        body: "Comparez les signes et indices des équations, chaque cellule des tableaux et les références avec le PDF original. Une compilation réussie confirme que le code peut être affiché, pas que le contenu est exact.",
       },
     ],
     faqHeading: "FAQ PDF vers LaTeX",
@@ -266,12 +265,12 @@ const translations: ToolSeoLocale = {
       {
         question: "Comment convertir un PDF en LaTeX ?",
         answer:
-          "Un PDF ne contient pas sa source LaTeX : le texte et les maths doivent être recréés. Pour les articles arXiv, téléchargez la source originale via le lien « TeX Source » de la page arXiv de l’article. Pour les autres PDF, importez le fichier (3 Mo et 20 pages maximum) dans le convertisseur de cette page, puis comparez l’aperçu compilé à l’original.",
+          "Ce convertisseur recrée le texte et les maths en LaTeX plutôt que de récupérer la source originale. Pour les articles arXiv, téléchargez la source originale via le lien « TeX Source » de la page arXiv de l’article. Pour les autres PDF, importez le fichier (3 Mo et 20 pages maximum) dans le convertisseur de cette page, puis comparez l’aperçu compilé à l’original.",
       },
       {
         question: "La conversion d’un PDF en LaTeX est-elle gratuite ?",
         answer:
-          "Oui. Le convertisseur de PDF, le convertisseur de maths en LaTeX et l’éditeur LaTeX en ligne ne demandent aucun compte. Un compte Octree gratuit n’est nécessaire que pour enregistrer le résultat comme projet.",
+          "Oui. La conversion de PDF et l’aperçu compilé sur cette page sont gratuits et ne nécessitent aucun compte. Enregistrer le résultat comme projet dans l’éditeur Octree nécessite un compte et dépend des conditions du parcours d’accueil et de l’offre, qui peuvent inclure une offre payante.",
       },
       {
         question: "Peut-on convertir un article entier ou une thèse ?",

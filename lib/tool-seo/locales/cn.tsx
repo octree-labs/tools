@@ -203,8 +203,8 @@ const translations: ToolSeoLocale = {
     intro: (
       <>
         <p>
-          PDF 保存的是排版完成的页面，而不是生成这些页面的 LaTeX 源码，因此把 PDF 转换为 LaTeX，实际上是把其中的文字和公式重新还原为可编辑的源码。具体做法取决于
-          PDF 的来源：arXiv 论文通常附有原始源码；其他 PDF 则可以用本页的转换工具借助 AI 重建 LaTeX。
+          本工具将 PDF 中的文字和公式重建为可编辑的 LaTeX，而不是恢复原始源码。具体做法取决于 PDF 的来源：arXiv 论文通常附有原始源码；其他 PDF
+          则可以用本页的转换工具借助 AI 重建 LaTeX。
         </p>
         <p>
           上传不超过 3 MB、20 页的 PDF，即可得到一份完整的 LaTeX 文档，并由 Octree 编译服务上的完整 TeX Live
@@ -239,7 +239,7 @@ const translations: ToolSeoLocale = {
       },
       {
         title: "仔细校对公式",
-        body: "复杂公式和表格容易识别出错。请对照原文核对下标、正负号和对齐方式。",
+        body: "请对照原始 PDF 检查公式的正负号和下标、每个表格单元格以及参考文献。编译成功只说明代码可以呈现，不代表内容准确。",
       },
     ],
     faqHeading: "PDF 转 LaTeX 常见问题",
@@ -247,12 +247,12 @@ const translations: ToolSeoLocale = {
       {
         question: "如何把 PDF 转换成 LaTeX？",
         answer:
-          "PDF 中不包含 LaTeX 源码，因此文字和公式需要重新还原。如果是 arXiv 论文，请在论文的 arXiv 页面通过 TeX Source 链接下载原始源码。其他 PDF 可以上传到本页的转换工具（不超过 3 MB、20 页），然后对照原文检查编译后的预览。",
+          "本工具将文字和公式重建为 LaTeX，而不是恢复原始源码。如果是 arXiv 论文，请在论文的 arXiv 页面通过 TeX Source 链接下载原始源码。其他 PDF 可以上传到本页的转换工具（不超过 3 MB、20 页），然后对照原文检查编译后的预览。",
       },
       {
         question: "PDF 转 LaTeX 免费吗？",
         answer:
-          "免费。PDF 转换工具、数学公式转 LaTeX 工具和在线 LaTeX 编辑器都无需账号。只有想把结果保存为项目时，才需要一个免费的 Octree 账号。",
+          "免费。本页的 PDF 转换和编译预览无需账号。要在 Octree 编辑器中将结果保存为项目，需要账号，并须满足入门流程和套餐要求，其中可能包括付费套餐。",
       },
       {
         question: "可以转换整篇论文或学位论文吗？",
