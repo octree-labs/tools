@@ -215,10 +215,10 @@ const translations: ToolSeoLocale = {
     intro: (
       <>
         <p>
-          Tệp PDF chứa các trang đã dàn xong, không chứa mã LaTeX tạo ra chúng; vì vậy chuyển PDF
-          sang LaTeX nghĩa là dựng lại văn bản và công thức thành mã nguồn có thể chỉnh sửa. Cách
-          làm phụ thuộc vào nguồn gốc của PDF: bài báo trên arXiv thường có sẵn mã nguồn gốc, còn
-          với mọi trường hợp khác, công cụ trên trang này dựng lại LaTeX bằng AI.
+          Công cụ này dựng lại văn bản và công thức trong PDF thành LaTeX có thể chỉnh sửa thay vì
+          khôi phục mã nguồn gốc. Cách làm phụ thuộc vào nguồn gốc của PDF: bài báo trên arXiv
+          thường có sẵn mã nguồn gốc, còn với mọi trường hợp khác, công cụ trên trang này dựng lại
+          LaTeX bằng AI.
         </p>
         <p>
           Tải lên tệp PDF tối đa 3 MB và 20 trang để nhận một tài liệu LaTeX hoàn chỉnh, được
@@ -255,7 +255,7 @@ const translations: ToolSeoLocale = {
       },
       {
         title: "Soát lại công thức",
-        body: "Việc nhận dạng có thể sai ở các công thức và bảng dày đặc. Hãy so sánh chỉ số dưới, dấu và căn chỉnh với bản gốc.",
+        body: "Đối chiếu dấu và chỉ số dưới trong phương trình, từng ô bảng và tài liệu tham khảo với PDF gốc. Biên dịch thành công chỉ xác nhận mã có thể hiển thị, không đảm bảo nội dung chính xác.",
       },
     ],
     faqHeading: "Câu hỏi thường gặp về chuyển PDF sang LaTeX",
@@ -263,12 +263,12 @@ const translations: ToolSeoLocale = {
       {
         question: "Làm sao chuyển PDF sang LaTeX?",
         answer:
-          "PDF không chứa mã nguồn LaTeX, nên văn bản và công thức phải được dựng lại. Với bài báo arXiv, hãy tải mã nguồn gốc qua liên kết “TeX Source” trên trang arXiv của bài báo. Với các PDF khác, tải tệp lên (tối đa 3 MB và 20 trang) công cụ trên trang này, rồi so sánh bản xem trước đã biên dịch với bản gốc.",
+          "Công cụ này dựng lại văn bản và công thức thành LaTeX thay vì khôi phục mã nguồn gốc. Với bài báo arXiv, hãy tải mã nguồn gốc qua liên kết “TeX Source” trên trang arXiv của bài báo. Với các PDF khác, tải tệp lên (tối đa 3 MB và 20 trang) công cụ trên trang này, rồi so sánh bản xem trước đã biên dịch với bản gốc.",
       },
       {
         question: "Chuyển PDF sang LaTeX có miễn phí không?",
         answer:
-          "Có. Công cụ chuyển PDF, công cụ chuyển toán sang LaTeX và trình soạn thảo LaTeX online đều không cần tài khoản. Bạn chỉ cần tài khoản Octree miễn phí để lưu kết quả thành dự án.",
+          "Có. Chuyển đổi PDF và bản xem trước đã biên dịch trên trang này đều miễn phí và không cần tài khoản. Lưu kết quả thành dự án trong trình soạn thảo Octree cần tài khoản và phải đáp ứng yêu cầu thiết lập ban đầu cùng điều kiện của gói, có thể bao gồm gói trả phí.",
       },
       {
         question: "Có thể chuyển cả một bài báo hay luận văn không?",

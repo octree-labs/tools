@@ -28,7 +28,7 @@ const tips = [
   },
   {
     title: "Proofread the math",
-    body: "Recognition makes mistakes in dense formulas and tables. Compare subscripts, signs and alignment against the original.",
+    body: "Compare equation signs and subscripts, each table cell and references against the original PDF. A successful compile confirms that the code renders, not that the content is accurate.",
   },
 ];
 
@@ -36,12 +36,12 @@ const faq: FaqJsonLdItem[] = [
   {
     question: "How do I convert a PDF to LaTeX?",
     answer:
-      "A PDF does not contain its LaTeX source, so the text and math have to be recreated. For arXiv papers, download the original source from the TeX Source link on the paper's arXiv page. For other PDFs, upload the file (up to 3 MB and 20 pages) to the converter on this page, then check the compiled preview against the original.",
+      "This converter recreates text and math as LaTeX rather than recovering the original source. For arXiv papers, download the original source from the TeX Source link on the paper's arXiv page when available. For other PDFs, upload the file (up to 3 MB and 20 pages) to the converter on this page, then check the compiled preview against the original.",
   },
   {
     question: "Is converting a PDF to LaTeX free?",
     answer:
-      "Yes. The PDF converter, the math to LaTeX converter and the online LaTeX editor need no account. A free Octree account is only needed to save the result as a project.",
+      "Yes. PDF conversion and the compiled preview on this page are free and need no account. Saving the result as a project in the Octree editor requires an account and is subject to onboarding and plan requirements, which may include a paid plan.",
   },
   {
     question: "Can I convert a whole paper or thesis?",
@@ -69,8 +69,8 @@ export default function PdfToLatexSeoContent({ locale }: { locale?: string }) {
       intro={
         <>
           <p>
-            A PDF stores the finished pages, not the LaTeX that produced them, so converting a PDF
-            to LaTeX means recreating its text and math as editable source. How you do that
+            This converter recreates the text and math in a PDF as editable LaTeX rather than
+            recovering the original source. How you do that
             depends on where the PDF came from: arXiv papers usually come with their original
             source, and for everything else the converter on this page recreates the LaTeX with
             AI.
