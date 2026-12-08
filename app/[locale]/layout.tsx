@@ -156,6 +156,16 @@ export default async function LocaleLayout({ children, params }: Props) {
 
   return (
     <html lang={toLanguageTag(locale)}>
+      <head>
+        {/* Mediavine ad script: must be in the server-rendered <head> so their verifier finds it. */}
+        <script
+          type="text/javascript"
+          async
+          data-noptimize="1"
+          data-cfasync="false"
+          src="//scripts.scriptwrapper.com/tags/36c60625-a8d7-481a-8350-4b90d74d08d9.js"
+        />
+      </head>
       <body className={satoshi.className}>
         <script
           type="application/ld+json"
