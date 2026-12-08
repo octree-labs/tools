@@ -38,7 +38,15 @@ const nextConfig: NextConfig = {
   skipTrailingSlashRedirect: true,
   async redirects() {
     // Restores the /page/ -> /page 308 for everything but the relay.
-    return [trailingSlashRedirect];
+    return [
+      // Mediavine hosts and updates our ads.txt; they ask for a 301 to it.
+      {
+        source: '/ads.txt',
+        destination: 'https://adstxt.journeymv.com/sites/36c60625-a8d7-481a-8350-4b90d74d08d9/ads.txt',
+        statusCode: 301,
+      },
+      trailingSlashRedirect,
+    ];
   },
   async rewrites() {
     return posthogRelayRewrites(process.env.NEXT_PUBLIC_POSTHOG_HOST);
