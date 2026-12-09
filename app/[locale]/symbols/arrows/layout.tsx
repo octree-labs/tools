@@ -3,7 +3,7 @@ import { generateSymbolMetadata } from '@/lib/generate-symbol-metadata';
 
 const defaultMetadata: Metadata = {
   title: "LaTeX Arrows – Right (\\rightarrow), Double (\\Rightarrow) & More",
-  description: "Copy every arrow in LaTeX: \\rightarrow (\\to), \\Rightarrow, \\leftrightarrow, \\mapsto, \\xrightarrow{text}, \\overleftrightarrow{AB} and inhibition arrows. Includes packages, math vs text mode & examples.",
+  description: "Copy every arrow in LaTeX: \\rightarrow (\\to), \\Rightarrow, \\leftrightarrow, \\mapsto, \\xrightarrow{text} and inhibition arrows, with packages and examples.",
   keywords: [
     // Core keywords
     "latex symbols",

@@ -1390,7 +1390,6 @@
     "faqModeBoth": "Les deux. {command} compile dans le texte comme dans $...$ ; dans une formule, gardez le mode mathématique pour les polices et l’espacement mathématiques.",
     "variantsHeading": "Variantes et formes courantes",
     "builtInBadge": "intégré",
-    "toolsHint": "Testez ce symbole dans l’aperçu LaTeX en ligne ou convertissez une équation en LaTeX.",
     "previewLink": "aperçu LaTeX en ligne",
     "equationLink": "convertisseur d’équation en LaTeX"
   }

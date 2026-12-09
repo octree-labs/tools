@@ -82,7 +82,7 @@ const faq: FaqJsonLdItem[] = [
   {
     question: "How do I preview or view a .tex file online?",
     answer:
-      "Paste the contents of your .tex file into the editor above and the online LaTeX viewer compiles it automatically within about a second. You can inspect the rendered PDF right next to the code and download the compiled PDF without signing up.",
+      "Paste the contents of your .tex file into the editor above and the online LaTeX viewer compiles it automatically as you type. You can inspect the rendered PDF right next to the code and download the compiled PDF without signing up.",
   },
   {
     question: "Why does a package like minted fail to compile?",
@@ -96,7 +96,7 @@ export default function LatexPreviewSeoContent({ locale }: { locale?: string }) 
     <LocalizedToolSeoContent
       slug="latex-preview"
       locale={locale}
-      heading="LaTeX preview & online viewer: free LaTeX editor and PDF compiler"
+      heading="Preview and edit LaTeX online"
       intro={
         <>
           <p>
@@ -118,7 +118,7 @@ export default function LatexPreviewSeoContent({ locale }: { locale?: string }) 
       steps={steps}
       tipsHeading="Common LaTeX errors and how to fix them"
       tips={tips}
-      faqHeading="LaTeX preview & online viewer FAQ"
+      faqHeading="LaTeX preview FAQ"
       faq={faq}
       related={
         <>

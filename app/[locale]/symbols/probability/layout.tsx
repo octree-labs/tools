@@ -3,7 +3,7 @@ import { generateSymbolMetadata } from '@/lib/generate-symbol-metadata';
 
 const defaultMetadata: Metadata = {
   title: "Probability Symbols in LaTeX – P, Expectation, Variance & More",
-  description: "Copy probability symbols in LaTeX: \\mathbb{P}, \\Pr, expectation \\mathbb{E}[X], variance \\operatorname{Var}(X), normal distribution \\mathcal{N}(\\mu,\\sigma^2), \\binom{n}{k} & independence.",
+  description: "Copy probability symbols in LaTeX: \\mathbb{P}, \\Pr, expectation \\mathbb{E}[X], variance \\operatorname{Var}(X), normal \\mathcal{N}(\\mu,\\sigma^2) and more.",
   keywords: [
     // Probability & statistics keywords
     "probability symbols",

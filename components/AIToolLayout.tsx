@@ -380,7 +380,7 @@ export default function AIToolLayout({
             <p className="text-lg text-gray-600 text-center">{description}</p>
           </div>
 
-          {/* Main Grid - Fixed 2 columns, no responsive breakpoints */}
+          {/* Main Grid - single column on mobile, 2 columns from lg up */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* Input Section */}
             <div className="flex flex-col">

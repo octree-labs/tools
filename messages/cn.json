@@ -1398,7 +1398,6 @@
     "faqModeBoth": "两者皆可。{command} 在正文和 $...$ 中都能编译；在公式中请保持数学模式，以获得数学字体和间距。",
     "variantsHeading": "变体与常见写法",
     "builtInBadge": "内置",
-    "toolsHint": "在在线 LaTeX 预览中测试此符号，或将公式转换为 LaTeX 代码。",
     "previewLink": "在线 LaTeX 预览",
     "equationLink": "公式转 LaTeX 转换器"
   }

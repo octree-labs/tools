@@ -32,9 +32,8 @@ export const quickRef: QuickRefRow[] = [
 ];
 
 const specializedArrows: QuickRefRow[] = [
-  { latex: "\\dashv", use: "Blunt / inhibition bar (left-pointing T-bar)" },
-  { latex: "\\mathrel{-\\!\\vert}", use: "Inline inhibition arrow (blunt right end, math mode)" },
-  { latex: "\\multimap", use: "Linear implication / ball-ended arrow", pkg: "amssymb" },
+  { latex: "\\dashv", use: "Inline blunt / inhibition bar (T-bar, no package)" },
+  { latex: "\\multimap", use: "Linear implication", pkg: "amssymb" },
   { latex: "\\overleftrightarrow{AB}", use: "Double-headed arrow over line AB", pkg: "amsmath" },
   { latex: "\\overrightarrow{AB}", use: "Right arrow over ray or vector AB" },
   { latex: "\\twoheadrightarrow", use: "Surjective / double-headed right arrow", pkg: "amssymb" },
@@ -74,7 +73,7 @@ const faq: FaqJsonLdItem[] = [
   {
     question: "How do I write an inhibition arrow in LaTeX?",
     answer:
-      "In inline math, use \\dashv (⊣) or the blunt arrow \\mathrel{-\\!\\vert} with no extra package, or \\multimap (⊸) with amssymb. For biology and pathway diagrams in TikZ, load \\usepackage{tikz} and \\usetikzlibrary{arrows.meta}, then draw a blunt T-bar arrow with \\draw[-{Bar}] (A) -- (B);.",
+      "In inline math, use \\dashv (⊣), which needs no extra package. For biology and pathway diagrams in TikZ, load \\usepackage{tikz} and \\usetikzlibrary{arrows.meta}, then draw a blunt T-bar arrow with \\draw[-{Bar}] (A) -- (B);.",
   },
   {
     question: "How do I write a double arrow in LaTeX?",
@@ -120,8 +119,8 @@ export default function ArrowsIntro() {
 
       <IntroH3>Inhibition arrow in LaTeX (TikZ &amp; math mode)</IntroH3>
       <IntroP>
-        Standard math fonts have <Cmd>\dashv</Cmd> (&dashv;) and you can build a simple inline
-        blunt arrow with <Cmd>A \mathrel{"{-\\!\\vert}"} B</Cmd> (no package required). In
+        For inline math, use <Cmd>\dashv</Cmd> (&dashv;) from the standard math fonts, as in{" "}
+        <Cmd>A \dashv B</Cmd> (no package required). In
         regulatory networks and biological pathways, the cleanest inhibition arrow uses TikZ with
         the <Cmd>arrows.meta</Cmd> library and the <Cmd>Bar</Cmd> tip:
       </IntroP>

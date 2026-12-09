@@ -98,7 +98,7 @@ export default function ComplexIntro() {
         <IntroLink href="/symbols/complex/imaginary-part">imaginary parts</IntroLink> are{" "}
         <Cmd>\Re</Cmd>/<Cmd>\Im</Cmd> or upright <Cmd>\operatorname{"{Re}"}</Cmd>/
         <Cmd>\operatorname{"{Im}"}</Cmd>, the modulus is <Cmd>\lvert z \rvert</Cmd> (see also{" "}
-        <IntroLink href="/symbols/number-theory">modulus &amp; number theory symbols</IntroLink>),
+        <IntroLink href="/symbols/brackets">absolute-value bars and brackets</IntroLink>),
         and quaternions use <Cmd>\mathbb{"{H}"}</Cmd>. For angles and arguments see our guide to{" "}
         <IntroLink href="https://www.useoctree.com/learn/greek-letters-math-symbols" external>
           Greek letters and math symbols

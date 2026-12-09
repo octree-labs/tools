@@ -3,7 +3,7 @@ import { generateSymbolMetadata } from '@/lib/generate-symbol-metadata';
 
 const defaultMetadata: Metadata = {
   title: "Mod, Modulo & Number Theory Symbols in LaTeX (\\bmod, \\pmod)",
-  description: "Write mod and modulo in LaTeX with \\bmod, \\pmod{n} and \\mod{n}, plus floor (\\lfloor x \\rfloor), ceiling (\\lceil x \\rceil), divides (\\mid), \\nmid, gcd, lcm & congruence (\\equiv).",
+  description: "Write mod in LaTeX with \\bmod, \\pmod{n} and \\mod{n}, plus floor (\\lfloor x \\rfloor), ceiling (\\lceil x \\rceil), divides (\\mid), gcd & congruence (\\equiv).",
   keywords: [
     // Core keywords
     "math symbols",

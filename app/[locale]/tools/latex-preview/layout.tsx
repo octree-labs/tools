@@ -3,7 +3,7 @@ import { generateToolMetadata } from '@/lib/generate-tool-metadata';
 
 const defaultMetadata: Metadata = {
   title: "LaTeX Preview & Viewer Online – Free LaTeX Editor & Compiler",
-  description: "Live LaTeX preview and online LaTeX viewer. Edit .tex code and render PDFs as you type with full TeX Live (pdfLaTeX, XeLaTeX, LuaLaTeX). Free, no account needed.",
+  description: "Edit LaTeX online with a live PDF preview. Free LaTeX editor, compiler and viewer with full TeX Live (pdfLaTeX, XeLaTeX, LuaLaTeX). No account needed.",
   keywords: [
     "edit latex online",
     "latex online editor",
@@ -39,7 +39,7 @@ const defaultMetadata: Metadata = {
   },
   openGraph: {
     title: "LaTeX Preview & Viewer Online – Free LaTeX Editor & Compiler",
-    description: "Live LaTeX preview and PDF viewer online. Full TeX Live, no account needed.",
+    description: "Edit LaTeX online with a live PDF preview. Full TeX Live, no account needed.",
     url: 'https://tools.useoctree.com/tools/latex-preview',
     siteName: 'Octree LaTeX Tools',
     locale: 'en_US',
@@ -48,7 +48,7 @@ const defaultMetadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: "LaTeX Preview & Viewer Online – Free LaTeX Editor & Compiler",
-    description: "Live LaTeX preview and PDF viewer online. Full TeX Live, no account needed.",
+    description: "Edit LaTeX online with a live PDF preview. Full TeX Live, no account needed.",
   },
 };
 

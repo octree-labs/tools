@@ -3,7 +3,7 @@ import { generateToolMetadata } from '@/lib/generate-tool-metadata';
 
 const defaultMetadata: Metadata = {
   title: "TikZ Online Generator – Free AI TikZ Diagram Maker & Preview",
-  description: "Create TikZ diagrams online with AI: describe flowcharts, graphs, trees, neural networks or commutative diagrams and get compilable TikZ code with live PDF preview. Free, no signup.",
+  description: "Create TikZ diagrams with AI: describe flowcharts, graphs, trees, neural networks or commutative diagrams and get compilable TikZ code. Free, no signup.",
   keywords: [
     // High-volume TikZ keywords
     "tikz",

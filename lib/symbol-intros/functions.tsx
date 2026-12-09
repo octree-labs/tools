@@ -58,7 +58,7 @@ const faq: FaqJsonLdItem[] = [
   {
     question: "How do I write injective and surjective arrows in LaTeX?",
     answer:
-      "An injective (one-to-one) arrow is \\hookrightarrow (↪, built in), a surjective (onto) arrow is \\twoheadrightarrow (↠, requires amssymb), and a bijection uses \\leftrightarrow or \\xrightarrow{\\sim} (amsmath).",
+      "An injective (one-to-one) arrow is \\hookrightarrow (↪, built in), a surjective (onto) arrow is \\twoheadrightarrow (↠, requires amssymb), and \\xrightarrow{\\sim} (amsmath) denotes an isomorphism. For a bijection, write f\\colon A \\to B and state that f is bijective; \\leftrightarrow is common for a one-to-one correspondence.",
   },
   {
     question: "How do I write f: A → B in LaTeX?",
@@ -97,7 +97,7 @@ export default function FunctionsIntro() {
         <Cmd>\twoheadrightarrow</Cmd> (<Cmd>amssymb</Cmd>), and an isomorphism arrow is{" "}
         <Cmd>\xrightarrow{"{\\sim}"}</Cmd>. Standard functions (<Cmd>\sin</Cmd>, <Cmd>\cos</Cmd>,{" "}
         <Cmd>\log</Cmd>, <Cmd>\exp</Cmd>, <Cmd>\lim</Cmd>, <Cmd>\ker</Cmd>) are built in and set
-        upright; wrap custom names like image or domain in <Cmd>\operatorname{"{Im}"}</Cmd> or{" "}
+        upright; wrap custom names like image or domain in <Cmd>\operatorname{"{im}"}</Cmd> or{" "}
         <Cmd>\DeclareMathOperator</Cmd>.{" "}
         <IntroLink href="/symbols/functions/piecewise-function">Piecewise functions</IntroLink> use
         the <Cmd>cases</Cmd> environment from <Cmd>amsmath</Cmd>. See also{" "}

@@ -3,7 +3,7 @@ import { generateSymbolMetadata } from '@/lib/generate-symbol-metadata';
 
 const defaultMetadata: Metadata = {
   title: "Boolean Algebra & XOR Symbol in LaTeX (\\oplus, \\land, \\lor)",
-  description: "Copy Boolean algebra & logic symbols in LaTeX: XOR (\\oplus, \\veebar), AND (\\land), OR (\\lor), NOT (\\lnot, \\overline{A}), NAND (\\barwedge), XNOR, true (\\top) & false (\\bot).",
+  description: "Copy Boolean algebra symbols in LaTeX: XOR (\\oplus, \\veebar), AND (\\land), OR (\\lor), NOT (\\lnot, \\overline{A}), NAND (\\barwedge), XNOR, \\top & \\bot.",
   keywords: [
     "xor latex",
     "latex and or symbol",

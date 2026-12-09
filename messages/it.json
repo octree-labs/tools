@@ -1257,7 +1257,7 @@
       },
       "arrows": {
         "title": "Frecce in LaTeX – Simbolo Freccia (\\rightarrow, \\Rightarrow)",
-        "description": "Tutti i simboli freccia in LaTeX pronti da copiare: \\rightarrow (\\to), \\Rightarrow, \\leftrightarrow, \\mapsto, \\xrightarrow e frecce lunghe con i relativi pacchetti.",
+        "description": "Tutti i simboli freccia in LaTeX da copiare: \\rightarrow (\\to), \\Rightarrow, \\leftrightarrow, \\mapsto, \\xrightarrow e frecce lunghe con i relativi pacchetti.",
         "keywords": "frecce LaTeX, freccia simbolo, freccia destra LaTeX, freccia sinistra LaTeX, doppia freccia LaTeX, implica LaTeX, simboli freccia, tipi frecce LaTeX, freccia su LaTeX, freccia giù LaTeX, freccia bidirezionale LaTeX, freccia lunga LaTeX"
       },
       "brackets": {
@@ -1546,7 +1546,6 @@
     "faqModeBoth": "Entrambe. {command} compila nel testo e dentro $...$; in una formula lascialo in modalità matematica, così usa i font e la spaziatura matematici.",
     "variantsHeading": "Varianti e forme comuni",
     "builtInBadge": "integrato",
-    "toolsHint": "Prova questo simbolo nell’anteprima LaTeX online o converti un’equazione in LaTeX.",
     "previewLink": "anteprima LaTeX online",
     "equationLink": "convertitore equazione in LaTeX"
   }

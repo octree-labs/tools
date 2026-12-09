@@ -1396,7 +1396,6 @@
     "faqModeBoth": "En ambos. {command} compila en el texto y dentro de $...$; en una fórmula déjalo en modo matemático para que use fuentes y espaciado matemáticos.",
     "variantsHeading": "Variantes y formas comunes",
     "builtInBadge": "integrado",
-    "toolsHint": "Prueba este símbolo en la vista previa de LaTeX en línea o convierte una ecuación a LaTeX.",
     "previewLink": "vista previa de LaTeX en línea",
     "equationLink": "convertidor de ecuaciones a LaTeX"
   }

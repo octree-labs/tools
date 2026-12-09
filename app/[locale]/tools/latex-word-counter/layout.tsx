@@ -3,7 +3,7 @@ import { generateToolMetadata } from '@/lib/generate-tool-metadata';
 
 const defaultMetadata: Metadata = {
   title: "LaTeX Word Count Online – Free LaTeX Word Counter (TeXcount)",
-  description: "Get an accurate LaTeX word count online with TeXcount. Paste your .tex source to count words in LaTeX—excluding commands, equations and comments, matching Overleaf totals.",
+  description: "Accurate LaTeX word count with TeXcount. Paste .tex source to count words, excluding commands, equations and comments. Should agree closely with Overleaf.",
   keywords: [
     "LaTeX word counter",
     "latex word count",

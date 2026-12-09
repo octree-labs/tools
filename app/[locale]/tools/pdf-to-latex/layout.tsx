@@ -3,7 +3,7 @@ import { generateToolMetadata } from '@/lib/generate-tool-metadata';
 
 const defaultMetadata: Metadata = {
   title: "PDF to LaTeX Converter – Convert PDF to LaTeX Online Free",
-  description: "Free online PDF to LaTeX converter. Upload a PDF with math equations, tables or text and get clean, compilable LaTeX code with a live PDF preview—no signup needed.",
+  description: "Free online PDF to LaTeX converter. Upload a PDF with math, tables or text and get clean, compilable LaTeX code with a live PDF preview. No signup needed.",
   keywords: [
     "convert PDF to LaTeX",
     "PDF to LaTeX converter",

@@ -3,7 +3,7 @@ import { generateSymbolMetadata } from '@/lib/generate-symbol-metadata';
 
 const defaultMetadata: Metadata = {
   title: "Complex Number Symbol (\\mathbb{C}), Conjugate & Re/Im in LaTeX",
-  description: "Write the complex number symbol ℂ (\\mathbb{C}), complex conjugate (\\bar{z}, \\overline{z}, z^*), real & imaginary parts (\\Re, \\Im, \\operatorname{Re}), modulus |z| & imaginary unit i.",
+  description: "Write the complex number symbol ℂ (\\mathbb{C}), conjugate (\\bar{z}, z^*), real & imaginary parts (\\Re, \\Im), modulus |z| and imaginary unit i in LaTeX.",
   keywords: [
     "complex number symbol",
     "symbol for complex numbers",

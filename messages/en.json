@@ -209,8 +209,8 @@
       "exportAsBib": "Export as .bib"
     },
     "latexPreview": {
-      "title": "LaTeX Preview & Online Viewer",
-      "subtitle": "Live LaTeX editor, compiler, and instant PDF viewer online",
+      "title": "LaTeX Preview & Online Editor",
+      "subtitle": "Edit LaTeX online with a live PDF preview",
       "codeLabel": "LaTeX Editor",
       "codeHint": "Edit your LaTeX code here",
       "previewLabel": "PDF Output",
@@ -325,7 +325,7 @@
       "exportAsMarkdown": "Export as Markdown"
     },
     "latexWordCounter": {
-      "title": "LaTeX Word Count & Counter",
+      "title": "LaTeX Word Counter",
       "subtitle": "Accurate TeXcount word count for LaTeX documents, excluding commands and math",
       "inputLabel": "LaTeX Document",
       "inputHint": "Paste or type your LaTeX code",
@@ -1553,7 +1553,6 @@
     "faqModeBoth": "Both. {command} compiles in running text as well as inside $...$; in a formula keep it in math mode so it gets math fonts and spacing.",
     "variantsHeading": "Variants and common forms",
     "builtInBadge": "built in",
-    "toolsHint": "Test this symbol in the online LaTeX preview or convert a handwritten equation to LaTeX.",
     "previewLink": "online LaTeX preview",
     "equationLink": "equation to LaTeX converter"
   }

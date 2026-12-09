@@ -3,7 +3,7 @@ import { generateSymbolMetadata } from '@/lib/generate-symbol-metadata';
 
 const defaultMetadata: Metadata = {
   title: "Function Composition (\\circ), Argmax & Mapping Symbols in LaTeX",
-  description: "Copy LaTeX function symbols: composition (\\circ), f \\colon A \\to B, \\mapsto, isomorphism (\\cong), \\arg\\max / \\arg\\min, surjective (\\twoheadrightarrow), injective & piecewise cases.",
+  description: "Copy LaTeX function symbols: composition (\\circ), f \\colon A \\to B, \\mapsto, isomorphism (\\cong), \\arg\\max, surjective (\\twoheadrightarrow) & piecewise cases.",
   keywords: [
     "isomorphism latex",
     "latex isomorphism",

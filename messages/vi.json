@@ -1091,7 +1091,6 @@
     "faqModeBoth": "Cả hai. {command} biên dịch được trong văn bản lẫn bên trong $...$; trong công thức hãy để nó ở chế độ toán để dùng phông chữ và khoảng cách toán học.",
     "variantsHeading": "Biến thể và cách viết phổ biến",
     "builtInBadge": "có sẵn",
-    "toolsHint": "Thử ký hiệu này trong trình xem trước LaTeX trực tuyến hoặc chuyển phương trình sang LaTeX.",
     "previewLink": "xem trước LaTeX trực tuyến",
     "equationLink": "chuyển phương trình sang LaTeX"
   }

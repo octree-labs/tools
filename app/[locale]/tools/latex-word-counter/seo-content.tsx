@@ -79,7 +79,7 @@ const faq: FaqJsonLdItem[] = [
   {
     question: "How do I check word count in Overleaf vs a standalone .tex file?",
     answer:
-      "In Overleaf, open Menu -> Word Count, which runs texcount on your project. If you are working locally or want a quick check without opening Overleaf, paste your .tex source above to run the same texcount engine in your browser with separate totals for body text, headings and captions.",
+      "In Overleaf, open Menu -> Word Count, which runs texcount on your project. If you are working locally or want a quick check without opening Overleaf, paste your .tex source above to run the same texcount engine on our server with separate totals for body text, headings and captions.",
   },
   {
     question: "Are the bibliography and comments included in the word count?",

@@ -1546,7 +1546,6 @@
     "faqModeBoth": "Beides. {command} kompiliert im Fließtext ebenso wie innerhalb von $...$; in einer Formel bleibt es im Mathematikmodus, damit es mathematische Schriften und Abstände erhält.",
     "variantsHeading": "Varianten und häufige Formen",
     "builtInBadge": "Standard",
-    "toolsHint": "Teste dieses Symbol in der Online-LaTeX-Vorschau oder wandle Gleichungen in LaTeX um.",
     "previewLink": "Online-LaTeX-Vorschau",
     "equationLink": "Gleichung-zu-LaTeX-Konverter"
   }

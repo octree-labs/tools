@@ -1132,7 +1132,6 @@
     "faqModeBoth": "Nos dois. {command} compila no texto corrido e dentro de $...$; em uma fórmula, mantenha-o no modo matemático para que use as fontes e o espaçamento matemáticos.",
     "variantsHeading": "Variantes e formas comuns",
     "builtInBadge": "nativo",
-    "toolsHint": "Teste este símbolo na pré-visualização LaTeX online ou converta uma equação para LaTeX.",
     "previewLink": "pré-visualização LaTeX online",
     "equationLink": "conversor de equação para LaTeX"
   }

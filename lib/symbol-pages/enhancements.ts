@@ -24,7 +24,7 @@ export const SYMBOL_PAGE_ENHANCEMENTS: Record<string, SymbolPageEnhancement> = {
   "\\rightarrow": {
     title: "Right Arrow in LaTeX (\\rightarrow, \\to) – Copy & Variants",
     metaDescription:
-      "Write a right arrow in LaTeX with \\rightarrow or \\to (→), built into LaTeX. Copy \\rightarrow, plus double (\\Rightarrow), long (\\longrightarrow), labeled (\\xrightarrow) and text-mode variants.",
+      "Write a right arrow in LaTeX with \\rightarrow or \\to (→), built in. Copy double (\\Rightarrow), long (\\longrightarrow), and labeled (\\xrightarrow) arrows.",
     variants: [
       { latex: "\\rightarrow", use: "Standard right arrow (→)" },
       { latex: "\\to", use: "Shorthand alias for \\rightarrow (limits, f: A → B)" },
@@ -61,7 +61,7 @@ export const SYMBOL_PAGE_ENHANCEMENTS: Record<string, SymbolPageEnhancement> = {
   "\\Rightarrow": {
     title: "Double Right Arrow in LaTeX (\\Rightarrow, \\implies) – Copy ⇒",
     metaDescription:
-      "Write a double right arrow in LaTeX with \\Rightarrow (⇒) or \\implies (amsmath). Copy double arrows, \\Leftrightarrow (⇔), \\Longleftrightarrow and stacked arrows (\\rightleftarrows).",
+      "Write a double right arrow in LaTeX with \\Rightarrow (⇒) or \\implies (amsmath). Copy \\Leftrightarrow (⇔), \\Longleftrightarrow and stacked arrows.",
     variants: [
       { latex: "\\Rightarrow", use: "Double right arrow / implies (⇒)" },
       { latex: "\\Longrightarrow", use: "Long double right arrow (⟹)" },
@@ -91,7 +91,7 @@ export const SYMBOL_PAGE_ENHANCEMENTS: Record<string, SymbolPageEnhancement> = {
   "\\leftrightarrow": {
     title: "Double-Headed Arrow in LaTeX (\\leftrightarrow, \\Leftrightarrow)",
     metaDescription:
-      "Write a two-headed arrow in LaTeX with \\leftrightarrow (↔) or double-line \\Leftrightarrow (⇔), built in. Copy \\longleftrightarrow, \\iff, \\overleftrightarrow{AB} and equilibrium arrows.",
+      "Write a two-headed arrow in LaTeX with \\leftrightarrow (↔) or \\Leftrightarrow (⇔), built in. Copy \\longleftrightarrow, \\iff, \\overleftrightarrow{AB} and more.",
     variants: [
       { latex: "\\leftrightarrow", use: "Two-headed left-right arrow (↔)" },
       { latex: "\\longleftrightarrow", use: "Long two-headed arrow (⟷)" },
@@ -114,7 +114,7 @@ export const SYMBOL_PAGE_ENHANCEMENTS: Record<string, SymbolPageEnhancement> = {
   "\\infty": {
     title: "Infinity Symbol in LaTeX (\\infty) – How to Write ∞",
     metaDescription:
-      "Write the infinity symbol in LaTeX with \\infty (∞) in math mode—no package needed. Copy \\infty, +\\infty, -\\infty, limits (x \\to \\infty), infinite sums and integrals.",
+      "Write the infinity symbol in LaTeX with \\infty (∞) in math mode, no package needed. Copy +\\infty, -\\infty, limits (x \\to \\infty) and infinite sums.",
     variants: [
       { latex: "\\infty", use: "Infinity symbol (∞)" },
       { latex: "+\\infty", use: "Positive infinity (+∞)" },
@@ -143,7 +143,7 @@ export const SYMBOL_PAGE_ENHANCEMENTS: Record<string, SymbolPageEnhancement> = {
   "\\nabla": {
     title: "Gradient Symbol in LaTeX (\\nabla) – Nabla, Del & Divergence",
     metaDescription:
-      "Write the gradient symbol in LaTeX with \\nabla (∇)—no package needed. Copy \\nabla f, \\nabla_\\theta L, divergence (\\nabla \\cdot F), curl (\\nabla \\times F) and Laplacian (\\nabla^2).",
+      "Write the gradient symbol in LaTeX with \\nabla (∇), no package needed. Copy \\nabla f, divergence (\\nabla \\cdot F), curl (\\nabla \\times F) and Laplacian.",
     variants: [
       { latex: "\\nabla", use: "Gradient / nabla / del symbol (∇)" },
       { latex: "\\nabla f", use: "Gradient of a scalar function f" },
@@ -171,7 +171,7 @@ export const SYMBOL_PAGE_ENHANCEMENTS: Record<string, SymbolPageEnhancement> = {
   "\\oplus": {
     title: "XOR Symbol & Direct Sum in LaTeX (\\oplus, \\veebar)",
     metaDescription:
-      "Write the XOR symbol in LaTeX with \\oplus (⊕), built in—or \\veebar (⊻) with amssymb. Copy A \\oplus B, XNOR, bitwise XOR, Boolean connectives and direct sum V \\oplus W.",
+      "Write the XOR symbol in LaTeX with \\oplus (⊕), built in, or \\veebar (⊻) with amssymb. Copy A \\oplus B, XNOR, bitwise XOR and direct sum V \\oplus W.",
     variants: [
       { latex: "\\oplus", use: "XOR (exclusive or) / direct sum (⊕)" },
       { latex: "A \\oplus B", use: "Boolean or bitwise XOR expression" },
@@ -200,7 +200,7 @@ export const SYMBOL_PAGE_ENHANCEMENTS: Record<string, SymbolPageEnhancement> = {
   "\\beth": {
     title: "Beth Number Symbol in LaTeX (\\beth) – ℶ₀, ℶ₁ & Cardinals",
     metaDescription:
-      "Write the beth number symbol ℶ in LaTeX with \\beth (requires amssymb). Copy \\beth_0, \\beth_1 = 2^{\\aleph_0}, \\aleph, \\gimel and \\daleth with set-theory examples.",
+      "Write the beth symbol ℶ in LaTeX with \\beth (requires amssymb). Copy \\beth_0, \\beth_1 = 2^{\\aleph_0}, \\aleph, \\gimel and \\daleth with set-theory examples.",
     variants: [
       { latex: "\\beth", use: "Beth symbol (ℶ)", pkg: "amssymb" },
       { latex: "\\beth_0", use: "Beth-null (ℶ₀ = ℵ₀)", pkg: "amssymb" },
@@ -228,7 +228,7 @@ export const SYMBOL_PAGE_ENHANCEMENTS: Record<string, SymbolPageEnhancement> = {
   "\\phi": {
     title: "Phi Symbol in LaTeX (\\phi, \\varphi, \\Phi) – Copy ϕ, φ, Φ",
     metaDescription:
-      "Write the Greek letter phi in LaTeX: \\phi (ϕ), \\varphi (φ, curly variant) and uppercase \\Phi (Φ)—all built in. Copy commands, Unicode, golden ratio and Euler's totient examples.",
+      "Write phi in LaTeX: \\phi (ϕ), \\varphi (φ, curly) and uppercase \\Phi (Φ), all built in. Copy commands, Unicode, golden ratio and Euler's totient examples.",
     variants: [
       { latex: "\\phi", use: "Lowercase straight/stroked phi (ϕ)" },
       { latex: "\\varphi", use: "Lowercase open/curly phi (φ, common in math)" },
@@ -256,7 +256,7 @@ export const SYMBOL_PAGE_ENHANCEMENTS: Record<string, SymbolPageEnhancement> = {
   "\\mathbb{P}": {
     title: "Probability Symbol in LaTeX (\\mathbb{P}, \\Pr) – Copy ℙ",
     metaDescription:
-      "Write the probability symbol in LaTeX with \\mathbb{P} (amssymb) or built-in \\Pr. Copy P(A \\mid B), expectation \\mathbb{E}[X], Var(X) and normal distribution notation.",
+      "Write the probability symbol in LaTeX with \\mathbb{P} (amssymb) or built-in \\Pr. Copy P(A \\mid B), expectation \\mathbb{E}[X], Var(X) and normal notation.",
     variants: [
       { latex: "\\mathbb{P}(A)", use: "Blackboard-bold probability measure", pkg: "amssymb" },
       { latex: "\\Pr(A)", use: "Upright Pr operator (built in)" },
