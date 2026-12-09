@@ -209,8 +209,8 @@
       "exportAsBib": "Export as .bib"
     },
     "latexPreview": {
-      "title": "LaTeX Preview",
-      "subtitle": "Live LaTeX editor with instant PDF preview",
+      "title": "LaTeX Preview & Online Viewer",
+      "subtitle": "Live LaTeX editor, compiler, and instant PDF viewer online",
       "codeLabel": "LaTeX Editor",
       "codeHint": "Edit your LaTeX code here",
       "previewLabel": "PDF Output",
@@ -325,8 +325,8 @@
       "exportAsMarkdown": "Export as Markdown"
     },
     "latexWordCounter": {
-      "title": "LaTeX Word Counter",
-      "subtitle": "Count words in your LaTeX documents accurately",
+      "title": "LaTeX Word Count & Counter",
+      "subtitle": "Accurate TeXcount word count for LaTeX documents, excluding commands and math",
       "inputLabel": "LaTeX Document",
       "inputHint": "Paste or type your LaTeX code",
       "resultsLabel": "Word Count",

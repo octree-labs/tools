@@ -1,5 +1,25 @@
-import type { ReactNode } from "react";
-import { getFaqJsonLd, serializeJsonLd, type FaqJsonLdItem } from "@/lib/json-ld";
+import { isValidElement, type ReactNode } from "react";
+import {
+  getBreadcrumbJsonLd,
+  getFaqJsonLd,
+  getHowToJsonLd,
+  serializeJsonLd,
+  type FaqJsonLdItem,
+} from "@/lib/json-ld";
+import { localizedPath } from "@/lib/seo";
+
+const SITE = "https://tools.useoctree.com";
+
+/** Extracts plain text from a ReactNode so JSON-LD never receives JSX objects. */
+function reactNodeToText(node: ReactNode): string {
+  if (node == null || typeof node === "boolean") return "";
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(reactNodeToText).join("");
+  if (isValidElement<{ children?: ReactNode }>(node)) {
+    return reactNodeToText(node.props.children);
+  }
+  return "";
+}
 
 /**
  * Editorial block rendered below a tool. It is a server component (no hooks)
@@ -22,13 +42,19 @@ export interface ToolSeoContentProps {
   steps: ToolSeoItem[];
   tipsHeading?: string;
   tips?: ToolSeoItem[];
+  /** Optional extra section (e.g. copyable examples or quick-reference table). */
+  extraSection?: ReactNode;
   faqHeading: string;
   /** Rendered as a list and as FAQPage JSON-LD; keep answers plain text. */
   faq: FaqJsonLdItem[];
   /** Closing line with the internal links (learn page, related tools). */
   related: ReactNode;
-  /** BCP 47 tag of a translated block, emitted as the FAQPage inLanguage. */
+  /** BCP 47 tag of a translated block, emitted as the FAQPage/HowTo inLanguage. */
   inLanguage?: string;
+  /** Tool URL slug (e.g. "pdf-to-latex"), used to emit BreadcrumbList JSON-LD. */
+  toolSlug?: string;
+  /** Route locale for BreadcrumbList URLs (defaults to "en"). */
+  locale?: string;
 }
 
 export function ToolSeoContent({
@@ -38,13 +64,29 @@ export function ToolSeoContent({
   steps,
   tipsHeading,
   tips,
+  extraSection,
   faqHeading,
   faq,
   related,
   inLanguage,
+  toolSlug,
+  locale = "en",
 }: ToolSeoContentProps) {
   // Chinese prose closes a run-in title with a full-width colon, not "."
   const titleEnd = inLanguage === "zh" ? "：" : ".";
+  const howToSteps = steps
+    .map((step) => ({
+      name: step.title,
+      text: reactNodeToText(step.body).replace(/\s+/g, " ").trim(),
+    }))
+    .filter((step) => step.name && step.text);
+  const breadcrumbJsonLd = toolSlug
+    ? getBreadcrumbJsonLd([
+        { name: "Octree LaTeX Tools", url: `${SITE}${localizedPath("", locale)}` },
+        { name: heading, url: `${SITE}${localizedPath(`/tools/${toolSlug}`, locale)}` },
+      ])
+    : null;
+
   return (
     <section className="bg-gray-50">
       <div className="mx-auto max-w-4xl px-6 pb-20 text-gray-700 leading-relaxed">
@@ -59,6 +101,8 @@ export function ToolSeoContent({
             </li>
           ))}
         </ol>
+
+        {extraSection && <div className="mb-10">{extraSection}</div>}
 
         {tipsHeading && tips && tips.length > 0 && (
           <>
@@ -89,6 +133,20 @@ export function ToolSeoContent({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(getFaqJsonLd(faq, inLanguage)) }}
         />
+        {howToSteps.length > 0 && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: serializeJsonLd(getHowToJsonLd(stepsHeading, howToSteps, inLanguage)),
+            }}
+          />
+        )}
+        {breadcrumbJsonLd && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
+          />
+        )}
       </div>
     </section>
   );

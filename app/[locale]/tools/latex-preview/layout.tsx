@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { generateToolMetadata } from '@/lib/generate-tool-metadata';
 
 const defaultMetadata: Metadata = {
-  title: "Edit LaTeX Online: Free LaTeX Editor, Compiler & Viewer",
-  description: "Edit LaTeX online and see the PDF as you type. Free LaTeX compiler and viewer with full TeX Live, pdfLaTeX, XeLaTeX and LuaLaTeX. No account needed.",
+  title: "LaTeX Preview & Viewer Online – Free LaTeX Editor & Compiler",
+  description: "Live LaTeX preview and online LaTeX viewer. Edit .tex code and render PDFs as you type with full TeX Live (pdfLaTeX, XeLaTeX, LuaLaTeX). Free, no account needed.",
   keywords: [
     "edit latex online",
     "latex online editor",
@@ -38,8 +38,8 @@ const defaultMetadata: Metadata = {
     canonical: '/tools/latex-preview',
   },
   openGraph: {
-    title: "Edit LaTeX Online: Free LaTeX Editor, Compiler & Viewer",
-    description: "Edit LaTeX online and see the PDF as you type. Full TeX Live, no account needed.",
+    title: "LaTeX Preview & Viewer Online – Free LaTeX Editor & Compiler",
+    description: "Live LaTeX preview and PDF viewer online. Full TeX Live, no account needed.",
     url: 'https://tools.useoctree.com/tools/latex-preview',
     siteName: 'Octree LaTeX Tools',
     locale: 'en_US',
@@ -47,8 +47,8 @@ const defaultMetadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Edit LaTeX Online: Free LaTeX Editor, Compiler & Viewer",
-    description: "Edit LaTeX online and see the PDF as you type. Full TeX Live, no account needed.",
+    title: "LaTeX Preview & Viewer Online – Free LaTeX Editor & Compiler",
+    description: "Live LaTeX preview and PDF viewer online. Full TeX Live, no account needed.",
   },
 };
 

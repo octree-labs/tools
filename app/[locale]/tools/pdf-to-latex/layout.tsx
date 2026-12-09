@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { generateToolMetadata } from '@/lib/generate-tool-metadata';
 
 const defaultMetadata: Metadata = {
-  title: "Convert PDF to LaTeX Online Free - PDF to LaTeX Converter",
-  description: "Free AI-powered tool to convert PDF documents with math equations and formulas to LaTeX code. Upload a PDF and get clean LaTeX output with a PDF preview.",
+  title: "PDF to LaTeX Converter – Convert PDF to LaTeX Online Free",
+  description: "Free online PDF to LaTeX converter. Upload a PDF with math equations, tables or text and get clean, compilable LaTeX code with a live PDF preview—no signup needed.",
   keywords: [
     "convert PDF to LaTeX",
     "PDF to LaTeX converter",

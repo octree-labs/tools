@@ -381,7 +381,7 @@ export default function AIToolLayout({
           </div>
 
           {/* Main Grid - Fixed 2 columns, no responsive breakpoints */}
-          <div className="grid grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* Input Section */}
             <div className="flex flex-col">
               {/* Header - Fixed height container */}

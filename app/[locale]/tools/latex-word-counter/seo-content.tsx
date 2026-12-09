@@ -1,8 +1,16 @@
 import Link from "next/link";
 import { ToolSeoContent } from "@/components/ToolSeoContent";
-import { getFaqJsonLd, serializeJsonLd, type FaqJsonLdItem } from "@/lib/json-ld";
-import { toLanguageTag } from "@/lib/seo";
+import {
+  getBreadcrumbJsonLd,
+  getFaqJsonLd,
+  getHowToJsonLd,
+  serializeJsonLd,
+  type FaqJsonLdItem,
+} from "@/lib/json-ld";
+import { localizedPath, toLanguageTag } from "@/lib/seo";
 import { getToolSeoTranslation } from "@/lib/tool-seo";
+
+const SITE = "https://tools.useoctree.com";
 
 /**
  * Editorial content rendered below the word counter. It is a server component
@@ -69,6 +77,11 @@ const faq: FaqJsonLdItem[] = [
       "It runs texcount, the Perl script shipped with TeX Live and MiKTeX, so the numbers match texcount -total on your machine; Overleaf's word count is also built on texcount, so totals should agree closely. The difference is that you do not need a local TeX installation or an account.",
   },
   {
+    question: "How do I check word count in Overleaf vs a standalone .tex file?",
+    answer:
+      "In Overleaf, open Menu -> Word Count, which runs texcount on your project. If you are working locally or want a quick check without opening Overleaf, paste your .tex source above to run the same texcount engine in your browser with separate totals for body text, headings and captions.",
+  },
+  {
     question: "Are the bibliography and comments included in the word count?",
     answer:
       "No. Comments after % are ignored, and texcount skips the bibliography by default, so references from \\bibliography or a thebibliography environment are not counted. Citation keys inside \\cite{...} are not counted as words either.",
@@ -78,8 +91,23 @@ const faq: FaqJsonLdItem[] = [
 export default function LatexWordCounterSeoContent({ locale = "en" }: { locale?: string }) {
   const translated = getToolSeoTranslation("latex-word-counter", locale);
   if (translated) {
-    return <ToolSeoContent {...translated} inLanguage={toLanguageTag(locale)} />;
+    return (
+      <ToolSeoContent
+        {...translated}
+        toolSlug="latex-word-counter"
+        locale={locale}
+        inLanguage={toLanguageTag(locale)}
+      />
+    );
   }
+  const howToJsonLd = getHowToJsonLd(
+    "How to count words in LaTeX",
+    steps.map((s) => ({ name: s.title, text: s.body })),
+  );
+  const breadcrumbJsonLd = getBreadcrumbJsonLd([
+    { name: "Octree LaTeX Tools", url: `${SITE}${localizedPath("", locale)}` },
+    { name: "LaTeX Word Count Online", url: `${SITE}${localizedPath("/tools/latex-word-counter", locale)}` },
+  ]);
   return (
     <section className="bg-gray-50">
       <div className="mx-auto max-w-4xl px-6 pb-20 text-gray-700 leading-relaxed">
@@ -123,11 +151,19 @@ export default function LatexWordCounterSeoContent({ locale = "en" }: { locale?:
         </dl>
 
         <p className="text-sm text-gray-600">
-          Need the document in another format? Try the{" "}
+          Need to edit and compile your paper? Open it in the{" "}
+          <Link href="/tools/latex-preview" className="text-blue-600 hover:text-blue-700 underline underline-offset-2">
+            online LaTeX preview
+          </Link>
+          , export a .docx with the{" "}
           <Link href="/tools/latex-to-word" className="text-blue-600 hover:text-blue-700 underline underline-offset-2">
             LaTeX to Word converter
-          </Link>{" "}
-          if your submission needs a .docx, or browse the{" "}
+          </Link>
+          , extract source from a PDF with{" "}
+          <Link href="/tools/pdf-to-latex" className="text-blue-600 hover:text-blue-700 underline underline-offset-2">
+            PDF to LaTeX
+          </Link>
+          , or browse the{" "}
           <Link href="/symbols" className="text-blue-600 hover:text-blue-700 underline underline-offset-2">
             LaTeX symbol reference
           </Link>
@@ -137,6 +173,14 @@ export default function LatexWordCounterSeoContent({ locale = "en" }: { locale?:
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(getFaqJsonLd(faq)) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(howToJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
         />
       </div>
     </section>

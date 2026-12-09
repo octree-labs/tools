@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { generateToolMetadata } from '@/lib/generate-tool-metadata';
 
-const title = "Equation to LaTeX Converter – Math & Handwritten Equations | Free";
+const title = "Equation to LaTeX Converter – Math, Formula & Image to LaTeX";
 const description =
-  "Free equation to LaTeX converter. Type a math equation or upload a photo, screenshot or handwritten equation and get clean LaTeX code with a live preview.";
+  "Free online equation to LaTeX converter. Type a math formula, paste a Word equation, or upload a screenshot or handwritten equation to get clean LaTeX code with live preview.";
 
 const defaultMetadata: Metadata = {
   title,

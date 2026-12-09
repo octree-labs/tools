@@ -1,6 +1,18 @@
-import { IntroLink } from "@/lib/symbol-intros/ui";
+import { CompilableExample, IntroLink } from "@/lib/symbol-intros/ui";
 import type { FaqJsonLdItem } from "@/lib/json-ld";
 import { LocalizedToolSeoContent } from "@/lib/tool-seo";
+
+const tikzStarter = `\\documentclass[tikz,border=6pt]{standalone}
+\\usetikzlibrary{arrows.meta, positioning}
+\\begin{document}
+\\begin{tikzpicture}[node distance=1.8cm, box/.style={draw, rounded corners, minimum width=2cm, minimum height=0.9cm}]
+  \\node[box] (a) {Input};
+  \\node[box, right=of a] (b) {Process};
+  \\node[box, right=of b] (c) {Output};
+  \\draw[-{Stealth}] (a) -- (b);
+  \\draw[-{Stealth}] (b) -- (c);
+\\end{tikzpicture}
+\\end{document}`;
 
 const steps = [
   {
@@ -54,6 +66,11 @@ const faq: FaqJsonLdItem[] = [
       "Yes. Generating, previewing, copying and downloading the code needs no account. A free Octree account is only needed to save the diagram as a project.",
   },
   {
+    question: "Can it generate tikz-cd commutative diagrams and pgfplots graphs?",
+    answer:
+      "Yes—mention tikz-cd in your prompt for commutative diagrams with labeled arrows. For data charts, axes and function plots, our dedicated pgfplots generator produces cleaner code.",
+  },
+  {
     question: "Will the code work in Overleaf?",
     answer:
       "Yes. The output is a standard LaTeX document that loads tikz and standard TikZ libraries, and compiles with pdfLaTeX, so it works in Overleaf, Octree and local TeX distributions.",
@@ -65,14 +82,14 @@ export default function TikzGeneratorSeoContent({ locale }: { locale?: string })
     <LocalizedToolSeoContent
       slug="tikz-generator"
       locale={locale}
-      heading="TikZ online: generate TikZ diagrams from a description"
+      heading="TikZ online generator & diagram maker"
       intro={
         <>
           <p>
-            This TikZ generator writes TikZ code from a plain-English description of a diagram.
-            It produces a complete LaTeX document with a commented tikzpicture and the libraries
-            it needs, such as positioning, arrows.meta and shapes, so you get a working starting
-            point instead of a blank page.
+            This TikZ online generator writes TikZ code from a plain-English description of a
+            diagram. It produces a complete LaTeX document with a commented tikzpicture and the
+            libraries it needs, such as positioning, arrows.meta and shapes, so you get a working
+            starting point instead of a blank page.
           </p>
           <p>
             The preview compiles the code with a full TeX Live distribution on the Octree compile
@@ -84,20 +101,29 @@ export default function TikzGeneratorSeoContent({ locale }: { locale?: string })
       }
       stepsHeading="How to create a TikZ diagram online"
       steps={steps}
+      extraSection={
+        <>
+          <h3 className="text-xl font-semibold text-gray-900 mb-3">Minimal TikZ flowchart template</h3>
+          <p className="mb-3">
+            Want a quick standalone starting point to edit in the{" "}
+            <IntroLink href="/tools/latex-preview">online LaTeX preview</IntroLink>? Copy this
+            minimal TikZ diagram:
+          </p>
+          <CompilableExample code={tikzStarter} />
+        </>
+      }
       tipsHeading="Tips for better TikZ diagrams"
       tips={tips}
       faqHeading="TikZ generator FAQ"
       faq={faq}
       related={
         <>
-          Learn the syntax in the{" "}
-          <IntroLink href="https://www.useoctree.com/learn/tikz" external>
-            TikZ guide
-          </IntroLink>
-          , edit TikZ code in the{" "}
-          <IntroLink href="/tools/latex-preview">online LaTeX editor</IntroLink>, or turn an
-          existing picture into code with{" "}
-          <IntroLink href="/tools/image-to-tikz">image to TikZ</IntroLink>.
+          Turn a sketch into TikZ with{" "}
+          <IntroLink href="/tools/image-to-tikz">image to TikZ</IntroLink>, plot functions with the{" "}
+          <IntroLink href="/tools/pgfplots-generator">PGFPlots generator</IntroLink>, convert
+          Mermaid charts via <IntroLink href="/tools/mermaid-to-latex">Mermaid to LaTeX</IntroLink>,
+          browse <IntroLink href="/symbols/arrows">LaTeX arrow symbols</IntroLink>, or edit TikZ
+          live in the <IntroLink href="/tools/latex-preview">online LaTeX preview</IntroLink>.
         </>
       }
     />

@@ -1,8 +1,17 @@
 import Link from "next/link";
 import { ToolSeoContent } from "@/components/ToolSeoContent";
-import { getFaqJsonLd, serializeJsonLd, type FaqJsonLdItem } from "@/lib/json-ld";
-import { toLanguageTag } from "@/lib/seo";
+import {
+  getBreadcrumbJsonLd,
+  getFaqJsonLd,
+  getHowToJsonLd,
+  serializeJsonLd,
+  type FaqJsonLdItem,
+} from "@/lib/json-ld";
+import { localizedPath, toLanguageTag } from "@/lib/seo";
+import { QuickRefTable, type QuickRefRow } from "@/lib/symbol-intros/ui";
 import { getToolSeoTranslation } from "@/lib/tool-seo";
+
+const SITE = "https://tools.useoctree.com";
 
 /**
  * Editorial content rendered below the converter. It is a server component
@@ -12,11 +21,24 @@ import { getToolSeoTranslation } from "@/lib/tool-seo";
  * ToolSeoContent instead.
  */
 
+const commonEquations: QuickRefRow[] = [
+  { latex: "x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}", use: "Quadratic formula" },
+  { latex: "\\frac{a}{b}", use: "Fraction" },
+  { latex: "\\int_{a}^{b} f(x)\\,dx", use: "Definite integral" },
+  { latex: "\\sum_{i=1}^{n} x_i", use: "Summation" },
+  { latex: "\\lim_{x \\to \\infty} f(x)", use: "Limit to infinity" },
+  {
+    latex: "\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}",
+    use: "2×2 matrix",
+    pkg: "amsmath",
+  },
+];
+
 const steps = [
   {
     title: "Enter or upload your equation",
     body:
-      "Type the equation in plain language (\"integral of x squared from 0 to 1\"), paste it in any notation, or drop in an image: a screenshot of a textbook formula, a photo of a whiteboard, or a handwritten equation from your iPad or phone.",
+      "Type the equation in plain language (\"integral of x squared from 0 to 1\"), paste a formula from Word or a web page, or drop in an image: a screenshot of a textbook formula, a photo of a whiteboard, or a handwritten equation from your iPad or phone.",
   },
   {
     title: "Convert to LaTeX",
@@ -40,8 +62,8 @@ const useCases = [
     body: "Move equations from notes, slides or older PDFs into your manuscript as clean, editable LaTeX.",
   },
   {
-    title: "Lecture notes",
-    body: "Photograph the board or your notebook after class and convert each formula into LaTeX for your notes.",
+    title: "Word equations and MathML",
+    body: "Paste a formula copied from Microsoft Word or screenshot a complex equation to turn it into clean LaTeX code.",
   },
   {
     title: "Screenshots of textbook formulas",
@@ -65,6 +87,11 @@ const faq: FaqJsonLdItem[] = [
       "Yes. Upload a photo or scan of a handwritten equation as JPEG, PNG, GIF or WebP, including handwriting exported from an iPad or tablet app. Clear, high-contrast images with one equation per picture give the most accurate LaTeX.",
   },
   {
+    question: "Can I convert a Microsoft Word equation or textbook screenshot to LaTeX?",
+    answer:
+      "Yes. Screenshot the Word equation or textbook formula and drop the PNG/JPEG above, or paste plain math text directly. If you copied raw MathML markup from Word or a webpage, you can also use our dedicated MathML to LaTeX converter.",
+  },
+  {
     question: "Is the equation to LaTeX converter free?",
     answer:
       "Yes. The converter is free to use and does not require an account. You can copy the LaTeX, download a .tex file or a compiled PDF, or open the result in the Octree editor.",
@@ -79,8 +106,27 @@ const faq: FaqJsonLdItem[] = [
 export default function EquationToLatexSeoContent({ locale = "en" }: { locale?: string }) {
   const translated = getToolSeoTranslation("equation-to-latex", locale);
   if (translated) {
-    return <ToolSeoContent {...translated} inLanguage={toLanguageTag(locale)} />;
+    return (
+      <ToolSeoContent
+        {...translated}
+        toolSlug="equation-to-latex"
+        locale={locale}
+        inLanguage={toLanguageTag(locale)}
+      />
+    );
   }
+  const howToJsonLd = getHowToJsonLd(
+    "How to convert an equation to LaTeX",
+    steps.map((s) => ({ name: s.title, text: s.body })),
+  );
+  const breadcrumbJsonLd = getBreadcrumbJsonLd([
+    { name: "Octree LaTeX Tools", url: `${SITE}${localizedPath("", locale)}` },
+    {
+      name: "Equation to LaTeX Converter",
+      url: `${SITE}${localizedPath("/tools/equation-to-latex", locale)}`,
+    },
+  ]);
+
   return (
     <section className="bg-gray-50">
       <div className="mx-auto max-w-4xl px-6 pb-20 text-gray-700 leading-relaxed">
@@ -88,9 +134,9 @@ export default function EquationToLatexSeoContent({ locale = "en" }: { locale?: 
           How the equation to LaTeX converter works
         </h2>
         <p className="mb-6">
-          Convert any math equation to LaTeX in three steps. The tool accepts typed equations,
-          screenshots and handwritten equations, and produces LaTeX you can paste straight into
-          a paper, homework or set of notes.
+          Convert any math equation or formula to LaTeX code online in three steps. The tool
+          accepts typed equations, Word formulas, screenshots and handwritten math, and produces
+          clean LaTeX you can paste straight into a paper, homework or set of notes.
         </p>
         <ol className="list-decimal pl-6 space-y-3 mb-12">
           {steps.map((step) => (
@@ -99,6 +145,17 @@ export default function EquationToLatexSeoContent({ locale = "en" }: { locale?: 
             </li>
           ))}
         </ol>
+
+        <h2 className="text-2xl font-semibold text-gray-900 mb-3">
+          Common LaTeX equations (copy &amp; paste)
+        </h2>
+        <p className="mb-4">
+          Need a standard formula right away? Copy any of these directly into math mode (
+          <code>$...$</code> or <code>\[...\]</code>):
+        </p>
+        <div className="mb-12">
+          <QuickRefTable rows={commonEquations} />
+        </div>
 
         <h2 className="text-2xl font-semibold text-gray-900 mb-3">
           What people use it for
@@ -124,14 +181,25 @@ export default function EquationToLatexSeoContent({ locale = "en" }: { locale?: 
         </dl>
 
         <p className="text-sm text-gray-600">
-          Looking for the commands behind the output? Browse the{" "}
-          <Link href="/symbols" className="text-blue-600 hover:text-blue-700 underline underline-offset-2">
-            LaTeX symbol reference
+          Looking for individual commands? Browse{" "}
+          <Link href="/symbols/math" className="text-blue-600 hover:text-blue-700 underline underline-offset-2">
+            math symbols
+          </Link>{" "}
+          and{" "}
+          <Link href="/symbols/arrows" className="text-blue-600 hover:text-blue-700 underline underline-offset-2">
+            LaTeX arrows
           </Link>
-          . Plain-text math goes straight into the box above; to keep editing the result as a
-          full document, use the{" "}
+          . You can also convert full papers with{" "}
+          <Link href="/tools/pdf-to-latex" className="text-blue-600 hover:text-blue-700 underline underline-offset-2">
+            PDF to LaTeX
+          </Link>
+          , convert MathML with{" "}
+          <Link href="/tools/mathml-to-latex" className="text-blue-600 hover:text-blue-700 underline underline-offset-2">
+            MathML to LaTeX
+          </Link>
+          , or compile a full document in the{" "}
           <Link href="/tools/latex-preview" className="text-blue-600 hover:text-blue-700 underline underline-offset-2">
-            online LaTeX editor
+            online LaTeX preview
           </Link>
           .
         </p>
@@ -139,6 +207,14 @@ export default function EquationToLatexSeoContent({ locale = "en" }: { locale?: 
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(getFaqJsonLd(faq)) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(howToJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
         />
       </div>
     </section>
