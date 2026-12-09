@@ -1106,9 +1106,9 @@
           "keywords": "letras griegas LaTeX, alfa LaTeX, beta LaTeX, gamma LaTeX, delta LaTeX, épsilon LaTeX, theta LaTeX, lambda LaTeX, pi LaTeX, sigma LaTeX, omega LaTeX, phi LaTeX, alfabeto griego LaTeX"
         },
         "arrows": {
-          "title": "Símbolos de Flechas LaTeX - Todos los Tipos de Flechas",
-          "description": "Lista completa de símbolos de flechas LaTeX. Derecha, izquierda, arriba, abajo, flechas dobles y más.",
-          "keywords": "flechas LaTeX, flecha derecha LaTeX, flecha izquierda LaTeX, flecha doble LaTeX, implica LaTeX, símbolos de flechas, tipos de flechas LaTeX, flecha arriba LaTeX, flecha abajo LaTeX, flecha bidireccional LaTeX, flecha larga LaTeX"
+          "title": "Flechas en LaTeX – Símbolos de Flecha (\\rightarrow, \\Rightarrow)",
+          "description": "Todas las flechas en LaTeX listas para copiar: \\rightarrow (\\to), \\Rightarrow, \\leftrightarrow, \\mapsto, \\xrightarrow y flechas largas con sus paquetes.",
+          "keywords": "flecha en latex, flechas LaTeX, flecha derecha LaTeX, flecha izquierda LaTeX, flecha doble LaTeX, implica LaTeX, símbolos de flechas, tipos de flechas LaTeX, flecha arriba LaTeX, flecha abajo LaTeX, flecha bidireccional LaTeX, flecha larga LaTeX"
         },
         "brackets": {
           "title": "Paréntesis y Delimitadores LaTeX",

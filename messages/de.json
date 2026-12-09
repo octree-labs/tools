@@ -1256,8 +1256,8 @@
         "keywords": "griechische Buchstaben LaTeX, Alpha LaTeX, Beta LaTeX, Gamma LaTeX, Delta LaTeX, Epsilon LaTeX, Theta LaTeX, Lambda LaTeX, Pi LaTeX, Sigma LaTeX, Omega LaTeX, Phi LaTeX, griechisches Alphabet LaTeX"
       },
       "arrows": {
-        "title": "LaTeX Pfeil-Symbole - Alle Pfeiltypen",
-        "description": "Vollständige Liste der LaTeX-Pfeilsymbole. Rechts, links, oben, unten, Doppelpfeile und mehr.",
+        "title": "LaTeX Pfeile – Alle Pfeil-Symbole (\\rightarrow, \\Rightarrow)",
+        "description": "Alle LaTeX-Pfeile zum Kopieren: \\rightarrow (\\to), \\Rightarrow, \\leftrightarrow, \\mapsto, \\xrightarrow und lange Pfeile, inkl. Paketen.",
         "keywords": "LaTeX Pfeile, Rechtspfeil LaTeX, Linkspfeil LaTeX, Doppelpfeil LaTeX, Implikation LaTeX, Pfeilsymbole, LaTeX Pfeiltypen, Aufwärtspfeil LaTeX, Abwärtspfeil LaTeX, bidirektionaler Pfeil LaTeX, langer Pfeil LaTeX"
       },
       "brackets": {

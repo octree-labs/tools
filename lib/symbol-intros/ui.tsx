@@ -152,6 +152,18 @@ export function Pre({ children }: { children: ReactNode }) {
   );
 }
 
+/** Minimal compilable LaTeX block with a one-click copy button. */
+export function CompilableExample({ code }: { code: string }) {
+  return (
+    <div className="relative mb-4">
+      <pre className="p-3 pr-20 bg-gray-50 border border-gray-200 rounded-lg text-sm text-gray-800 overflow-x-auto">
+        <code>{code}</code>
+      </pre>
+      <CopyLatexButton latex={code} className="absolute top-2 right-2 bg-white" />
+    </div>
+  );
+}
+
 export function IntroP({ children }: { children: ReactNode }) {
   return <p className="mb-3 last:mb-0">{children}</p>;
 }

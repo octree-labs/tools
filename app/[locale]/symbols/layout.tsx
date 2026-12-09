@@ -2,11 +2,12 @@
 
 import { Suspense } from "react";
 import Link from "next/link";
+import { Link as LocaleLink } from "@/src/i18n/navigation";
 import { useRouter, useSearchParams, usePathname, useSelectedLayoutSegments } from "next/navigation";
 import { symbolSlugToTranslationKey } from "@/lib/symbol-categories";
 import { useTranslations } from 'next-intl';
 
-import { Search, ArrowLeft } from "lucide-react";
+import { Search } from "lucide-react";
 import { GitHubIcon } from "@/components/icons/github";
 import { RedditIcon } from "@/components/icons/reddit";
 import { DiscordIcon } from "@/components/icons/discord";
@@ -50,9 +51,12 @@ function SymbolsLayoutContent({
     const segments = useSelectedLayoutSegments();
     const segment = segments[0] ?? null;
     const categoryKey = segment ? symbolSlugToTranslationKey[segment] : undefined;
-    const heading = categoryKey && t.has(`categories.${categoryKey}.title`)
+    const categoryTitle = categoryKey && t.has(`categories.${categoryKey}.title`)
         ? t(`categories.${categoryKey}.title`)
-        : t('title');
+        : undefined;
+    const heading = categoryKey && t.has(`categories.${categoryKey}.h1`)
+        ? t(`categories.${categoryKey}.h1`)
+        : categoryTitle ?? t('title');
     const subheading = categoryKey && t.has(`categories.${categoryKey}.description`)
         ? t(`categories.${categoryKey}.description`)
         : t('description');
@@ -69,21 +73,28 @@ function SymbolsLayoutContent({
         );
     }
 
+    const isCategory = segment !== null;
+
     return (
         <div className="min-h-screen bg-gray-50">
-            <div className="bg-gradient-to-b from-gray-100 to-gray-50 pt-16 pb-12">
+            <div className={`bg-gradient-to-b from-gray-100 to-gray-50 ${isCategory ? "pt-8 pb-6" : "pt-16 pb-12"}`}>
                 <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="relative flex items-center justify-center mb-6">
-                        {segment !== null && (
-                            <Link
-                                href="/symbols"
-                                className="absolute left-0 inline-flex items-center gap-2 text-gray-500 hover:text-gray-900 transition-colors text-sm"
-                            >
-                                <ArrowLeft className="h-4 w-4" />
-                                {t('backToSymbols')}
-                            </Link>
-                        )}
-                        <div className="flex items-center gap-2">
+                    {isCategory ? (
+                        <nav aria-label="Breadcrumb" className="max-w-3xl mx-auto text-sm text-gray-500 mb-4">
+                            <ol className="flex flex-wrap items-center gap-1.5">
+                                <li>
+                                    <LocaleLink href="/symbols" className="hover:text-gray-900 transition-colors">
+                                        {t('title')}
+                                    </LocaleLink>
+                                </li>
+                                <li aria-hidden="true">/</li>
+                                <li aria-current="page" className="text-gray-900 font-medium">
+                                    {categoryTitle ?? heading}
+                                </li>
+                            </ol>
+                        </nav>
+                    ) : (
+                        <div className="flex items-center justify-center gap-2 mb-6">
                             <Link
                                 href="https://github.com/octree-labs/octree"
                                 target="_blank"
@@ -112,12 +123,12 @@ function SymbolsLayoutContent({
                                 <DiscordIcon className="h-5 w-5" />
                             </Link>
                         </div>
-                    </div>
+                    )}
 
-                    <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4 text-center">
+                    <h1 className={`${isCategory ? "text-3xl sm:text-4xl mb-2" : "text-4xl sm:text-5xl mb-4"} font-bold text-gray-900 text-center`}>
                         {heading}
                     </h1>
-                    <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto text-center">
+                    <p className={`${isCategory ? "text-base mb-5" : "text-lg mb-8"} text-gray-600 max-w-2xl mx-auto text-center`}>
                         {subheading}
                     </p>
 
@@ -126,7 +137,7 @@ function SymbolsLayoutContent({
                             <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                                 <Search className="h-5 w-5 text-gray-400" />
                             </div>
-                            <Suspense fallback={<div className="h-10 w-full bg-gray-100 rounded-lg animate-pulse" />}>
+                            <Suspense fallback={<div className="h-[46px] w-full bg-gray-100 rounded-lg animate-pulse" />}>
                                 <SearchInput key={pathname} />
                             </Suspense>
                         </div>

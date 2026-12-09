@@ -1100,8 +1100,8 @@
           "keywords": "lettres grecques LaTeX, alpha LaTeX, bêta LaTeX, gamma LaTeX, delta LaTeX, epsilon LaTeX, thêta LaTeX, lambda LaTeX, pi LaTeX, sigma LaTeX, oméga LaTeX, phi LaTeX, alphabet grec LaTeX, mu LaTeX, rho LaTeX"
         },
         "arrows": {
-          "title": "Symboles de Flèches LaTeX - Tous les Types de Flèches",
-          "description": "Liste complète des symboles de flèches LaTeX. Droite, gauche, haut, bas, doubles flèches et plus.",
+          "title": "Flèches LaTeX – Tous les symboles flèche (\\rightarrow, \\Rightarrow)",
+          "description": "Toutes les flèches en LaTeX à copier : \\rightarrow (\\to), \\Rightarrow, \\leftrightarrow, \\mapsto, \\xrightarrow et doubles flèches avec leurs packages.",
           "keywords": "flèches LaTeX, flèche droite LaTeX, flèche gauche LaTeX, flèche double LaTeX, implique LaTeX, symboles flèches, types de flèches LaTeX, flèche haut LaTeX, flèche bas LaTeX, flèche bidirectionnelle LaTeX, longue flèche LaTeX, rightarrow, leftarrow"
         },
         "brackets": {

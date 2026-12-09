@@ -883,7 +883,8 @@
       },
       "arrows": {
         "title": "Arrow Symbols",
-        "description": "Directional arrows, double arrows, and harpoons for LaTeX documents.",
+        "h1": "LaTeX Arrows",
+        "description": "Copy-ready LaTeX arrows: right arrow (\\rightarrow), double arrows (\\Rightarrow), maps-to, labeled & inhibition arrows.",
         "subtitle": "Directional and Double Arrows"
       },
       "latin": {
@@ -913,7 +914,8 @@
       },
       "probability": {
         "title": "Probability & Statistics",
-        "description": "Probability, expectation, variance, and distributions.",
+        "h1": "Probability Symbols in LaTeX",
+        "description": "Copy-ready commands for probability (\\mathbb{P}, \\Pr), expectation (\\mathbb{E}), variance, distributions and binomials.",
         "subtitle": "Probability and Statistical Notation"
       },
       "computerScience": {
@@ -923,7 +925,8 @@
       },
       "numberTheory": {
         "title": "Number Theory",
-        "description": "Divisibility, modular arithmetic, and number-theoretic functions.",
+        "h1": "Mod, Modulo & Number Theory Symbols in LaTeX",
+        "description": "Copy-ready LaTeX for mod (\\bmod, \\pmod{n}), modulus, floor, ceiling, divides (\\mid), gcd, lcm and congruence.",
         "subtitle": "Divisibility and Modular Arithmetic"
       },
       "physics": {
@@ -981,17 +984,20 @@
       },
       "functions": {
         "title": "Functions & Mapping",
-        "description": "Function notation, maps, composition, and domain/codomain.",
+        "h1": "Function, Composition & Argmax Symbols in LaTeX",
+        "description": "Copy-ready LaTeX for function composition (\\circ), isomorphism (\\cong), f: A → B, \\mapsto, \\argmax and surjections.",
         "subtitle": "Function Notation and Composition"
       },
       "order": {
         "title": "Inequalities & Order",
-        "description": "Precedes, succeeds, min, max, inf, sup, and bounds.",
+        "h1": "Less Than, Greater Than & Order Symbols in LaTeX",
+        "description": "Copy-ready LaTeX for <, >, \\leq, \\geq, \\ll, \\gg, curly less-than (\\prec), negations and bounds.",
         "subtitle": "Ordering and Bound Notation"
       },
       "boolean": {
         "title": "Boolean Algebra",
-        "description": "Logic gates, AND, OR, NOT, XOR, NAND, and boolean operations.",
+        "h1": "Boolean Algebra & XOR Symbols in LaTeX",
+        "description": "Copy-ready LaTeX for XOR (\\oplus, \\veebar), AND (\\land), OR (\\lor), NOT (\\lnot), NAND and logic gates.",
         "subtitle": "Logic Gates and Boolean Operations"
       },
       "optimization": {
@@ -1026,7 +1032,8 @@
       },
       "complex": {
         "title": "Complex Numbers",
-        "description": "Imaginary unit, conjugate, modulus, argument, and polar form.",
+        "h1": "Complex Number Symbols in LaTeX",
+        "description": "Copy-ready LaTeX for complex numbers (\\mathbb{C}), complex conjugate (\\bar{z}, z^*), Re, Im, modulus and polar form.",
         "subtitle": "Complex Number Notation"
       },
       "trigonometry": {

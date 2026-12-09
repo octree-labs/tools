@@ -1256,9 +1256,9 @@
         "keywords": "lettere greche LaTeX, alfa LaTeX, beta LaTeX, gamma LaTeX, delta LaTeX, epsilon LaTeX, theta LaTeX, lambda LaTeX, pi LaTeX, sigma LaTeX, omega LaTeX, phi LaTeX, alfabeto greco LaTeX"
       },
       "arrows": {
-        "title": "Simboli freccia LaTeX - Tutti i tipi di frecce",
-        "description": "Lista completa simboli freccia LaTeX. Destra, sinistra, su, giù, doppie frecce e altro.",
-        "keywords": "frecce LaTeX, freccia destra LaTeX, freccia sinistra LaTeX, doppia freccia LaTeX, implica LaTeX, simboli freccia, tipi frecce LaTeX, freccia su LaTeX, freccia giù LaTeX, freccia bidirezionale LaTeX, freccia lunga LaTeX"
+        "title": "Frecce in LaTeX – Simbolo Freccia (\\rightarrow, \\Rightarrow)",
+        "description": "Tutti i simboli freccia in LaTeX pronti da copiare: \\rightarrow (\\to), \\Rightarrow, \\leftrightarrow, \\mapsto, \\xrightarrow e frecce lunghe con i relativi pacchetti.",
+        "keywords": "frecce LaTeX, freccia simbolo, freccia destra LaTeX, freccia sinistra LaTeX, doppia freccia LaTeX, implica LaTeX, simboli freccia, tipi frecce LaTeX, freccia su LaTeX, freccia giù LaTeX, freccia bidirezionale LaTeX, freccia lunga LaTeX"
       },
       "brackets": {
         "title": "Parentesi e delimitatori LaTeX",
