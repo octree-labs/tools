@@ -1387,7 +1387,12 @@
     "faqModeMath": "Seulement en mode mathématique. Hors de $...$, LaTeX s’arrête avec \"Missing $ inserted\" : dans le texte, écrivez ${command}$.",
     "faqModeMathUnicode": "Si vous voulez seulement le glyphe dans le texte, collez le caractère Unicode {char} (avec XeLaTeX ou LuaLaTeX et une police qui le contient).",
     "faqModeTextOnly": "{command} est une commande du mode texte : utilisez-la dans le texte, ou entourez-la de \\text dans une formule.",
-    "faqModeBoth": "Les deux. {command} compile dans le texte comme dans $...$ ; dans une formule, gardez le mode mathématique pour les polices et l’espacement mathématiques."
+    "faqModeBoth": "Les deux. {command} compile dans le texte comme dans $...$ ; dans une formule, gardez le mode mathématique pour les polices et l’espacement mathématiques.",
+    "variantsHeading": "Variantes et formes courantes",
+    "builtInBadge": "intégré",
+    "toolsHint": "Testez ce symbole dans l’aperçu LaTeX en ligne ou convertissez une équation en LaTeX.",
+    "previewLink": "aperçu LaTeX en ligne",
+    "equationLink": "convertisseur d’équation en LaTeX"
   }
 }
   

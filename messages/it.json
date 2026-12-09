@@ -1543,6 +1543,11 @@
     "faqModeMath": "Solo in modalità matematica. Fuori da $...$ LaTeX si ferma con \"Missing $ inserted\", quindi nel testo scrivi ${command}$.",
     "faqModeMathUnicode": "Se ti serve solo il glifo nel testo, incolla invece il carattere Unicode {char} (con XeLaTeX o LuaLaTeX e un font che lo contenga).",
     "faqModeTextOnly": "{command} è un comando della modalità testo: usalo nel testo oppure racchiudilo in \\text all'interno di una formula.",
-    "faqModeBoth": "Entrambe. {command} compila nel testo e dentro $...$; in una formula lascialo in modalità matematica, così usa i font e la spaziatura matematici."
+    "faqModeBoth": "Entrambe. {command} compila nel testo e dentro $...$; in una formula lascialo in modalità matematica, così usa i font e la spaziatura matematici.",
+    "variantsHeading": "Varianti e forme comuni",
+    "builtInBadge": "integrato",
+    "toolsHint": "Prova questo simbolo nell’anteprima LaTeX online o converti un’equazione in LaTeX.",
+    "previewLink": "anteprima LaTeX online",
+    "equationLink": "convertitore equazione in LaTeX"
   }
 }

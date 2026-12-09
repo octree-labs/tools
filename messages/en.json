@@ -1543,6 +1543,11 @@
     "faqModeMath": "Only in math mode. Outside $...$ LaTeX stops with \"Missing $ inserted\", so write ${command}$ in running text.",
     "faqModeMathUnicode": "If you only need the glyph in text, paste the Unicode character {char} instead (with XeLaTeX or LuaLaTeX and a font that has it).",
     "faqModeTextOnly": "{command} is a text-mode command: use it in running text, or wrap it in \\text inside a formula.",
-    "faqModeBoth": "Both. {command} compiles in running text as well as inside $...$; in a formula keep it in math mode so it gets math fonts and spacing."
+    "faqModeBoth": "Both. {command} compiles in running text as well as inside $...$; in a formula keep it in math mode so it gets math fonts and spacing.",
+    "variantsHeading": "Variants and common forms",
+    "builtInBadge": "built in",
+    "toolsHint": "Test this symbol in the online LaTeX preview or convert a handwritten equation to LaTeX.",
+    "previewLink": "online LaTeX preview",
+    "equationLink": "equation to LaTeX converter"
   }
 }

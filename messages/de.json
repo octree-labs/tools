@@ -1543,6 +1543,11 @@
     "faqModeMath": "Nur im Mathematikmodus. Außerhalb von $...$ bricht LaTeX mit \"Missing $ inserted\" ab, schreiben Sie im Fließtext also ${command}$.",
     "faqModeMathUnicode": "Wenn Sie nur das Zeichen im Text brauchen, fügen Sie stattdessen das Unicode-Zeichen {char} ein (mit XeLaTeX oder LuaLaTeX und einer Schrift, die es enthält).",
     "faqModeTextOnly": "{command} ist ein Textmodus-Befehl: Verwenden Sie ihn im Fließtext oder setzen Sie ihn in einer Formel in \\text.",
-    "faqModeBoth": "Beides. {command} kompiliert im Fließtext ebenso wie innerhalb von $...$; in einer Formel bleibt es im Mathematikmodus, damit es mathematische Schriften und Abstände erhält."
+    "faqModeBoth": "Beides. {command} kompiliert im Fließtext ebenso wie innerhalb von $...$; in einer Formel bleibt es im Mathematikmodus, damit es mathematische Schriften und Abstände erhält.",
+    "variantsHeading": "Varianten und häufige Formen",
+    "builtInBadge": "Standard",
+    "toolsHint": "Teste dieses Symbol in der Online-LaTeX-Vorschau oder wandle Gleichungen in LaTeX um.",
+    "previewLink": "Online-LaTeX-Vorschau",
+    "equationLink": "Gleichung-zu-LaTeX-Konverter"
   }
 }

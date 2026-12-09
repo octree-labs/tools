@@ -1088,6 +1088,11 @@
     "faqModeMath": "Chỉ trong chế độ toán. Bên ngoài $...$ LaTeX sẽ dừng với lỗi \"Missing $ inserted\", vì vậy trong văn bản hãy viết ${command}$.",
     "faqModeMathUnicode": "Nếu chỉ cần hình ký tự trong văn bản, hãy dán ký tự Unicode {char} (với XeLaTeX hoặc LuaLaTeX và một phông chữ có ký tự đó).",
     "faqModeTextOnly": "{command} là lệnh của chế độ văn bản: dùng nó trong văn bản, hoặc đặt trong \\text khi ở bên trong công thức.",
-    "faqModeBoth": "Cả hai. {command} biên dịch được trong văn bản lẫn bên trong $...$; trong công thức hãy để nó ở chế độ toán để dùng phông chữ và khoảng cách toán học."
+    "faqModeBoth": "Cả hai. {command} biên dịch được trong văn bản lẫn bên trong $...$; trong công thức hãy để nó ở chế độ toán để dùng phông chữ và khoảng cách toán học.",
+    "variantsHeading": "Biến thể và cách viết phổ biến",
+    "builtInBadge": "có sẵn",
+    "toolsHint": "Thử ký hiệu này trong trình xem trước LaTeX trực tuyến hoặc chuyển phương trình sang LaTeX.",
+    "previewLink": "xem trước LaTeX trực tuyến",
+    "equationLink": "chuyển phương trình sang LaTeX"
   }
 }

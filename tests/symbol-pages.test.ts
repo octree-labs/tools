@@ -23,6 +23,8 @@ import {
 } from '../lib/symbol-pages';
 import { buildSymbolPageModel, type SymbolPageModel, type SymbolPageT } from '../lib/symbol-pages/model';
 import { getSymbolCopy } from '../lib/symbol-pages/content';
+import { SYMBOL_PAGE_ENHANCEMENTS } from '../lib/symbol-pages/enhancements';
+import katex from 'katex';
 import {
   SYMBOL_PAGE_TEXT_LOCALES,
   getSymbolPageText,
@@ -91,7 +93,7 @@ for (const locale of Object.keys(locales)) {
     assert.equal(titles.size, list.length);
     assert.equal(new Set(list.map((m) => m.metaDescription)).size, list.length);
     for (const m of list) {
-      assert.equal(m.faq.length, 3);
+      assert.ok(m.faq.length >= 3, `${symbolPagePath(m.ref)} has fewer than 3 FAQs`);
       for (const item of m.faq) assert.ok(item.question.trim() && item.answer.trim());
     }
   });
@@ -423,4 +425,23 @@ test('locale source files never lose a LaTeX spacing command to a JS escape', ()
     }
   }
   assert.deepEqual(bad, []);
+});
+
+test('curated symbol page enhancements target real pages and render cleanly in KaTeX', () => {
+  for (const [cmd, enh] of Object.entries(SYMBOL_PAGE_ENHANCEMENTS)) {
+    const model = enModels.find((m) => m.ref.latex === cmd);
+    assert.ok(model, `enhancement key ${cmd} has no matching symbol page`);
+    if (enh.title) assert.equal(model.title, enh.title);
+    if (enh.metaDescription) assert.equal(model.metaDescription, enh.metaDescription);
+    if (enh.variants) {
+      assert.ok(enh.variants.length > 0, `${cmd}: empty variants`);
+      const seen = new Set<string>();
+      for (const row of enh.variants) {
+        assert.ok(!seen.has(row.latex), `${cmd}: duplicate variant ${row.latex}`);
+        seen.add(row.latex);
+        assert.ok(row.use.trim(), `${cmd}: empty use for ${row.latex}`);
+        katex.renderToString(row.preview ?? row.latex, { throwOnError: true, strict: false });
+      }
+    }
+  }
 });
