@@ -1,6 +1,7 @@
 import type { FaqJsonLdItem } from "@/lib/json-ld";
 import {
   Cmd,
+  CompilableExample,
   IntroFaq,
   IntroH2,
   IntroH3,
@@ -22,6 +23,18 @@ export const quickRef: QuickRefRow[] = [
   { latex: "\\binom{n}{k}", use: "Binomial coefficient", pkg: "amsmath" },
 ];
 
+const minimalExample = `\\documentclass{article}
+\\usepackage{amsmath, amssymb}
+\\DeclareMathOperator{\\Var}{Var}
+\\begin{document}
+If $X \\sim \\mathcal{N}(\\mu, \\sigma^2)$, then:
+\\[
+  \\mathbb{P}(A \\mid B) = \\frac{\\mathbb{P}(A \\cap B)}{\\mathbb{P}(B)}, \\quad
+  \\mathbb{E}[X] = \\mu, \\quad
+  \\Var(X) = \\sigma^2.
+\\]
+\\end{document}`;
+
 const faq: FaqJsonLdItem[] = [
   {
     question: "How do I write the probability symbol in LaTeX?",
@@ -38,47 +51,70 @@ const faq: FaqJsonLdItem[] = [
     answer:
       "Variance has no built-in command, so write \\operatorname{Var}(X) with amsmath, or declare \\DeclareMathOperator{\\Var}{Var} in the preamble and use \\Var(X). The standard deviation is \\sigma and the variance can also be written \\sigma^2.",
   },
+  {
+    question: "How do I write the normal distribution symbol in LaTeX?",
+    answer:
+      "Write X \\sim \\mathcal{N}(\\mu, \\sigma^2) in math mode. \\sim (distributed as), \\mathcal{N} (calligraphic N), \\mu and \\sigma are all built into standard LaTeX with no extra package.",
+  },
+  {
+    question: "How do I write a binomial coefficient in LaTeX?",
+    answer:
+      "Load \\usepackage{amsmath} and write \\binom{n}{k} (or \\dbinom{n}{k} for display size and \\tbinom{n}{k} for inline text size).",
+  },
+  {
+    question: "How do I write probability 'and', 'or', and independence in LaTeX?",
+    answer:
+      "Event intersection ('A and B') is A \\cap B and union ('A or B') is A \\cup B, both built in. Statistical independence is written X \\perp\\!\\!\\!\\perp Y (no package) or \\indep via a custom macro.",
+  },
 ];
 
 export default function ProbabilityIntro() {
   return (
     <IntroSection>
-      <IntroH2>Probability and statistics symbols in LaTeX</IntroH2>
+      <IntroH2>Most used probability symbols in LaTeX</IntroH2>
       <IntroP>
-        The probability symbol in LaTeX is <Cmd>\Pr</Cmd> or <Cmd>\mathbb{"{P}"}</Cmd>, and the
-        expectation operator is <Cmd>\mathbb{"{E}"}[X]</Cmd>. The table lists the eight commands
-        people use most, with the package each one needs; the full list of probability and
-        statistics symbols follows below.
+        The{" "}
+        <IntroLink href="/symbols/probability/probability">probability symbol</IntroLink> in LaTeX
+        is <Cmd>\Pr</Cmd> (built in) or <Cmd>\mathbb{"{P}"}</Cmd> (<Cmd>amssymb</Cmd>), and the{" "}
+        <IntroLink href="/symbols/machine-learning/expectation">expectation operator</IntroLink> is{" "}
+        <Cmd>\mathbb{"{E}"}[X]</Cmd>. All commands below go in math mode (<Cmd>$...$</Cmd> or
+        display equations); click Copy on any row to grab it.
       </IntroP>
       <QuickRefTable rows={quickRef} />
-      <IntroP>
-        Probability notation starts with the probability operator. LaTeX ships <Cmd>\Pr</Cmd>,
-        which typesets an upright &ldquo;Pr&rdquo; with operator spacing, while most papers use
-        blackboard bold <Cmd>\mathbb{"{P}"}</Cmd> for probability and <Cmd>\mathbb{"{E}"}</Cmd> for
-        expectation, as in <Cmd>\mathbb{"{E}"}[X]</Cmd>. Conditional probability uses the vertical
-        bar <Cmd>\mid</Cmd>, which gets the right spacing where a plain <Cmd>|</Cmd> does not:{" "}
-        <Cmd>P(A \mid B)</Cmd>. A random variable&rsquo;s distribution is written with{" "}
-        <Cmd>\sim</Cmd>, for example <Cmd>X \sim \mathcal{"{N}"}(\mu, \sigma^2)</Cmd>, and{" "}
-        <Cmd>\propto</Cmd> says a density is proportional to something.
-      </IntroP>
-      <IntroP>
-        Variance and covariance are not built in, so write them as operators:{" "}
-        <Cmd>\operatorname{"{Var}"}(X)</Cmd> and <Cmd>\operatorname{"{Cov}"}(X, Y)</Cmd> from
-        amsmath, or declare them once in the preamble with{" "}
-        <Cmd>\DeclareMathOperator{"{\\Var}{Var}"}</Cmd>. The parameters themselves are Greek
-        letters: <Cmd>\mu</Cmd>, <Cmd>\sigma</Cmd>, <Cmd>\rho</Cmd>, <Cmd>\lambda</Cmd> and{" "}
-        <Cmd>\theta</Cmd>, with estimates marked by <Cmd>\hat{"{\\theta}"}</Cmd> and sample means
-        by <Cmd>\bar{"{x}"}</Cmd>. Binomial coefficients come from amsmath&rsquo;s{" "}
-        <Cmd>\binom{"{n}{k}"}</Cmd>, chi-squared is <Cmd>\chi^2</Cmd>, and independence is usually{" "}
-        <Cmd>\perp</Cmd> or the double symbol <Cmd>\perp\!\!\!\perp</Cmd>.
-      </IntroP>
+
+      <IntroH3>Minimal compilable example</IntroH3>
       <IntroP>
         Load <Cmd>\usepackage{"{amsmath, amssymb}"}</Cmd> for <Cmd>\mathbb</Cmd>,{" "}
-        <Cmd>\operatorname</Cmd> and <Cmd>\binom</Cmd>. For the full alphabet see our guide to{" "}
+        <Cmd>\operatorname</Cmd>, <Cmd>\DeclareMathOperator</Cmd> and <Cmd>\binom</Cmd>. Paste this
+        example into our{" "}
+        <IntroLink href="/tools/latex-preview">online LaTeX preview</IntroLink> to test it live:
+      </IntroP>
+      <CompilableExample code={minimalExample} />
+
+      <IntroH3>Distributions, variance &amp; conditional notation</IntroH3>
+      <IntroP>
+        Conditional probability uses <Cmd>\mid</Cmd> rather than a plain <Cmd>|</Cmd> so TeX adds
+        proper relation spacing: <Cmd>P(A \mid B)</Cmd>. A random variable&rsquo;s distribution uses{" "}
+        <Cmd>\sim</Cmd>, such as the{" "}
+        <IntroLink href="/symbols/probability/normal-distribution">normal distribution</IntroLink>{" "}
+        <Cmd>X \sim \mathcal{"{N}"}(\mu, \sigma^2)</Cmd>, and <Cmd>\propto</Cmd> writes
+        proportionality in Bayes&rsquo; rule. For{" "}
+        <IntroLink href="/symbols/probability/variance">variance</IntroLink> and covariance, use{" "}
+        <Cmd>\operatorname{"{Var}"}(X)</Cmd> and <Cmd>\operatorname{"{Cov}"}(X, Y)</Cmd>, or define
+        reusable operators with <Cmd>\DeclareMathOperator</Cmd>.
+      </IntroP>
+      <IntroP>
+        Parameters use Greek letters (<Cmd>\mu</Cmd>, <Cmd>\sigma</Cmd>, <Cmd>\rho</Cmd>,{" "}
+        <Cmd>\lambda</Cmd>, <Cmd>\theta</Cmd>), with estimates marked by{" "}
+        <Cmd>\hat{"{\\theta}"}</Cmd> and sample means by <Cmd>\bar{"{x}"}</Cmd>. Counting uses the{" "}
+        <IntroLink href="/symbols/probability/binomial-coefficient">binomial coefficient</IntroLink>{" "}
+        <Cmd>\binom{"{n}{k}"}</Cmd>, chi-squared is <Cmd>\chi^2</Cmd>, and event combinations use{" "}
+        <IntroLink href="/symbols/set-theory">set theory symbols</IntroLink> (<Cmd>\cap</Cmd>,{" "}
+        <Cmd>\cup</Cmd>, <Cmd>\Omega</Cmd>). See also our guides to{" "}
         <IntroLink href="https://www.useoctree.com/learn/greek-letters-math-symbols" external>
           Greek letters and math symbols
         </IntroLink>{" "}
-        and the page on{" "}
+        and{" "}
         <IntroLink href="https://www.useoctree.com/learn/math-functions" external>
           math functions and operators
         </IntroLink>

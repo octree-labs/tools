@@ -2,13 +2,17 @@ import { Metadata } from "next";
 import { generateSymbolMetadata } from '@/lib/generate-symbol-metadata';
 
 const defaultMetadata: Metadata = {
-  title: "Function Composition & Isomorphism in LaTeX - ∘, ≅, ↦",
-  description: "Function composition in LaTeX is \\circ and isomorphism is \\cong. Copy-ready commands for f \\colon A \\to B, \\mapsto, \\simeq, identity, inverse and injections.",
+  title: "Function Composition (\\circ), Argmax & Mapping Symbols in LaTeX",
+  description: "Copy LaTeX function symbols: composition (\\circ), f \\colon A \\to B, \\mapsto, isomorphism (\\cong), \\arg\\max / \\arg\\min, surjective (\\twoheadrightarrow), injective & piecewise cases.",
   keywords: [
     "isomorphism latex",
     "latex isomorphism",
     "composition function latex",
     "function composition latex",
+    "argmax latex",
+    "argmin latex",
+    "surjective arrow latex",
+    "function arrow latex",
     "latex circ",
     "latex cong",
     "function notation symbols",
@@ -32,8 +36,8 @@ const defaultMetadata: Metadata = {
     "latex symbols",
   ],
   openGraph: {
-    title: "Function Composition & Isomorphism in LaTeX",
-    description: "Copy-paste LaTeX for composition ∘, isomorphism ≅, maps-to ↦ and function notation.",
+    title: "Function Composition (\\circ), Argmax & Mapping Symbols in LaTeX",
+    description: "Copy-paste LaTeX for composition ∘, isomorphism ≅, maps-to ↦, argmax/argmin and function notation.",
   },
 };
 

@@ -2,8 +2,8 @@ import { Metadata } from "next";
 import { generateSymbolMetadata } from '@/lib/generate-symbol-metadata';
 
 const defaultMetadata: Metadata = {
-  title: "Probability Symbols in LaTeX - P, Expectation Operator, Var",
-  description: "Every probability symbol in LaTeX with copy-ready commands: \\Pr and \\mathbb{P}, the expectation operator \\mathbb{E}[X], Var, Cov, ~, σ, μ and binomial coefficients.",
+  title: "Probability Symbols in LaTeX – P, Expectation, Variance & More",
+  description: "Copy probability symbols in LaTeX: \\mathbb{P}, \\Pr, expectation \\mathbb{E}[X], variance \\operatorname{Var}(X), normal distribution \\mathcal{N}(\\mu,\\sigma^2), \\binom{n}{k} & independence.",
   keywords: [
     // Probability & statistics keywords
     "probability symbols",

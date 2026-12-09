@@ -1,6 +1,7 @@
 import type { FaqJsonLdItem } from "@/lib/json-ld";
 import {
   Cmd,
+  CompilableExample,
   IntroFaq,
   IntroH2,
   IntroH3,
@@ -26,6 +27,19 @@ export const quickRef: QuickRefRow[] = [
   { latex: "\\mathrm{i}", use: "Upright imaginary unit" },
 ];
 
+const minimalExample = `\\documentclass{article}
+\\usepackage{amsmath, amssymb}
+\\begin{document}
+For $z = a + bi \\in \\mathbb{C}$:
+\\[
+  \\bar{z} = a - bi, \\quad
+  \\operatorname{Re}(z) = a, \\quad
+  \\operatorname{Im}(z) = b, \\quad
+  \\lvert z \\rvert = \\sqrt{a^2 + b^2}, \\quad
+  z = r e^{i\\theta}
+\\]
+\\end{document}`;
+
 const faq: FaqJsonLdItem[] = [
   {
     question: "What is the symbol for complex numbers?",
@@ -42,6 +56,11 @@ const faq: FaqJsonLdItem[] = [
     answer:
       "The built-in \\Re and \\Im print the Fraktur letters ℜ and ℑ. For the upright Re and Im that most modern texts use, write \\operatorname{Re}(z) and \\operatorname{Im}(z) with amsmath, or redefine the originals once with \\renewcommand{\\Re}{\\operatorname{Re}}.",
   },
+  {
+    question: "How do I write the imaginary unit i and complex modulus in LaTeX?",
+    answer:
+      "Type i in math mode ($a + bi$), or \\mathrm{i} if you follow ISO/physics convention for an upright imaginary unit (engineers often use j). For the modulus, write |z| or \\lvert z \\rvert with amsmath for cleaner delimiter spacing.",
+  },
 ];
 
 export default function ComplexIntro() {
@@ -49,31 +68,38 @@ export default function ComplexIntro() {
     <IntroSection>
       <IntroH2>Complex number symbol and conjugate in LaTeX</IntroH2>
       <IntroP>
-        The symbol for complex numbers is the blackboard bold &#8450;, written{" "}
-        <Cmd>\mathbb{"{C}"}</Cmd> in LaTeX with the amssymb package. The complex conjugate in
-        LaTeX is <Cmd>\bar{"{z}"}</Cmd> for one letter or <Cmd>\overline{"{z}"}</Cmd> for a
-        whole expression, and physicists write <Cmd>z^*</Cmd>. Real and imaginary parts are{" "}
-        <Cmd>\Re</Cmd> and <Cmd>\Im</Cmd>, or the upright <Cmd>\operatorname{"{Re}"}</Cmd>; the
-        modulus is <Cmd>|z|</Cmd> and the argument <Cmd>\arg z</Cmd>. The table lists the complex
-        numbers symbols people use most, with the package each one needs; the full list follows
-        below.
+        The{" "}
+        <IntroLink href="/symbols/set-theory/complex-numbers">
+          symbol for complex numbers
+        </IntroLink>{" "}
+        is blackboard-bold &#8450; (<Cmd>\mathbb{"{C}"}</Cmd>, needs <Cmd>amssymb</Cmd>). The
+        complex conjugate is <Cmd>\bar{"{z}"}</Cmd> for one letter,{" "}
+        <Cmd>\overline{"{z + w}"}</Cmd> for an expression, or <Cmd>z^*</Cmd> in physics. All
+        commands below go in math mode; click Copy on any row to use it.
       </IntroP>
       <QuickRefTable rows={quickRef} />
 
+      <IntroH3>Minimal compilable example</IntroH3>
+      <IntroP>
+        Load <Cmd>\usepackage{"{amsmath, amssymb}"}</Cmd> for <Cmd>\mathbb</Cmd>,{" "}
+        <Cmd>\operatorname</Cmd> and <Cmd>\lvert</Cmd>. Test this example live in the{" "}
+        <IntroLink href="/tools/latex-preview">online LaTeX preview</IntroLink>:
+      </IntroP>
+      <CompilableExample code={minimalExample} />
+
       <IntroH3>Imaginary unit, polar form and modulus</IntroH3>
       <IntroP>
-        The imaginary unit is simply <Cmd>i</Cmd> (engineers use <Cmd>j</Cmd>); if you want it
-        upright to distinguish it from an index, write <Cmd>\mathrm{"{i}"}</Cmd>. A number in
-        polar form is <Cmd>z = r e^{"{i\\theta}"}</Cmd> with <Cmd>\theta</Cmd> the argument, and
-        Euler&rsquo;s formula is <Cmd>e^{"{i\\theta}"} = \cos\theta + i\sin\theta</Cmd>. The
-        modulus can also be written <Cmd>\lvert z \rvert</Cmd> with amsmath, which spaces the
-        bars correctly, and the principal argument is <Cmd>\operatorname{"{Arg}"} z</Cmd>.
-      </IntroP>
-      <IntroP>
-        Load <Cmd>\usepackage{"{amsmath, amssymb}"}</Cmd> to get <Cmd>\mathbb</Cmd>,{" "}
-        <Cmd>\operatorname</Cmd> and <Cmd>\lvert</Cmd>. Quaternions follow the same pattern with{" "}
-        <Cmd>\mathbb{"{H}"}</Cmd>. The Greek letters used for arguments and angles are listed in
-        our guide to{" "}
+        The imaginary unit is <Cmd>i</Cmd> (or upright <Cmd>\mathrm{"{i}"}</Cmd>; engineers use{" "}
+        <Cmd>j</Cmd>). Polar form uses{" "}
+        <IntroLink href="/symbols/complex/complex-exponential">complex exponential</IntroLink>{" "}
+        notation <Cmd>z = r e^{"{i\\theta}"}</Cmd> and{" "}
+        <IntroLink href="/symbols/complex/euler-s-formula">Euler&rsquo;s formula</IntroLink>{" "}
+        <Cmd>e^{"{i\\theta}"} = \cos\theta + i\sin\theta</Cmd>. Real and{" "}
+        <IntroLink href="/symbols/complex/imaginary-part">imaginary parts</IntroLink> are{" "}
+        <Cmd>\Re</Cmd>/<Cmd>\Im</Cmd> or upright <Cmd>\operatorname{"{Re}"}</Cmd>/
+        <Cmd>\operatorname{"{Im}"}</Cmd>, the modulus is <Cmd>\lvert z \rvert</Cmd> (see also{" "}
+        <IntroLink href="/symbols/number-theory">modulus &amp; number theory symbols</IntroLink>),
+        and quaternions use <Cmd>\mathbb{"{H}"}</Cmd>. For angles and arguments see our guide to{" "}
         <IntroLink href="https://www.useoctree.com/learn/greek-letters-math-symbols" external>
           Greek letters and math symbols
         </IntroLink>

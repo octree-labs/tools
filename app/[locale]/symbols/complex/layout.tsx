@@ -2,8 +2,8 @@ import { Metadata } from "next";
 import { generateSymbolMetadata } from '@/lib/generate-symbol-metadata';
 
 const defaultMetadata: Metadata = {
-  title: "Complex Number Symbol ℂ & Conjugate in LaTeX",
-  description: "The symbol for complex numbers is ℂ (\\mathbb{C}). Copy-ready LaTeX for the complex conjugate \\bar{z}, z^*, Re, Im, modulus |z|, argument and polar form.",
+  title: "Complex Number Symbol (\\mathbb{C}), Conjugate & Re/Im in LaTeX",
+  description: "Write the complex number symbol ℂ (\\mathbb{C}), complex conjugate (\\bar{z}, \\overline{z}, z^*), real & imaginary parts (\\Re, \\Im, \\operatorname{Re}), modulus |z| & imaginary unit i.",
   keywords: [
     "complex number symbol",
     "symbol for complex numbers",

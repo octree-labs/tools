@@ -1,6 +1,7 @@
 import type { FaqJsonLdItem } from "@/lib/json-ld";
 import {
   Cmd,
+  CompilableExample,
   IntroFaq,
   IntroH2,
   IntroH3,
@@ -25,6 +26,19 @@ export const quickRef: QuickRefRow[] = [
   { latex: "f|_A", use: "Restriction to A" },
 ];
 
+const minimalExample = `\\documentclass{article}
+\\usepackage{amsmath, amssymb}
+\\DeclareMathOperator*{\\argmax}{arg\\,max}
+\\DeclareMathOperator*{\\argmin}{arg\\,min}
+\\begin{document}
+Let $f \\colon A \\to B$ with $x \\mapsto x^2$ and $(g \\circ f)(x) = g(f(x))$.
+\\[
+  x^* = \\argmax_{x \\in \\mathcal{X}} f(x), \\quad
+  \\iota \\colon A \\hookrightarrow B, \\quad
+  \\pi \\colon B \\twoheadrightarrow C
+\\]
+\\end{document}`;
+
 const faq: FaqJsonLdItem[] = [
   {
     question: "How do I write function composition in LaTeX?",
@@ -32,9 +46,19 @@ const faq: FaqJsonLdItem[] = [
       "Use \\circ, which is built in: $g \\circ f$ prints g ∘ f, read “g after f”. Write (g \\circ f)(x) = g(f(x)) for the rule. Do not use a lowercase o or \\cdot, which have the wrong size and spacing.",
   },
   {
+    question: "How do I write argmax and argmin in LaTeX?",
+    answer:
+      "Quickly write \\arg\\max_{x} or \\arg\\min_{x} (both \\arg, \\max and \\min are built in). To place the variable underneath the whole operator in display math, load amsmath and declare \\DeclareMathOperator*{\\argmax}{arg\\,max} and \\DeclareMathOperator*{\\argmin}{arg\\,min} in your preamble.",
+  },
+  {
     question: "How do I write the isomorphism symbol in LaTeX?",
     answer:
       "The standard isomorphism symbol ≅ is \\cong, built in: $G \\cong H$. For a homotopy equivalence or weaker notion use \\simeq (≃), and for an arrow that is an isomorphism use \\xrightarrow{\\sim} from amsmath, or \\cong placed over an arrow with \\xrightarrow{\\cong}.",
+  },
+  {
+    question: "How do I write injective and surjective arrows in LaTeX?",
+    answer:
+      "An injective (one-to-one) arrow is \\hookrightarrow (↪, built in), a surjective (onto) arrow is \\twoheadrightarrow (↠, requires amssymb), and a bijection uses \\leftrightarrow or \\xrightarrow{\\sim} (amsmath).",
   },
   {
     question: "How do I write f: A → B in LaTeX?",
@@ -46,41 +70,43 @@ const faq: FaqJsonLdItem[] = [
 export default function FunctionsIntro() {
   return (
     <IntroSection>
-      <IntroH2>Function composition and isomorphism in LaTeX</IntroH2>
+      <IntroH2>Function composition, argmax &amp; mapping symbols in LaTeX</IntroH2>
       <IntroP>
-        Function composition in LaTeX is <Cmd>\circ</Cmd>, as in <Cmd>g \circ f</Cmd>, and the
-        isomorphism symbol in LaTeX is <Cmd>\cong</Cmd> (&cong;), with <Cmd>\simeq</Cmd> for a
-        weaker equivalence; all three are built in. A function is declared with{" "}
-        <Cmd>f \colon A \to B</Cmd>, where <Cmd>\colon</Cmd> gets the spacing right, and its rule
-        with <Cmd>\mapsto</Cmd>, as in <Cmd>x \mapsto x^2</Cmd>. The identity map is{" "}
-        <Cmd>\operatorname{"{id}"}</Cmd> from amsmath. The table lists the function and mapping
-        commands people use most, with the package each one needs; the full list of symbols
-        follows below.
+        <IntroLink href="/symbols/operators/composition">Function composition</IntroLink> in LaTeX
+        is <Cmd>\circ</Cmd> (<Cmd>g \circ f</Cmd>),{" "}
+        <IntroLink href="/symbols/relations/congruent">isomorphism</IntroLink> is{" "}
+        <Cmd>\cong</Cmd> (&cong;), a function signature is <Cmd>f \colon A \to B</Cmd>, and an
+        element rule is{" "}
+        <IntroLink href="/symbols/arrows/maps-to">\mapsto</IntroLink> (<Cmd>x \mapsto x^2</Cmd>)—all
+        built into math mode. Click Copy on any row below.
       </IntroP>
       <QuickRefTable rows={quickRef} />
 
-      <IntroH3>Injections, surjections and named functions</IntroH3>
+      <IntroH3>Argmax, argmin &amp; minimal compilable example</IntroH3>
       <IntroP>
-        The inverse is <Cmd>f^{"{-1}"}</Cmd> and restriction to a subset is <Cmd>f|_A</Cmd>.
-        Injections and surjections get their own arrows, <Cmd>\hookrightarrow</Cmd> and{" "}
-        <Cmd>\twoheadrightarrow</Cmd> (the latter from amssymb), and an isomorphism arrow is{" "}
-        <Cmd>\xrightarrow{"{\\sim}"}</Cmd>. Standard functions such as <Cmd>\sin</Cmd>,{" "}
-        <Cmd>\log</Cmd>, <Cmd>\exp</Cmd>, <Cmd>\lim</Cmd> and <Cmd>\ker</Cmd> are built in and
-        typeset upright with correct spacing. Anything else (image, domain, support, sign) should
-        be wrapped in amsmath&rsquo;s <Cmd>\operatorname{"{Im}"}</Cmd> or declared once with{" "}
-        <Cmd>\DeclareMathOperator{"{\\dom}{dom}"}</Cmd>; plain <Cmd>Im(f)</Cmd> would be set as
-        the product of two italic variables. Piecewise definitions use the amsmath{" "}
-        <Cmd>cases</Cmd> environment.
+        For <Cmd>\arg\max</Cmd> and <Cmd>\arg\min</Cmd> with centered limits underneath in display
+        equations, declare them with <Cmd>\DeclareMathOperator*</Cmd> from <Cmd>amsmath</Cmd>.
+        Test this snippet in the{" "}
+        <IntroLink href="/tools/latex-preview">online LaTeX preview</IntroLink>:
       </IntroP>
+      <CompilableExample code={minimalExample} />
+
+      <IntroH3>Injections, surjections, piecewise &amp; named functions</IntroH3>
       <IntroP>
-        Load <Cmd>\usepackage{"{amsmath, amssymb}"}</Cmd> for <Cmd>\operatorname</Cmd>,{" "}
-        <Cmd>\xrightarrow</Cmd>, <Cmd>cases</Cmd> and <Cmd>\twoheadrightarrow</Cmd>. Our guide to{" "}
+        Injections and surjections use <Cmd>\hookrightarrow</Cmd> (built in) and{" "}
+        <Cmd>\twoheadrightarrow</Cmd> (<Cmd>amssymb</Cmd>), and an isomorphism arrow is{" "}
+        <Cmd>\xrightarrow{"{\\sim}"}</Cmd>. Standard functions (<Cmd>\sin</Cmd>, <Cmd>\cos</Cmd>,{" "}
+        <Cmd>\log</Cmd>, <Cmd>\exp</Cmd>, <Cmd>\lim</Cmd>, <Cmd>\ker</Cmd>) are built in and set
+        upright; wrap custom names like image or domain in <Cmd>\operatorname{"{Im}"}</Cmd> or{" "}
+        <Cmd>\DeclareMathOperator</Cmd>.{" "}
+        <IntroLink href="/symbols/functions/piecewise-function">Piecewise functions</IntroLink> use
+        the <Cmd>cases</Cmd> environment from <Cmd>amsmath</Cmd>. See also{" "}
+        <IntroLink href="/symbols/arrows">LaTeX arrows</IntroLink>,{" "}
+        <IntroLink href="/symbols/optimization">optimization symbols</IntroLink>, and our guide to{" "}
         <IntroLink href="https://www.useoctree.com/learn/math-functions" external>
           math functions in LaTeX
-        </IntroLink>{" "}
-        covers operators, limits and function spacing in more depth, and the{" "}
-        <IntroLink href="/symbols/arrows">arrow symbols</IntroLink> page lists every mapping
-        arrow.
+        </IntroLink>
+        .
       </IntroP>
 
       <IntroH3>Frequently asked questions</IntroH3>

@@ -2,8 +2,8 @@ import { Metadata } from "next";
 import { generateSymbolMetadata } from '@/lib/generate-symbol-metadata';
 
 const defaultMetadata: Metadata = {
-  title: "Boolean Algebra Symbols in LaTeX - AND, OR, XOR, NOT",
-  description: "Boolean algebra symbols in LaTeX: AND \\land, OR \\lor, NOT \\lnot, XOR \\oplus and \\veebar, NAND, implies, iff, true ⊤ and false ⊥, with copy-ready commands.",
+  title: "Boolean Algebra & XOR Symbol in LaTeX (\\oplus, \\land, \\lor)",
+  description: "Copy Boolean algebra & logic symbols in LaTeX: XOR (\\oplus, \\veebar), AND (\\land), OR (\\lor), NOT (\\lnot, \\overline{A}), NAND (\\barwedge), XNOR, true (\\top) & false (\\bot).",
   keywords: [
     "xor latex",
     "latex and or symbol",

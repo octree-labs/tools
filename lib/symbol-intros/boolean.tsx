@@ -1,6 +1,7 @@
 import type { FaqJsonLdItem } from "@/lib/json-ld";
 import {
   Cmd,
+  CompilableExample,
   IntroFaq,
   IntroH2,
   IntroH3,
@@ -26,16 +27,31 @@ export const quickRef: QuickRefRow[] = [
   { latex: "\\forall x \\, \\exists y", use: "For all, there exists" },
 ];
 
+const minimalExample = `\\documentclass{article}
+\\usepackage{amsmath, amssymb}
+\\begin{document}
+In math mode: $A \\oplus B$ (XOR), $A \\land B$ (AND), $A \\lor B$ (OR), $\\lnot A$ (NOT).
+\\[
+  A \\oplus B \\iff (A \\land \\lnot B) \\lor (\\lnot A \\land B), \\quad
+  \\overline{A \\cdot B} = \\overline{A} + \\overline{B}
+\\]
+\\end{document}`;
+
 const faq: FaqJsonLdItem[] = [
+  {
+    question: "How do I write XOR in LaTeX?",
+    answer:
+      "Use \\oplus (⊕), which is built into standard LaTeX math mode: $A \\oplus B$. Logic texts sometimes prefer \\veebar (⊻), which requires \\usepackage{amssymb}.",
+  },
   {
     question: "How do I write the AND and OR symbols in LaTeX?",
     answer:
       "AND (∧) is \\land or its alias \\wedge, and OR (∨) is \\lor or \\vee. Both are built in and go in math mode: $A \\land B$, $A \\lor B$. NOT is \\lnot or \\neg. In circuit notation you can instead write A \\cdot B for AND, A + B for OR and \\overline{A} for NOT.",
   },
   {
-    question: "How do I write XOR in LaTeX?",
+    question: "How do I write NAND, NOR, and XNOR in LaTeX?",
     answer:
-      "Use \\oplus (⊕), which is built in: $A \\oplus B$. Logic texts sometimes use \\veebar (⊻), which needs \\usepackage{amssymb}. XNOR is usually written \\odot or \\overline{A \\oplus B}.",
+      "In logic notation, NAND is \\barwedge (amssymb) or the Sheffer stroke \\uparrow, NOR is \\downarrow, and XNOR is \\odot or \\overline{A \\oplus B}. In digital-circuit algebra, write \\overline{A \\cdot B} for NAND and \\overline{A + B} for NOR (both built in).",
   },
   {
     question: "Which package do I need for boolean algebra symbols in LaTeX?",
@@ -47,41 +63,38 @@ const faq: FaqJsonLdItem[] = [
 export default function BooleanIntro() {
   return (
     <IntroSection>
-      <IntroH2>Boolean algebra symbols in LaTeX: AND, OR, XOR</IntroH2>
+      <IntroH2>Boolean algebra &amp; XOR symbols in LaTeX</IntroH2>
       <IntroP>
-        The boolean algebra symbols in LaTeX reuse the logic connectives: the AND symbol is{" "}
-        <Cmd>\land</Cmd> (&and;), the OR symbol is <Cmd>\lor</Cmd> (&or;) and NOT is{" "}
-        <Cmd>\lnot</Cmd> (&not;). XOR in LaTeX is <Cmd>\oplus</Cmd> (&oplus;), or{" "}
-        <Cmd>\veebar</Cmd> from amssymb. Implication and equivalence are <Cmd>\Rightarrow</Cmd>{" "}
-        and <Cmd>\iff</Cmd>, the constants true and false are <Cmd>\top</Cmd> and{" "}
-        <Cmd>\bot</Cmd>, and the quantifiers are <Cmd>\forall</Cmd> and <Cmd>\exists</Cmd>. All
-        of them go in math mode. The table lists the commands people use most, with the package
-        each one needs; the full list of logic gate symbols follows below.
+        <IntroLink href="/symbols/operators/direct-sum">XOR in LaTeX</IntroLink> is{" "}
+        <Cmd>\oplus</Cmd> (&oplus;, built in) or <Cmd>\veebar</Cmd> (<Cmd>amssymb</Cmd>). The core
+        Boolean connectives are <Cmd>\land</Cmd> (AND, &and;), <Cmd>\lor</Cmd> (OR, &or;),{" "}
+        <Cmd>\lnot</Cmd> (NOT, &not;), <Cmd>\top</Cmd> (true) and <Cmd>\bot</Cmd> (false)—all in
+        math mode. Click Copy on any row below.
       </IntroP>
       <QuickRefTable rows={quickRef} />
 
-      <IntroH3>Circuit-style notation</IntroH3>
+      <IntroH3>Minimal compilable example</IntroH3>
       <IntroP>
-        Digital-design and circuit texts prefer the algebraic style:{" "}
-        <Cmd>A \cdot B</Cmd> or just <Cmd>AB</Cmd> for AND, <Cmd>A + B</Cmd> for OR, and a bar for
-        negation, written <Cmd>\overline{"{A}"}</Cmd> for a whole expression or{" "}
-        <Cmd>\bar{"{A}"}</Cmd> for a single letter. De Morgan&rsquo;s law then reads{" "}
-        <Cmd>\overline{"{A \\cdot B}"} = \overline{"{A}"} + \overline{"{B}"}</Cmd>. The Sheffer
-        stroke and Peirce arrow can be written as <Cmd>\uparrow</Cmd> and{" "}
-        <Cmd>\downarrow</Cmd>, and the Boolean domain is{" "}
-        <Cmd>\mathbb{"{B}"} = \{"{0, 1\\}"}</Cmd>.
+        Add <Cmd>\usepackage{"{amsmath, amssymb}"}</Cmd> only if you need <Cmd>\veebar</Cmd>,{" "}
+        <Cmd>\barwedge</Cmd>, <Cmd>\implies</Cmd> or <Cmd>\mathbb{"{B}"}</Cmd>. Try this example in
+        the <IntroLink href="/tools/latex-preview">online LaTeX preview</IntroLink>:
       </IntroP>
+      <CompilableExample code={minimalExample} />
+
+      <IntroH3>Circuit-style notation &amp; truth tables</IntroH3>
       <IntroP>
-        Add <Cmd>\usepackage{"{amsmath, amssymb}"}</Cmd> to the preamble for{" "}
-        <Cmd>\veebar</Cmd>, <Cmd>\barwedge</Cmd>, <Cmd>\implies</Cmd> and <Cmd>\mathbb</Cmd>. For
-        truth tables, the <Cmd>tabular</Cmd> environment with <Cmd>$\land$</Cmd> in the header row
-        is enough. See our guide to{" "}
+        Digital-design and circuit texts prefer algebraic notation: <Cmd>A \cdot B</Cmd> or{" "}
+        <Cmd>AB</Cmd> for AND, <Cmd>A + B</Cmd> for OR, and an overbar for negation—
+        <Cmd>\overline{"{A}"}</Cmd> for an expression or <Cmd>\bar{"{A}"}</Cmd> for one letter.{" "}
+        <IntroLink href="/symbols/boolean/de-morgan">De Morgan&rsquo;s law</IntroLink> reads{" "}
+        <Cmd>\overline{"{A \\cdot B}"} = \overline{"{A}"} + \overline{"{B}"}</Cmd>. For truth
+        tables, wrap connectives inside <Cmd>$...$</Cmd> inside a standard <Cmd>tabular</Cmd>{" "}
+        environment. See also <IntroLink href="/symbols/logic">logic symbols</IntroLink>,{" "}
+        <IntroLink href="/symbols/quantifiers">quantifiers</IntroLink>, and our guide to{" "}
         <IntroLink href="https://www.useoctree.com/learn/mathematical-expressions" external>
           mathematical expressions in LaTeX
-        </IntroLink>{" "}
-        for spacing and alignment, and the{" "}
-        <IntroLink href="/symbols/logic">logic symbols</IntroLink> page for quantifiers and
-        turnstiles.
+        </IntroLink>
+        .
       </IntroP>
 
       <IntroH3>Frequently asked questions</IntroH3>
