@@ -5,7 +5,14 @@ import { LocalizedToolSeoContent } from "@/lib/tool-seo";
 const steps = [
   {
     title: "Check arXiv first",
-    body: "If the PDF is an arXiv paper, the authors' original LaTeX source is usually available. Download it from the TeX Source link on the paper's arXiv page instead of converting the PDF.",
+    body: (
+      <>
+        If the PDF is an arXiv paper, the authors&apos; original LaTeX source is usually available.
+        Extract it directly with our{" "}
+        <IntroLink href="/tools/arxiv-to-latex">arXiv to LaTeX tool</IntroLink> or download it from
+        the TeX Source link on the paper&apos;s arXiv page instead of converting the PDF.
+      </>
+    ),
   },
   {
     title: "Upload the PDF",
@@ -13,18 +20,35 @@ const steps = [
   },
   {
     title: "Convert longer files in parts",
-    body: "For a long PDF, split out the pages you need, or screenshot a single equation block and use the math to LaTeX converter.",
+    body: (
+      <>
+        For a long PDF, split out the pages you need, or screenshot a single equation block and use
+        the <IntroLink href="/tools/equation-to-latex">equation to LaTeX converter</IntroLink>.
+      </>
+    ),
   },
   {
     title: "Assemble and edit",
-    body: "Paste the pieces into the online LaTeX editor to fix them with a live PDF preview, or open them in Octree to save the document as a project.",
+    body: (
+      <>
+        Paste the pieces into the{" "}
+        <IntroLink href="/tools/latex-preview">online LaTeX preview &amp; editor</IntroLink> to fix
+        them with a live PDF preview, or open them in Octree to save the document as a project.
+      </>
+    ),
   },
 ];
 
 const tips = [
   {
     title: "Figures are not extracted",
-    body: "Images and plots in the PDF are not recreated as LaTeX. Add them back with \\includegraphics, or redraw diagrams with image to TikZ.",
+    body: (
+      <>
+        Images and plots in the PDF are not recreated as LaTeX. Add them back with{" "}
+        <code>\includegraphics</code>, or redraw diagrams with{" "}
+        <IntroLink href="/tools/image-to-tikz">image to TikZ</IntroLink>.
+      </>
+    ),
   },
   {
     title: "Proofread the math",
@@ -42,6 +66,11 @@ const faq: FaqJsonLdItem[] = [
     question: "Is converting a PDF to LaTeX free?",
     answer:
       "Yes. PDF conversion and the compiled preview on this page are free and need no account. Saving the result as a project in the Octree editor requires an account and is subject to onboarding and plan requirements, which may include a paid plan.",
+  },
+  {
+    question: "How well does it convert PDF equations and tables to LaTeX code?",
+    answer:
+      "Inline math, displayed equations, matrices, fractions, Greek letters and standard tables are reconstructed using amsmath and tabular environments. Always review complex multi-column tables and dense subscripts against the compiled preview.",
   },
   {
     question: "Can I convert a whole paper or thesis?",
@@ -91,14 +120,13 @@ export default function PdfToLatexSeoContent({ locale }: { locale?: string }) {
       faq={faq}
       related={
         <>
-          Convert screenshots of equations with the{" "}
-          <IntroLink href="/tools/math-to-latex">math to LaTeX converter</IntroLink>, edit the
-          result in the <IntroLink href="/tools/latex-preview">online LaTeX editor</IntroLink>, or
-          read the{" "}
-          <IntroLink href="https://www.useoctree.com/learn/mathematical-expressions" external>
-            guide to LaTeX math
-          </IntroLink>
-          .
+          Pull original source from arXiv with{" "}
+          <IntroLink href="/tools/arxiv-to-latex">arXiv to LaTeX</IntroLink>, convert screenshots
+          with the{" "}
+          <IntroLink href="/tools/equation-to-latex">equation to LaTeX converter</IntroLink>, edit
+          the result in the{" "}
+          <IntroLink href="/tools/latex-preview">online LaTeX preview</IntroLink>, or look up
+          commands in the <IntroLink href="/symbols">LaTeX symbol reference</IntroLink>.
         </>
       }
     />

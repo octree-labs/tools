@@ -52,6 +52,13 @@ ${equationContent}
 
 \\end{document}`;
 
+const SAMPLE_EQUATIONS = [
+  { label: 'Quadratic formula', text: 'x = (-b +/- sqrt(b^2 - 4ac)) / (2a)' },
+  { label: 'Definite integral', text: 'integral from 0 to infinity of e^(-x^2) dx = sqrt(pi)/2' },
+  { label: '2×2 matrix', text: '2x2 matrix with rows [a, b] and [c, d]' },
+  { label: 'Summation', text: 'sum from n=1 to infinity of 1/n^2 = pi^2/6' },
+];
+
 export default function EquationToLatexClient() {
   const t = useTranslations('toolsSpecific.equationToLatex');
   const tTools = useTranslations('tools');
@@ -235,7 +242,7 @@ export default function EquationToLatexClient() {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <div className="flex flex-col">
             <div className="h-[72px] mb-6 flex flex-col justify-start">
               <div className="mb-2 flex items-center gap-3">
@@ -268,11 +275,24 @@ export default function EquationToLatexClient() {
                 disabled={isProcessing || !!imageData}
                 maxLength={2000}
               />
-              <div className="px-4 py-2 border-t border-gray-100 text-xs text-gray-400 text-right">
+              <div className="px-4 py-2 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-400">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {locale === 'en' && SAMPLE_EQUATIONS.map((sample) => (
+                    <button
+                      key={sample.label}
+                      type="button"
+                      disabled={isProcessing || !!imageData}
+                      onClick={() => setEquationText(sample.text)}
+                      className="px-2 py-0.5 rounded bg-gray-100 text-gray-600 hover:bg-orange-50 hover:text-orange-700 transition-colors disabled:opacity-50"
+                    >
+                      {sample.label}
+                    </button>
+                  ))}
+                </div>
                 {imageData ? (
                   <span className="text-orange-600">{t('imageUploaded')}</span>
                 ) : (
-                  `${equationText.length}/2000`
+                  <span>{equationText.length}/2000</span>
                 )}
               </div>
             </div>

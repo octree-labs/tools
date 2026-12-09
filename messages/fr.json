@@ -1068,9 +1068,9 @@
           "keywords": "compteur de mots LaTeX, compter mots LaTeX, comptage mots TeX, compteur caractères LaTeX, compteur mots académique, compteur mots thèse, compteur mots article, compteur texte LaTeX, nombre de mots mémoire"
         },
         "aiLatexGenerator": {
-          "title": "Générateur LaTeX IA - Écrire LaTeX avec IA",
-          "description": "Générez du code LaTeX avec l'IA. Décrivez ce que vous voulez et obtenez du LaTeX propre et compilable.",
-          "keywords": "générateur LaTeX IA, générer LaTeX avec IA, rédacteur LaTeX IA, ChatGPT LaTeX, générateur d'équations IA, IA maths LaTeX, LaTeX depuis texte, langage naturel vers LaTeX, créer LaTeX automatiquement"
+          "title": "LaTeX IA – Générateur de Code LaTeX Gratuit en Ligne",
+          "description": "Générateur LaTeX IA gratuit : décrivez un article, une équation ou un tableau et obtenez du code LaTeX propre et compilable avec aperçu PDF.",
+          "keywords": "latex ia, générateur LaTeX IA, générer LaTeX avec IA, rédacteur LaTeX IA, ChatGPT LaTeX, générateur d'équations IA, IA maths LaTeX, LaTeX depuis texte, langage naturel vers LaTeX, créer LaTeX automatiquement"
         },
         "pgfplotsGenerator": {
           "title": "Générateur PGFPlots - Créateur de Graphiques LaTeX",
@@ -1100,8 +1100,8 @@
           "keywords": "lettres grecques LaTeX, alpha LaTeX, bêta LaTeX, gamma LaTeX, delta LaTeX, epsilon LaTeX, thêta LaTeX, lambda LaTeX, pi LaTeX, sigma LaTeX, oméga LaTeX, phi LaTeX, alphabet grec LaTeX, mu LaTeX, rho LaTeX"
         },
         "arrows": {
-          "title": "Symboles de Flèches LaTeX - Tous les Types de Flèches",
-          "description": "Liste complète des symboles de flèches LaTeX. Droite, gauche, haut, bas, doubles flèches et plus.",
+          "title": "Flèches LaTeX – Tous les symboles flèche (\\rightarrow, \\Rightarrow)",
+          "description": "Toutes les flèches en LaTeX à copier : \\rightarrow (\\to), \\Rightarrow, \\leftrightarrow, \\mapsto, \\xrightarrow et doubles flèches avec leurs packages.",
           "keywords": "flèches LaTeX, flèche droite LaTeX, flèche gauche LaTeX, flèche double LaTeX, implique LaTeX, symboles flèches, types de flèches LaTeX, flèche haut LaTeX, flèche bas LaTeX, flèche bidirectionnelle LaTeX, longue flèche LaTeX, rightarrow, leftarrow"
         },
         "brackets": {
@@ -1387,7 +1387,11 @@
     "faqModeMath": "Seulement en mode mathématique. Hors de $...$, LaTeX s’arrête avec \"Missing $ inserted\" : dans le texte, écrivez ${command}$.",
     "faqModeMathUnicode": "Si vous voulez seulement le glyphe dans le texte, collez le caractère Unicode {char} (avec XeLaTeX ou LuaLaTeX et une police qui le contient).",
     "faqModeTextOnly": "{command} est une commande du mode texte : utilisez-la dans le texte, ou entourez-la de \\text dans une formule.",
-    "faqModeBoth": "Les deux. {command} compile dans le texte comme dans $...$ ; dans une formule, gardez le mode mathématique pour les polices et l’espacement mathématiques."
+    "faqModeBoth": "Les deux. {command} compile dans le texte comme dans $...$ ; dans une formule, gardez le mode mathématique pour les polices et l’espacement mathématiques.",
+    "variantsHeading": "Variantes et formes courantes",
+    "builtInBadge": "intégré",
+    "previewLink": "aperçu LaTeX en ligne",
+    "equationLink": "convertisseur d’équation en LaTeX"
   }
 }
   

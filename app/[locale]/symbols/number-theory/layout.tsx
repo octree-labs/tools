@@ -2,8 +2,8 @@ import { Metadata } from "next";
 import { generateSymbolMetadata } from '@/lib/generate-symbol-metadata';
 
 const defaultMetadata: Metadata = {
-  title: "LaTeX Number Theory Symbols - Modulus, Mod, Divides, GCD",
-  description: "Modulus and mod in LaTeX (\\bmod, \\pmod{n}, |z|) plus every number theory symbol: divides |, ∤, gcd, lcm, congruence ≡, φ(n) and the Legendre symbol, copy-ready.",
+  title: "Mod, Modulo & Number Theory Symbols in LaTeX (\\bmod, \\pmod)",
+  description: "Write mod in LaTeX with \\bmod, \\pmod{n} and \\mod{n}, plus floor (\\lfloor x \\rfloor), ceiling (\\lceil x \\rceil), divides (\\mid), gcd & congruence (\\equiv).",
   keywords: [
     // Core keywords
     "math symbols",

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { generateToolMetadata } from '@/lib/generate-tool-metadata';
 
 const defaultMetadata: Metadata = {
-  title: "AI LaTeX Generator - Write Papers & Equations with AI | Free",
-  description: "Generate LaTeX code instantly with AI. Describe your document in plain English and get complete, compilable LaTeX for papers, equations and slides. Free.",
+  title: "AI LaTeX Generator – Free Online LaTeX Code Writer & Preview",
+  description: "Free AI LaTeX generator: describe a paper, equation, table or Beamer deck in plain English and get compilable LaTeX code with a live PDF preview. No signup.",
   keywords: [
     "AI LaTeX generator",
     "latex generator",

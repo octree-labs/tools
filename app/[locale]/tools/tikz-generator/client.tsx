@@ -184,7 +184,7 @@ export default function TikzGenerator() {
           <p className="text-lg text-gray-600 text-center">{t('subtitle')}</p>
         </div>
 
-        <div className="grid grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Input Section */}
           <div className="flex flex-col">
             <div className="h-[72px] mb-6 flex flex-col justify-start">

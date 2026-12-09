@@ -80,6 +80,11 @@ const faq: FaqJsonLdItem[] = [
       "Not on this page: it compiles a single main.tex file. A thebibliography environment works, but graphics files and .bib files need the Octree editor, which supports multi-file projects.",
   },
   {
+    question: "How do I preview or view a .tex file online?",
+    answer:
+      "Paste the contents of your .tex file into the editor above and the online LaTeX viewer compiles it automatically as you type. You can inspect the rendered PDF right next to the code and download the compiled PDF without signing up.",
+  },
+  {
     question: "Why does a package like minted fail to compile?",
     answer:
       "minted and other packages that need shell escape (\\write18) are disabled for security. Use the listings package or verbatim for code instead.",
@@ -91,14 +96,14 @@ export default function LatexPreviewSeoContent({ locale }: { locale?: string }) 
     <LocalizedToolSeoContent
       slug="latex-preview"
       locale={locale}
-      heading="Edit LaTeX online: free LaTeX compiler and PDF viewer"
+      heading="Preview and edit LaTeX online"
       intro={
         <>
           <p>
-            This page is an online LaTeX editor, compiler and viewer in one. Write a document on
-            the left and the compiled PDF appears on the right. Documents compile with a full TeX
-            Live distribution on the Octree compile service, so amsmath, TikZ, pgfplots, beamer,
-            geometry, hyperref and the rest of TeX Live work without installing anything.
+            This page is a live LaTeX preview, online viewer and compiler in one. Write or paste a
+            document on the left and the compiled PDF appears on the right. Documents compile with a
+            full TeX Live distribution on the Octree compile service, so amsmath, TikZ, pgfplots,
+            beamer, geometry, hyperref and the rest of TeX Live work without installing anything.
           </p>
           <p>
             pdfLaTeX is the default engine; the service switches to XeLaTeX for fontspec and
@@ -109,21 +114,21 @@ export default function LatexPreviewSeoContent({ locale }: { locale?: string }) 
           </p>
         </>
       }
-      stepsHeading="How to use the online LaTeX editor"
+      stepsHeading="How to preview and compile LaTeX online"
       steps={steps}
       tipsHeading="Common LaTeX errors and how to fix them"
       tips={tips}
-      faqHeading="LaTeX online editor FAQ"
+      faqHeading="LaTeX preview FAQ"
       faq={faq}
       related={
         <>
-          New to LaTeX? Start with the{" "}
-          <IntroLink href="https://www.useoctree.com/learn/latex" external>
-            introduction to LaTeX
-          </IntroLink>
-          , browse ready-made{" "}
-          <IntroLink href="/templates">LaTeX templates</IntroLink>, or describe a document and let
-          the <IntroLink href="/tools/ai-latex-generator">AI LaTeX generator</IntroLink> write it.
+          Look up commands in the{" "}
+          <IntroLink href="/symbols">LaTeX symbol reference</IntroLink>, start from ready-made{" "}
+          <IntroLink href="/templates">LaTeX templates</IntroLink>, convert a paper with{" "}
+          <IntroLink href="/tools/pdf-to-latex">PDF to LaTeX</IntroLink>, check document length in
+          the <IntroLink href="/tools/latex-word-counter">LaTeX word counter</IntroLink>, or
+          generate a draft with the{" "}
+          <IntroLink href="/tools/ai-latex-generator">AI LaTeX generator</IntroLink>.
         </>
       }
     />

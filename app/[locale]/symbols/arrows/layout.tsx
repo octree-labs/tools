@@ -2,8 +2,8 @@ import { Metadata } from "next";
 import { generateSymbolMetadata } from '@/lib/generate-symbol-metadata';
 
 const defaultMetadata: Metadata = {
-  title: "LaTeX Arrows - Every Arrow in LaTeX, Copy-Paste (→ ⇒ ↦ ⟶)",
-  description: "All LaTeX arrows, copy-ready: \\rightarrow, \\to, \\Rightarrow, \\mapsto, \\longrightarrow, \\xrightarrow. How to write an arrow in LaTeX in math and text mode.",
+  title: "LaTeX Arrows – Right (\\rightarrow), Double (\\Rightarrow) & More",
+  description: "Copy every arrow in LaTeX: \\rightarrow (\\to), \\Rightarrow, \\leftrightarrow, \\mapsto, \\xrightarrow{text} and inhibition arrows, with packages and examples.",
   keywords: [
     // Core keywords
     "latex symbols",
@@ -15,12 +15,18 @@ const defaultMetadata: Metadata = {
     "arrow latex",
     "arrows in latex",
     "arrow in latex",
+    "latex inhibition arrow",
+    "inhibition arrow latex",
     "latex arrow with text above",
     "xrightarrow latex",
+    "overleftrightarrow latex",
     "latex arrow symbols",
     "latex right arrow",
+    "right arrow latex",
     "latex left arrow",
     "latex double arrow",
+    "double arrow latex",
+    "double right arrow latex",
     "latex implies arrow",
     "latex mapsto",
     "rightarrow latex",
@@ -33,13 +39,14 @@ const defaultMetadata: Metadata = {
     "latex long arrow",
     "latex harpoon",
     "latex hook arrow",
+    "surjective arrow latex",
     "directional arrows latex",
     "inference symbols",
     "logical equivalence symbol",
   ],
   openGraph: {
-    title: "LaTeX Arrows - Every Arrow in LaTeX, Copy-Paste",
-    description: "How to write an arrow in LaTeX: copy-ready commands for right, double, long and labelled arrows.",
+    title: "LaTeX Arrows – Right (\\rightarrow), Double (\\Rightarrow) & More",
+    description: "How to write an arrow in LaTeX: copy-ready commands for right, double, long, labeled and inhibition arrows.",
   },
 };
 

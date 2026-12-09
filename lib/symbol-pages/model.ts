@@ -1,6 +1,8 @@
 import type { FaqJsonLdItem } from "@/lib/json-ld";
+import type { QuickRefRow } from "@/lib/symbol-intros/ui";
 import { DEFAULT_LOCALE } from "@/lib/i18n/config";
 import { getSymbolFacts, type SymbolCopy, type SymbolFacts } from "./content";
+import { SYMBOL_PAGE_ENHANCEMENTS } from "./enhancements";
 import { relatedSymbolPages, type SymbolPageRef } from "./index";
 import { getSymbolPageText } from "./locales";
 import { buildSymbolStarterDocument } from "./starter";
@@ -33,6 +35,8 @@ export interface SymbolPageModel {
   unicode?: string;
   /** Neighbouring pages; `name` is localised where that page is translated. */
   related: SymbolPageRef[];
+  /** Copy-ready table of variants and common patterns (English pages with curated data). */
+  variants?: QuickRefRow[];
   faq: FaqJsonLdItem[];
 }
 
@@ -83,7 +87,8 @@ export function buildSymbolPageModel(
   const command = ref.latex;
   const unicode = unicodeFor(command);
   const usepackage = usepackageLine(facts.packages);
-  const title = t("title", { name, command });
+  const enhancement = locale === DEFAULT_LOCALE ? SYMBOL_PAGE_ENHANCEMENTS[command] : undefined;
+  const title = enhancement?.title ?? t("title", { name, command });
   const packageSentence = facts.packages.length
     ? t("faqHowPkg", { packages: packageList(facts.packages), usepackage })
     : t("faqHowNoPkg");
@@ -112,7 +117,7 @@ export function buildSymbolPageModel(
     localized,
     facts,
     title,
-    metaDescription: t("metaDescription", { meaning: copy.meaning, command }),
+    metaDescription: enhancement?.metaDescription ?? t("metaDescription", { meaning: copy.meaning, command }),
     usepackage,
     exampleDocument: buildExampleDocument(ref, copy, facts),
     starterDocument: buildSymbolStarterDocument(ref, copy, facts).latex,
@@ -123,10 +128,12 @@ export function buildSymbolPageModel(
       ...rel,
       name: getSymbolPageText(rel.category, rel.slug, locale)?.name ?? rel.name,
     })),
+    variants: enhancement?.variants,
     faq: [
       { question: t("faqHowQ", { name }), answer: howAnswer },
       { question: t("faqPkgQ", { command }), answer: pkgAnswer },
       { question: t("faqModeQ", { command }), answer: modeAnswer },
+      ...(enhancement?.extraFaq ?? []),
     ],
   };
 }

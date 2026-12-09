@@ -1074,9 +1074,9 @@
           "keywords": "contador palabras LaTeX, contar palabras LaTeX, conteo palabras TeX, contador caracteres LaTeX, contador palabras académico, conteo palabras tesis, conteo palabras paper LaTeX, contador de texto LaTeX"
         },
         "aiLatexGenerator": {
-          "title": "Generador LaTeX con IA - Escribe LaTeX con Inteligencia Artificial",
-          "description": "Genera código LaTeX usando IA. Describe lo que quieres y obtén LaTeX limpio y compilable.",
-          "keywords": "generador LaTeX IA, generar LaTeX con IA, escritor LaTeX IA, ChatGPT LaTeX, generador de ecuaciones IA, IA matemáticas LaTeX, LaTeX desde texto, lenguaje natural a LaTeX"
+          "title": "LaTeX IA – Generador de Código LaTeX Gratis Online",
+          "description": "Generador LaTeX con IA gratis: describe un artículo, ecuación o tabla y obtén código LaTeX limpio y compilable con vista previa en PDF.",
+          "keywords": "latex ia, generador LaTeX IA, generar LaTeX con IA, escritor LaTeX IA, ChatGPT LaTeX, generador de ecuaciones IA, IA matemáticas LaTeX, LaTeX desde texto, lenguaje natural a LaTeX"
         },
         "pgfplotsGenerator": {
           "title": "Generador PGFPlots - Creador de Gráficos LaTeX",
@@ -1106,9 +1106,9 @@
           "keywords": "letras griegas LaTeX, alfa LaTeX, beta LaTeX, gamma LaTeX, delta LaTeX, épsilon LaTeX, theta LaTeX, lambda LaTeX, pi LaTeX, sigma LaTeX, omega LaTeX, phi LaTeX, alfabeto griego LaTeX"
         },
         "arrows": {
-          "title": "Símbolos de Flechas LaTeX - Todos los Tipos de Flechas",
-          "description": "Lista completa de símbolos de flechas LaTeX. Derecha, izquierda, arriba, abajo, flechas dobles y más.",
-          "keywords": "flechas LaTeX, flecha derecha LaTeX, flecha izquierda LaTeX, flecha doble LaTeX, implica LaTeX, símbolos de flechas, tipos de flechas LaTeX, flecha arriba LaTeX, flecha abajo LaTeX, flecha bidireccional LaTeX, flecha larga LaTeX"
+          "title": "Flechas en LaTeX – Símbolos de Flecha (\\rightarrow, \\Rightarrow)",
+          "description": "Todas las flechas en LaTeX listas para copiar: \\rightarrow (\\to), \\Rightarrow, \\leftrightarrow, \\mapsto, \\xrightarrow y flechas largas con sus paquetes.",
+          "keywords": "flecha en latex, flechas LaTeX, flecha derecha LaTeX, flecha izquierda LaTeX, flecha doble LaTeX, implica LaTeX, símbolos de flechas, tipos de flechas LaTeX, flecha arriba LaTeX, flecha abajo LaTeX, flecha bidireccional LaTeX, flecha larga LaTeX"
         },
         "brackets": {
           "title": "Paréntesis y Delimitadores LaTeX",
@@ -1393,7 +1393,11 @@
     "faqModeMath": "Solo en modo matemático. Fuera de $...$ LaTeX se detiene con \"Missing $ inserted\", así que en el texto escribe ${command}$.",
     "faqModeMathUnicode": "Si solo necesitas el glifo en el texto, pega el carácter Unicode {char} (con XeLaTeX o LuaLaTeX y una fuente que lo tenga).",
     "faqModeTextOnly": "{command} es un comando de modo texto: úsalo en el texto o envuélvelo en \\text dentro de una fórmula.",
-    "faqModeBoth": "En ambos. {command} compila en el texto y dentro de $...$; en una fórmula déjalo en modo matemático para que use fuentes y espaciado matemáticos."
+    "faqModeBoth": "En ambos. {command} compila en el texto y dentro de $...$; en una fórmula déjalo en modo matemático para que use fuentes y espaciado matemáticos.",
+    "variantsHeading": "Variantes y formas comunes",
+    "builtInBadge": "integrado",
+    "previewLink": "vista previa de LaTeX en línea",
+    "equationLink": "convertidor de ecuaciones a LaTeX"
   }
 }
   

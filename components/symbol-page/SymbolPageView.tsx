@@ -3,11 +3,12 @@ import { getTranslations } from "next-intl/server";
 import KatexPreview from "@/components/KatexPreview";
 import { CopyLatexButton } from "@/components/CopyLatexButton";
 import { OctreeCTA } from "@/components/OctreeCTA";
-import { IntroFaq } from "@/lib/symbol-intros/ui";
+import { IntroFaq, QuickRefTable } from "@/lib/symbol-intros/ui";
 import { serializeJsonLd } from "@/lib/json-ld";
 import { localizedPath, toLanguageTag } from "@/lib/seo";
 import { symbolSlugToTranslationKey } from "@/lib/symbol-categories";
 import { symbolPagePath } from "@/lib/symbol-pages";
+import { getSymbolFacts } from "@/lib/symbol-pages/content";
 import { getSymbolPageT } from "@/lib/symbol-pages/i18n";
 import type { SymbolPageModel } from "@/lib/symbol-pages/model";
 import { OpenExampleButton } from "./OpenExampleButton";
@@ -127,6 +128,12 @@ export async function SymbolPageView({ model, locale }: { model: SymbolPageModel
         />
       </div>
 
+      {model.variants && model.variants.length > 0 && (
+        <Section title={t("variantsHeading")}>
+          <QuickRefTable rows={model.variants} />
+        </Section>
+      )}
+
       <Section title={t("whereUsed")}>
         <p className="mb-3">{copy.meaning}</p>
         <p className="mb-3">{copy.usage}</p>
@@ -166,22 +173,51 @@ export async function SymbolPageView({ model, locale }: { model: SymbolPageModel
       </Section>
 
       <Section title={t("related")}>
-        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
-          {model.related.map((rel) => (
-            <li key={rel.latex}>
-              <Link
-                href={href(symbolPagePath(rel))}
+        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+          {model.related.map((rel) => {
+            const relFacts = getSymbolFacts(rel.latex);
+            const relPkg = relFacts?.packages.length ? relFacts.packages.join(", ") : t("builtInBadge");
+            return (
+              <li
+                key={rel.latex}
                 className="flex items-center justify-between gap-3 bg-white border border-gray-200 rounded-lg px-4 py-3 hover:border-gray-300 hover:shadow-sm transition"
               >
-                <span className="font-medium text-gray-900">{rel.name}</span>
-                <code className="font-mono text-xs text-gray-500 truncate">{rel.latex}</code>
-              </Link>
-            </li>
-          ))}
+                <Link
+                  href={href(symbolPagePath(rel))}
+                  className="flex items-center gap-3 min-w-0 flex-1 group"
+                >
+                  <span className="min-w-[2.25rem] flex items-center justify-center text-lg text-gray-900 shrink-0">
+                    <KatexPreview latex={rel.latex} displayMode={false} />
+                  </span>
+                  <span className="min-w-0 flex flex-col">
+                    <span className="font-medium text-gray-900 group-hover:text-blue-600 group-hover:underline truncate">
+                      {rel.name}
+                    </span>
+                    <span className="flex items-center gap-2 text-xs text-gray-500">
+                      <code className="font-mono truncate">{rel.latex}</code>
+                      <span className="text-gray-300" aria-hidden="true">&middot;</span>
+                      <span className="shrink-0">{relPkg}</span>
+                    </span>
+                  </span>
+                </Link>
+                <CopyLatexButton latex={rel.latex} className="shrink-0" />
+              </li>
+            );
+          })}
         </ul>
-        <Link href={href(categoryPath)} className="text-sm text-blue-600 hover:underline">
-          {t("allInCategory", { category: categoryTitle(ref.category) })} &rarr;
-        </Link>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+          <Link href={href(categoryPath)} className="text-blue-600 hover:underline font-medium">
+            {t("allInCategory", { category: categoryTitle(ref.category) })} &rarr;
+          </Link>
+          <span className="text-gray-300" aria-hidden="true">|</span>
+          <Link href={href("/tools/latex-preview")} className="text-blue-600 hover:underline">
+            {t("previewLink")}
+          </Link>
+          <span className="text-gray-300" aria-hidden="true">|</span>
+          <Link href={href("/tools/equation-to-latex")} className="text-blue-600 hover:underline">
+            {t("equationLink")}
+          </Link>
+        </div>
       </Section>
 
       <Section title={t("faqHeading")}>

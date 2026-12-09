@@ -1256,9 +1256,9 @@
         "keywords": "lettere greche LaTeX, alfa LaTeX, beta LaTeX, gamma LaTeX, delta LaTeX, epsilon LaTeX, theta LaTeX, lambda LaTeX, pi LaTeX, sigma LaTeX, omega LaTeX, phi LaTeX, alfabeto greco LaTeX"
       },
       "arrows": {
-        "title": "Simboli freccia LaTeX - Tutti i tipi di frecce",
-        "description": "Lista completa simboli freccia LaTeX. Destra, sinistra, su, giù, doppie frecce e altro.",
-        "keywords": "frecce LaTeX, freccia destra LaTeX, freccia sinistra LaTeX, doppia freccia LaTeX, implica LaTeX, simboli freccia, tipi frecce LaTeX, freccia su LaTeX, freccia giù LaTeX, freccia bidirezionale LaTeX, freccia lunga LaTeX"
+        "title": "Frecce in LaTeX – Simbolo Freccia (\\rightarrow, \\Rightarrow)",
+        "description": "Tutti i simboli freccia in LaTeX da copiare: \\rightarrow (\\to), \\Rightarrow, \\leftrightarrow, \\mapsto, \\xrightarrow e frecce lunghe con i relativi pacchetti.",
+        "keywords": "frecce LaTeX, freccia simbolo, freccia destra LaTeX, freccia sinistra LaTeX, doppia freccia LaTeX, implica LaTeX, simboli freccia, tipi frecce LaTeX, freccia su LaTeX, freccia giù LaTeX, freccia bidirezionale LaTeX, freccia lunga LaTeX"
       },
       "brackets": {
         "title": "Parentesi e delimitatori LaTeX",
@@ -1543,6 +1543,10 @@
     "faqModeMath": "Solo in modalità matematica. Fuori da $...$ LaTeX si ferma con \"Missing $ inserted\", quindi nel testo scrivi ${command}$.",
     "faqModeMathUnicode": "Se ti serve solo il glifo nel testo, incolla invece il carattere Unicode {char} (con XeLaTeX o LuaLaTeX e un font che lo contenga).",
     "faqModeTextOnly": "{command} è un comando della modalità testo: usalo nel testo oppure racchiudilo in \\text all'interno di una formula.",
-    "faqModeBoth": "Entrambe. {command} compila nel testo e dentro $...$; in una formula lascialo in modalità matematica, così usa i font e la spaziatura matematici."
+    "faqModeBoth": "Entrambe. {command} compila nel testo e dentro $...$; in una formula lascialo in modalità matematica, così usa i font e la spaziatura matematici.",
+    "variantsHeading": "Varianti e forme comuni",
+    "builtInBadge": "integrato",
+    "previewLink": "anteprima LaTeX online",
+    "equationLink": "convertitore equazione in LaTeX"
   }
 }

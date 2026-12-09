@@ -2,8 +2,8 @@ import { Metadata } from "next";
 import { generateSymbolMetadata } from '@/lib/generate-symbol-metadata';
 
 const defaultMetadata: Metadata = {
-  title: "Less Than or Equal To in LaTeX (\\leq) - Inequality Symbols",
-  description: "Less than, greater than and less than or equal to in LaTeX: <, >, \\leq, \\geq, \\neq, \\ll, \\lesssim, \\prec and negations, with copy-ready commands and packages.",
+  title: "Less Than or Equal To in LaTeX (\\leq, \\le) – Inequality Symbols",
+  description: "Write less than (<), greater than (>), \\leq / \\le, \\geq, \\ll, \\gg, curly less-than (\\prec) and negations (\\nleq) in LaTeX. Copy commands + packages.",
   keywords: [
     "latex less than",
     "less than or equal to in latex",

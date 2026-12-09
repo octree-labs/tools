@@ -19,7 +19,7 @@ import vi from "./locales/vi";
  * prose is translated. To translate another tool, add an entry for its slug
  * to each locale file; to add a locale, create its file and register it here.
  */
-export type ToolSeoTranslation = Omit<ToolSeoContentProps, "inLanguage">;
+export type ToolSeoTranslation = Omit<ToolSeoContentProps, "inLanguage" | "toolSlug" | "locale">;
 export type ToolSeoLocale = Partial<Record<string, ToolSeoTranslation>>;
 
 export const toolSeoLocales: Partial<Record<string, ToolSeoLocale>> = { cn, de, es, fr, it, pt, ru, vi };
@@ -31,8 +31,8 @@ export function getToolSeoTranslation(slug: string, locale = "en"): ToolSeoTrans
 
 /**
  * Renders the tool's block in the page locale, falling back to the English
- * props passed in. A translated block carries `inLanguage` in its FAQPage
- * JSON-LD; the English one is unchanged.
+ * props passed in. A translated block carries `inLanguage` in its JSON-LD;
+ * the English one is unchanged.
  */
 export function LocalizedToolSeoContent({
   slug,
@@ -41,7 +41,14 @@ export function LocalizedToolSeoContent({
 }: ToolSeoTranslation & { slug: string; locale?: string }) {
   const translated = getToolSeoTranslation(slug, locale);
   if (translated) {
-    return <ToolSeoContent {...translated} inLanguage={toLanguageTag(locale)} />;
+    return (
+      <ToolSeoContent
+        {...translated}
+        toolSlug={slug}
+        locale={locale}
+        inLanguage={toLanguageTag(locale)}
+      />
+    );
   }
-  return <ToolSeoContent {...english} />;
+  return <ToolSeoContent {...english} toolSlug={slug} locale={locale} />;
 }

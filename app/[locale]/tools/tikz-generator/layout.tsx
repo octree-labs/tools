@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { generateToolMetadata } from '@/lib/generate-tool-metadata';
 
 const defaultMetadata: Metadata = {
-  title: "TikZ Online Generator: Create TikZ Diagrams with AI, Free",
-  description: "Generate TikZ online: describe a diagram and AI writes the TikZ code. Flowcharts, graphs, trees and more, with a live PDF preview. Free, no signup.",
+  title: "TikZ Online Generator – Free AI TikZ Diagram Maker & Preview",
+  description: "Create TikZ diagrams with AI: describe flowcharts, graphs, trees, neural networks or commutative diagrams and get compilable TikZ code. Free, no signup.",
   keywords: [
     // High-volume TikZ keywords
     "tikz",

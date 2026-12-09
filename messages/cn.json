@@ -1395,7 +1395,11 @@
     "faqModeMath": "只能用于数学模式。在 $...$ 之外，LaTeX 会报错 \"Missing $ inserted\"，所以在正文中请写 ${command}$。",
     "faqModeMathUnicode": "如果只需要在正文中显示该字形，可以直接粘贴 Unicode 字符 {char}（需使用 XeLaTeX 或 LuaLaTeX 以及包含该字形的字体）。",
     "faqModeTextOnly": "{command} 是文本模式命令：在正文中使用，或在公式中用 \\text 包裹。",
-    "faqModeBoth": "两者皆可。{command} 在正文和 $...$ 中都能编译；在公式中请保持数学模式，以获得数学字体和间距。"
+    "faqModeBoth": "两者皆可。{command} 在正文和 $...$ 中都能编译；在公式中请保持数学模式，以获得数学字体和间距。",
+    "variantsHeading": "变体与常见写法",
+    "builtInBadge": "内置",
+    "previewLink": "在线 LaTeX 预览",
+    "equationLink": "公式转 LaTeX 转换器"
   }
 }
   

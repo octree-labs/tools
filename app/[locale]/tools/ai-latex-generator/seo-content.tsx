@@ -89,13 +89,13 @@ export default function AiLatexGeneratorSeoContent({ locale }: { locale?: string
       faq={faq}
       related={
         <>
-          Want to understand the code it writes? Read the{" "}
-          <IntroLink href="https://www.useoctree.com/learn/latex" external>
-            introduction to LaTeX
-          </IntroLink>
-          , or paste any LaTeX into the{" "}
-          <IntroLink href="/tools/latex-preview">online LaTeX editor</IntroLink> to edit it with a
-          live PDF preview.
+          Edit the generated code in the{" "}
+          <IntroLink href="/tools/latex-preview">online LaTeX preview</IntroLink>, convert a single
+          formula with the{" "}
+          <IntroLink href="/tools/equation-to-latex">equation to LaTeX converter</IntroLink>, draw
+          figures in the <IntroLink href="/tools/tikz-generator">TikZ online generator</IntroLink>,
+          browse <IntroLink href="/templates">LaTeX templates</IntroLink>, or look up commands in
+          the <IntroLink href="/symbols">LaTeX symbol reference</IntroLink>.
         </>
       }
     />
