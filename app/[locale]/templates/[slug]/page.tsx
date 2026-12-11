@@ -256,7 +256,7 @@ export default function TemplatePage({
           </div>
 
           {Guide && (
-            <section className="mt-16 pt-12 border-t border-gray-200 max-w-3xl">
+            <section className="mv-content mt-16 pt-12 border-t border-gray-200 max-w-3xl">
               <Guide />
             </section>
           )}
