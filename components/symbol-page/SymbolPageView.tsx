@@ -54,7 +54,7 @@ export async function SymbolPageView({ model, locale }: { model: SymbolPageModel
   };
 
   return (
-    <article className="max-w-3xl mx-auto text-gray-700 leading-relaxed">
+    <article className="mv-content max-w-3xl mx-auto text-gray-700 leading-relaxed">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}

@@ -14,7 +14,7 @@ import { getFaqJsonLd, serializeJsonLd, type FaqJsonLdItem } from "@/lib/json-ld
 
 export function IntroSection({ children }: { children: ReactNode }) {
   return (
-    <section className="max-w-3xl mx-auto mb-12 text-gray-700 leading-relaxed">
+    <section className="mv-content max-w-3xl mx-auto mb-12 text-gray-700 leading-relaxed">
       {children}
     </section>
   );
