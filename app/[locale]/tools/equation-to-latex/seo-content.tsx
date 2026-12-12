@@ -129,7 +129,7 @@ export default function EquationToLatexSeoContent({ locale = "en" }: { locale?: 
 
   return (
     <section className="bg-gray-50">
-      <div className="mx-auto max-w-4xl px-6 pb-20 text-gray-700 leading-relaxed">
+      <div className="mv-content mx-auto max-w-4xl px-6 pb-20 text-gray-700 leading-relaxed">
         <h2 className="text-2xl font-semibold text-gray-900 mb-3">
           How the equation to LaTeX converter works
         </h2>
