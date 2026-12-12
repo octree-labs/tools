@@ -213,7 +213,7 @@ function SymbolsIntro() {
     const tCategories = useTranslations('symbols.categories');
 
     return (
-        <section className="max-w-3xl mx-auto mb-12 text-gray-700 leading-relaxed">
+        <section className="mv-content max-w-3xl mx-auto mb-12 text-gray-700 leading-relaxed">
             <h2 className="text-xl font-semibold text-gray-900 mb-3">{t('heading')}</h2>
             <p className="mb-3">{t('coverage')}</p>
             <p className="mb-3">{t('mathMode')}</p>
