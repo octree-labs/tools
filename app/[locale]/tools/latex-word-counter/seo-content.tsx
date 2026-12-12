@@ -110,7 +110,7 @@ export default function LatexWordCounterSeoContent({ locale = "en" }: { locale?:
   ]);
   return (
     <section className="bg-gray-50">
-      <div className="mx-auto max-w-4xl px-6 pb-20 text-gray-700 leading-relaxed">
+      <div className="mv-content mx-auto max-w-4xl px-6 pb-20 text-gray-700 leading-relaxed">
         <h2 className="text-2xl font-semibold text-gray-900 mb-3">LaTeX Word Count Online</h2>
         <p className="mb-6">
           Counting words in LaTeX is harder than in a word processor: a raw word count of a .tex
