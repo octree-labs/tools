@@ -270,7 +270,7 @@ export default async function ConferenceDeadlinesPage({
           </table>
         </div>
 
-        <section className="mt-12 space-y-4 text-gray-700 leading-relaxed">
+        <section className="mv-content mt-12 space-y-4 text-gray-700 leading-relaxed">
           <h2 className="text-2xl font-bold text-gray-900">How to use this page</h2>
           <p>
             Pick the venue, open the matching template, and click{" "}
