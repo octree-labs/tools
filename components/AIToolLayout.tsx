@@ -393,7 +393,7 @@ export default function AIToolLayout({
                   <h2 className="text-xl font-medium text-gray-900">{inputLabel}</h2>
                 </div>
                 <p className="text-sm text-gray-600">
-                  {t('uploadImageDescription')}
+                  {t('dropFileHere')}
                 </p>
               </div>
 
@@ -654,4 +654,4 @@ export default function AIToolLayout({
       />
     </>
   );
-} 
+}
