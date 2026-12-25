@@ -408,7 +408,7 @@
       },
       "tableToLatex": {
         "title": "Excel إلى LaTeX",
-        "description": "تحويل CSV و JSON و Excel إلى جداول LaTeX"
+        "description": "حوّل ملفات CSV المصدّرة من Excel إلى جداول LaTeX"
       },
       "tikzGenerator": {
         "title": "مولد TikZ",

@@ -413,7 +413,7 @@
   },
   "toolsList": {
     "imageToLatex": { "title": "이미지를 LaTeX로", "description": "이미지를 LaTeX 형식으로 변환" },
-    "tableToLatex": { "title": "Excel을 LaTeX로", "description": "CSV, JSON, Excel을 LaTeX 테이블로 변환" },
+    "tableToLatex": { "title": "Excel을 LaTeX로", "description": "Excel에서 내보낸 CSV 파일을 LaTeX 표로 변환" },
     "tikzGenerator": { "title": "TikZ 생성기", "description": "AI로 TikZ 다이어그램 생성" },
     "imageToTikz": { "title": "이미지를 TikZ로", "description": "AI로 이미지를 TikZ 다이어그램으로 변환" },
     "latexPreview": { "title": "LaTeX 미리보기", "description": "PDF 미리보기가 있는 실시간 LaTeX 편집기" },

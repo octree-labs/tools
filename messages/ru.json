@@ -418,7 +418,7 @@
     },
     "tableToLatex": {
       "title": "Excel в LaTeX",
-      "description": "Конвертируйте CSV, JSON, Excel в таблицы LaTeX"
+      "description": "Преобразуйте CSV-файлы из Excel в таблицы LaTeX"
     },
     "tikzGenerator": {
       "title": "Генератор TikZ",

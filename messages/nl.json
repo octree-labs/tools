@@ -413,7 +413,7 @@
   },
   "toolsList": {
     "imageToLatex": { "title": "Afbeelding naar LaTeX", "description": "Converteer afbeeldingen naar LaTeX-formaat" },
-    "tableToLatex": { "title": "Excel naar LaTeX", "description": "Converteer CSV, JSON, Excel naar LaTeX-tabellen" },
+    "tableToLatex": { "title": "Excel naar LaTeX", "description": "Zet uit Excel geëxporteerde CSV-bestanden om in LaTeX-tabellen" },
     "tikzGenerator": { "title": "TikZ Generator", "description": "Genereer TikZ-diagrammen met AI" },
     "imageToTikz": { "title": "Afbeelding naar TikZ", "description": "Converteer afbeeldingen naar TikZ-diagrammen met AI" },
     "latexPreview": { "title": "LaTeX Voorbeeld", "description": "Live LaTeX-editor met PDF-weergave" },

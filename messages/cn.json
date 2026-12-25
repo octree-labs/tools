@@ -416,7 +416,7 @@
       },
       "tableToLatex": {
         "title": "Excel 转 LaTeX",
-        "description": "将 CSV、JSON、Excel 转换为 LaTeX 表格"
+        "description": "将从 Excel 导出的 CSV 文件转换为 LaTeX 表格"
       },
       "tikzGenerator": {
         "title": "TikZ 生成器",
