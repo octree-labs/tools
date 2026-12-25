@@ -413,7 +413,7 @@
   },
   "toolsList": {
     "imageToLatex": { "title": "Hình ảnh sang LaTeX", "description": "Chuyển đổi hình ảnh sang định dạng LaTeX" },
-    "tableToLatex": { "title": "Excel sang LaTeX", "description": "Chuyển đổi CSV, JSON, Excel sang bảng LaTeX" },
+    "tableToLatex": { "title": "Excel sang LaTeX", "description": "Chuyển tệp CSV xuất từ Excel thành bảng LaTeX" },
     "tikzGenerator": { "title": "Trình tạo TikZ", "description": "Tạo sơ đồ TikZ với AI" },
     "imageToTikz": { "title": "Hình ảnh sang TikZ", "description": "Chuyển đổi hình ảnh sang sơ đồ TikZ với AI" },
     "latexPreview": { "title": "Xem trước LaTeX", "description": "Trình soạn thảo LaTeX trực tiếp với xem trước PDF" },

@@ -760,7 +760,7 @@
       },
       "tableToLatex": {
         "title": "Excel a LaTeX",
-        "description": "Convierte CSV, JSON, Excel a tablas LaTeX"
+        "description": "Convierte archivos CSV exportados desde Excel en tablas LaTeX"
       },
       "tikzGenerator": {
         "title": "Generador TikZ",
