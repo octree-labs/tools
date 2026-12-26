@@ -9,6 +9,19 @@ import type { QuickRefRow } from "@/lib/symbol-intros/ui";
  * descriptions, and FAQs. `variants` is a copy-ready table of closely related
  * commands and patterns rendered directly below the main command card.
  */
+/**
+ * An English-only editorial section rendered between the variants table and
+ * "Where it is used": a heading plus paragraphs, an optional numbered step
+ * list, an optional code block and an optional closing link.
+ */
+export interface SymbolPageSection {
+  heading: string;
+  paragraphs?: string[];
+  steps?: string[];
+  code?: string;
+  link?: { href: string; label: string; before?: string; after?: string };
+}
+
 export interface SymbolPageEnhancement {
   /** English-only SEO title & H1 matching dominant search wording. */
   title?: string;
@@ -16,6 +29,8 @@ export interface SymbolPageEnhancement {
   metaDescription?: string;
   /** Copy-ready table of variants and common patterns (English descriptions). */
   variants?: QuickRefRow[];
+  /** English-only sections (how-to steps, package notes) for pages whose query is a task, not a glyph. */
+  sections?: SymbolPageSection[];
   /** Additional English FAQs built from real Search Console queries. */
   extraFaq?: FaqJsonLdItem[];
 }
@@ -169,19 +184,30 @@ export const SYMBOL_PAGE_ENHANCEMENTS: Record<string, SymbolPageEnhancement> = {
   },
 
   "\\oplus": {
-    title: "XOR Symbol & Direct Sum in LaTeX (\\oplus, \\veebar)",
+    title: "XOR in LaTeX (\\oplus, \\veebar) – Exclusive Or & Direct Sum",
     metaDescription:
-      "Write the XOR symbol in LaTeX with \\oplus (⊕), built in, or \\veebar (⊻) with amssymb. Copy A \\oplus B, XNOR, bitwise XOR and direct sum V \\oplus W.",
+      "XOR in LaTeX is \\oplus (⊕), built in; \\veebar (⊻) needs amssymb. Copy A \\oplus B, XNOR, the symmetric difference and the direct sum V \\oplus W.",
     variants: [
       { latex: "\\oplus", use: "XOR (exclusive or) / direct sum (⊕)" },
       { latex: "A \\oplus B", use: "Boolean or bitwise XOR expression" },
       { latex: "\\veebar", use: "Logic-style XOR symbol (⊻)", pkg: "amssymb" },
       { latex: "\\overline{A \\oplus B}", use: "XNOR (negated XOR)" },
       { latex: "\\odot", use: "XNOR / circled dot (⊙)" },
+      { latex: "A \\mathbin{\\triangle} B", use: "Symmetric difference of sets (XOR of membership)" },
       { latex: "\\bigoplus_{i=1}^{n} V_i", use: "Iterated XOR / big direct sum" },
       { latex: "\\land", use: "Boolean AND (∧)" },
       { latex: "\\lor", use: "Boolean OR (∨)" },
       { latex: "\\lnot", use: "Boolean NOT (¬)" },
+    ],
+    sections: [
+      {
+        heading: "\\oplus vs \\veebar vs \\triangle: which XOR symbol to use",
+        paragraphs: [
+          "\\oplus (⊕) is the XOR symbol most readers recognise. It is built into LaTeX, it is what cryptography, coding theory and computer architecture texts use for bitwise exclusive or (c = m \\oplus k), and it doubles as the direct sum of vector spaces and modules (V = U \\oplus W). If you are not sure which to pick, use \\oplus.",
+          "\\veebar (⊻) is the logic-style XOR: a \\vee with a bar underneath, read as \"either p or q but not both\". It needs \\usepackage{amssymb} and is common in formal-logic and discrete-mathematics books that already use \\vee and \\wedge for OR and AND. Do not confuse it with \\barwedge (⊼), which is NAND.",
+          "\\triangle (△) is not an XOR operator but the symmetric difference of two sets, A \\triangle B = (A \\setminus B) \\cup (B \\setminus A), which is the set-level counterpart of XOR. Because \\triangle is an ordinary symbol, write A \\mathbin{\\triangle} B (or use \\bigtriangleup, already a binary operator) so it gets operator spacing. Some set-theory texts write the symmetric difference with \\oplus too.",
+        ],
+      },
     ],
     extraFaq: [
       {
@@ -190,9 +216,110 @@ export const SYMBOL_PAGE_ENHANCEMENTS: Record<string, SymbolPageEnhancement> = {
           "Use \\oplus in math mode: $A \\oplus B$ renders A ⊕ B and needs no package. If your textbook prefers the underlined-vee style ⊻, load \\usepackage{amssymb} and write \\veebar.",
       },
       {
+        question: "What is the difference between \\oplus, \\veebar and \\triangle in LaTeX?",
+        answer:
+          "\\oplus (⊕, built in) is the general XOR and direct-sum symbol; \\veebar (⊻, amssymb) is the logic-style exclusive or used alongside \\vee and \\wedge; \\triangle (△, built in) denotes the symmetric difference of sets, the set version of XOR, and should be written A \\mathbin{\\triangle} B to get binary-operator spacing.",
+      },
+      {
         question: "How do I write XNOR in LaTeX?",
         answer:
           "XNOR is written as \\overline{A \\oplus B}, \\odot (circled dot), or the biconditional \\leftrightarrow / \\Leftrightarrow, all of which are built into LaTeX.",
+      },
+    ],
+  },
+
+  "\\otimes": {
+    title: "Tensor Product in LaTeX (\\otimes): Kronecker & \\bigotimes",
+    metaDescription:
+      "The tensor product in LaTeX is \\otimes (⊗), built in. Copy V \\otimes W, the Kronecker product A \\otimes B, \\otimes_R over a ring and \\bigotimes.",
+    variants: [
+      { latex: "\\otimes", use: "Tensor product / Kronecker product (⊗)" },
+      { latex: "V \\otimes W", use: "Tensor product of vector spaces or modules" },
+      { latex: "A \\otimes B", use: "Kronecker product of matrices" },
+      { latex: "M \\otimes_R N", use: "Tensor product over a ring R" },
+      { latex: "\\bigotimes_{i=1}^{n} V_i", use: "Iterated tensor product (big operator)" },
+      { latex: "|\\psi\\rangle \\otimes |\\phi\\rangle", use: "Composite quantum state (product state)" },
+      { latex: "u \\otimes v", use: "Outer product of two vectors" },
+      { latex: "\\boxtimes", use: "Boxed times, external tensor product (⊠)", pkg: "amssymb" },
+      { latex: "\\oplus", use: "Direct sum, the additive counterpart (⊕)" },
+      { latex: "\\times", use: "Cartesian or cross product, not a tensor product (×)" },
+    ],
+    extraFaq: [
+      {
+        question: "How do I write the tensor product symbol in LaTeX?",
+        answer:
+          "Type \\otimes in math mode: $V \\otimes W$ prints V ⊗ W. It is built into LaTeX, needs no package, and is spaced as a binary operator. For a product over an index set use the large operator \\bigotimes_{i=1}^{n} V_i, which takes limits like \\sum.",
+      },
+      {
+        question: "What is the difference between \\otimes and \\times in LaTeX?",
+        answer:
+          "\\otimes (⊗) is the tensor or Kronecker product; \\times (×) is the Cartesian product of sets, the cross product of vectors or plain multiplication. Both are built in, but they mean different things, so do not use \\times for a tensor product.",
+      },
+      {
+        question: "How do I write the Kronecker product in LaTeX?",
+        answer:
+          "The Kronecker product of matrices uses the same symbol as the tensor product: A \\otimes B. Write the matrices with amsmath's bmatrix or pmatrix environments and put \\otimes between them.",
+      },
+    ],
+  },
+
+  "\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}": {
+    title: "Matrix in LaTeX: bmatrix, pmatrix, vmatrix (with examples)",
+    metaDescription:
+      "Write a matrix in LaTeX with amsmath: bmatrix, pmatrix, vmatrix, Bmatrix, Vmatrix or matrix. Copy all six environments, a column vector and how-to steps.",
+    variants: [
+      { latex: "\\begin{matrix} a & b \\\\ c & d \\end{matrix}", use: "No delimiters (add your own with \\left \\right)", pkg: "amsmath" },
+      { latex: "\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}", use: "Round parentheses ( )", pkg: "amsmath" },
+      { latex: "\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}", use: "Square brackets [ ]", pkg: "amsmath" },
+      { latex: "\\begin{Bmatrix} a & b \\\\ c & d \\end{Bmatrix}", use: "Curly braces { }", pkg: "amsmath" },
+      { latex: "\\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix}", use: "Single vertical bars | |, used for determinants", pkg: "amsmath" },
+      { latex: "\\begin{Vmatrix} a & b \\\\ c & d \\end{Vmatrix}", use: "Double vertical bars ‖ ‖, used for norms", pkg: "amsmath" },
+      { latex: "\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix}", use: "Column vector: one entry per row", pkg: "amsmath" },
+      { latex: "\\begin{bmatrix} a_{11} & \\cdots & a_{1n} \\\\ \\vdots & \\ddots & \\vdots \\\\ a_{m1} & \\cdots & a_{mn} \\end{bmatrix}", use: "General m × n matrix with dots", pkg: "amsmath" },
+      { latex: "\\bigl[\\begin{smallmatrix} a & b \\\\ c & d \\end{smallmatrix}\\bigr]", use: "Small inline matrix that does not stretch the line", pkg: "amsmath" },
+    ],
+    sections: [
+      {
+        heading: "How to write a matrix in LaTeX",
+        paragraphs: [
+          "All six matrix environments come from the amsmath package, so the first line of the preamble is \\usepackage{amsmath}. Without it, \\begin{bmatrix} fails with \"Environment bmatrix undefined\".",
+        ],
+        steps: [
+          "Add \\usepackage{amsmath} to the preamble.",
+          "Open math mode: $...$ inline, or \\[ ... \\] for a displayed matrix.",
+          "Start the environment that gives the delimiters you want: pmatrix for ( ), bmatrix for [ ], Bmatrix for { }, vmatrix for | | (determinant), Vmatrix for ‖ ‖, or matrix for none.",
+          "Type the entries row by row: separate columns with & and end each row with \\\\ (no \\\\ after the last row).",
+          "Close the environment with the matching \\end{...}. The brackets size themselves to the content, so \\left[ and \\right] are not needed.",
+        ],
+        code: "\\usepackage{amsmath}\n...\n\\[\nA = \\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}, \\qquad\n\\det A = \\begin{vmatrix} 1 & 2 \\\\ 3 & 4 \\end{vmatrix} = -2\n\\]",
+        link: {
+          before: "Matrices with more than 10 columns, dots, augmented matrices and the array environment are covered in the full guide to ",
+          href: "https://www.useoctree.com/learn/matrices",
+          label: "matrices in LaTeX",
+          after: ".",
+        },
+      },
+    ],
+    extraFaq: [
+      {
+        question: "What is the difference between matrix, pmatrix and bmatrix in LaTeX?",
+        answer:
+          "They typeset the same grid with different delimiters: matrix has none, pmatrix adds parentheses, bmatrix square brackets, Bmatrix curly braces, vmatrix single vertical bars (a determinant) and Vmatrix double bars (a norm). All six are amsmath environments and take & between columns and \\\\ between rows.",
+      },
+      {
+        question: "Do I need a package to write a matrix in LaTeX?",
+        answer:
+          "Yes: load amsmath with \\usepackage{amsmath}. Plain LaTeX only has the array environment, which needs a column specification such as {cc} and \\left[ \\right] for the brackets. amsmath's matrix environments size the delimiters automatically and are what Overleaf and most templates use.",
+      },
+      {
+        question: "How do I write a matrix with more than 10 columns?",
+        answer:
+          "amsmath limits matrix environments to 10 columns by default. Raise the limit with \\setcounter{MaxMatrixCols}{20} in the preamble, or use the array environment, which has no such limit but needs an explicit column specification.",
+      },
+      {
+        question: "How do I write a matrix inline in LaTeX?",
+        answer:
+          "Use smallmatrix inside manually sized delimiters: $\\bigl[\\begin{smallmatrix} a & b \\\\ c & d \\end{smallmatrix}\\bigr]$. It keeps the line height normal, where a full bmatrix would push the lines apart.",
       },
     ],
   },

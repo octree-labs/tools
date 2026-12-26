@@ -134,6 +134,44 @@ export async function SymbolPageView({ model, locale }: { model: SymbolPageModel
         </Section>
       )}
 
+      {model.sections?.map((section) => (
+        <Section key={section.heading} title={section.heading}>
+          {section.paragraphs?.map((paragraph) => (
+            <p key={paragraph} className="mb-3">
+              {paragraph}
+            </p>
+          ))}
+          {section.steps && section.steps.length > 0 && (
+            <ol className="list-decimal pl-6 space-y-2 mb-3">
+              {section.steps.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+          )}
+          {section.code && (
+            <div className="relative mb-3">
+              <pre className="p-3 pr-20 bg-gray-50 border border-gray-200 rounded-lg text-sm text-gray-800 overflow-x-auto">
+                <code>{section.code}</code>
+              </pre>
+              <CopyLatexButton latex={section.code} className="absolute top-2 right-2 bg-white" />
+            </div>
+          )}
+          {section.link && (
+            <p className="text-sm text-gray-600">
+              {section.link.before}
+              <a
+                href={section.link.href}
+                className="text-blue-600 hover:text-blue-700 underline underline-offset-2"
+                {...(section.link.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              >
+                {section.link.label}
+              </a>
+              {section.link.after}
+            </p>
+          )}
+        </Section>
+      ))}
+
       <Section title={t("whereUsed")}>
         <p className="mb-3">{copy.meaning}</p>
         <p className="mb-3">{copy.usage}</p>

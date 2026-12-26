@@ -443,5 +443,32 @@ test('curated symbol page enhancements target real pages and render cleanly in K
         katex.renderToString(row.preview ?? row.latex, { throwOnError: true, strict: false });
       }
     }
+    if (enh.sections) {
+      assert.ok(enh.sections.length > 0, `${cmd}: empty sections`);
+      assert.deepEqual(model.sections, enh.sections, `${cmd}: sections reach the English model`);
+      for (const section of enh.sections) {
+        assert.ok(section.heading.trim(), `${cmd}: section without heading`);
+        assert.ok(
+          (section.paragraphs?.length ?? 0) + (section.steps?.length ?? 0) > 0,
+          `${cmd}: section "${section.heading}" has no paragraphs or steps`,
+        );
+        if (section.link) assert.match(section.link.href, /^(https:\/\/|\/)/, `${cmd}: section link is not absolute`);
+      }
+    }
+    // Guardrail only: a couple of older titles run to 63 characters.
+    if (enh.title) assert.ok(enh.title.length <= 65, `${cmd}: title over 65 characters (${enh.title.length})`);
+    if (enh.metaDescription) {
+      assert.ok(enh.metaDescription.length <= 160, `${cmd}: meta description over 160 characters (${enh.metaDescription.length})`);
+    }
+  }
+});
+
+test('sections are English-only, like titles and variants', () => {
+  for (const locale of SYMBOL_PAGE_TEXT_LOCALES) {
+    const t = translator(locales[locale], locale);
+    for (const ref of SYMBOL_PAGES) {
+      if (!SYMBOL_PAGE_ENHANCEMENTS[ref.latex]?.sections) continue;
+      assert.equal(buildSymbolPageModel(ref, t, locale)!.sections, undefined, `${locale} ${ref.latex}`);
+    }
   }
 });

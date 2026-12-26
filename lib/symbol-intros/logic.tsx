@@ -19,8 +19,10 @@ export default function LogicIntro() {
         <Cmd>\vDash</Cmd>) means &ldquo;satisfies&rdquo; or semantic entailment, and{" "}
         <Cmd>\nvdash</Cmd> negates the first. The inference markers <Cmd>\therefore</Cmd> and{" "}
         <Cmd>\because</Cmd> come from amssymb, as do <Cmd>\nexists</Cmd> and <Cmd>\vDash</Cmd>.
-        Logical equivalence of formulas is often <Cmd>\equiv</Cmd>, exclusive or is{" "}
-        <Cmd>\oplus</Cmd>, and the Sheffer stroke (NAND) is <Cmd>\uparrow</Cmd>. The modal
+        Logical equivalence of formulas is often <Cmd>\equiv</Cmd>,{" "}
+        <IntroLink href="/symbols/operators/direct-sum">exclusive or (XOR)</IntroLink> is{" "}
+        <Cmd>\oplus</Cmd> or the logic-style <Cmd>\veebar</Cmd> from amssymb, and the Sheffer
+        stroke (NAND) is <Cmd>\uparrow</Cmd>. The modal
         operators <Cmd>\Box</Cmd> and <Cmd>\Diamond</Cmd> are listed on the{" "}
         <IntroLink href="/symbols/modal-logic">modal logic symbols</IntroLink> page.
       </IntroP>
