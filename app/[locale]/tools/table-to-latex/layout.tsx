@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { generateToolMetadata } from '@/lib/generate-tool-metadata';
 
 const defaultMetadata: Metadata = {
-  title: "LaTeX Table Generator from CSV: Excel to LaTeX Free",
-  description: "Free LaTeX table generator. Upload a CSV exported from Excel or Google Sheets and get a booktabs LaTeX table with a PDF preview. No signup.",
+  title: "Excel to LaTeX Table Converter (CSV, Excel, Google Sheets)",
+  description: "Convert Excel, Google Sheets or CSV tables to LaTeX. Export the sheet as CSV, upload it and get a booktabs tabular with a PDF preview. Free, no sign-up.",
   keywords: [
     "csv to latex",
     "csv latex",
@@ -33,8 +33,8 @@ const defaultMetadata: Metadata = {
     canonical: '/tools/table-to-latex',
   },
   openGraph: {
-    title: "LaTeX Table Generator from CSV: Excel to LaTeX Free",
-    description: "Upload a CSV exported from Excel or Google Sheets and get a LaTeX table with a PDF preview. Free, no signup.",
+    title: "Excel to LaTeX Table Converter (CSV, Excel, Google Sheets)",
+    description: "Convert Excel, Google Sheets or CSV tables to LaTeX. Export the sheet as CSV, upload it and get a booktabs tabular with a PDF preview. Free, no sign-up.",
     url: 'https://tools.useoctree.com/tools/table-to-latex',
     siteName: 'Octree LaTeX Tools',
     locale: 'en_US',
@@ -42,8 +42,8 @@ const defaultMetadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "LaTeX Table Generator from CSV: Excel to LaTeX Free",
-    description: "Upload a CSV exported from Excel or Google Sheets and get a LaTeX table with a PDF preview. Free, no signup.",
+    title: "Excel to LaTeX Table Converter (CSV, Excel, Google Sheets)",
+    description: "Convert Excel, Google Sheets or CSV tables to LaTeX. Export the sheet as CSV, upload it and get a booktabs tabular with a PDF preview. Free, no sign-up.",
   },
 };
 

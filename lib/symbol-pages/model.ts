@@ -2,7 +2,7 @@ import type { FaqJsonLdItem } from "@/lib/json-ld";
 import type { QuickRefRow } from "@/lib/symbol-intros/ui";
 import { DEFAULT_LOCALE } from "@/lib/i18n/config";
 import { getSymbolFacts, type SymbolCopy, type SymbolFacts } from "./content";
-import { SYMBOL_PAGE_ENHANCEMENTS } from "./enhancements";
+import { SYMBOL_PAGE_ENHANCEMENTS, type SymbolPageSection } from "./enhancements";
 import { relatedSymbolPages, type SymbolPageRef } from "./index";
 import { getSymbolPageText } from "./locales";
 import { buildSymbolStarterDocument } from "./starter";
@@ -37,6 +37,8 @@ export interface SymbolPageModel {
   related: SymbolPageRef[];
   /** Copy-ready table of variants and common patterns (English pages with curated data). */
   variants?: QuickRefRow[];
+  /** Editorial how-to sections (English pages with curated data). */
+  sections?: SymbolPageSection[];
   faq: FaqJsonLdItem[];
 }
 
@@ -129,6 +131,7 @@ export function buildSymbolPageModel(
       name: getSymbolPageText(rel.category, rel.slug, locale)?.name ?? rel.name,
     })),
     variants: enhancement?.variants,
+    sections: enhancement?.sections,
     faq: [
       { question: t("faqHowQ", { name }), answer: howAnswer },
       { question: t("faqPkgQ", { command }), answer: pkgAnswer },

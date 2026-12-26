@@ -89,7 +89,10 @@ export default function TikzGeneratorSeoContent({ locale }: { locale?: string })
             This TikZ online generator writes TikZ code from a plain-English description of a
             diagram. It produces a complete LaTeX document with a commented tikzpicture and the
             libraries it needs, such as positioning, arrows.meta and shapes, so you get a working
-            starting point instead of a blank page.
+            starting point instead of a blank page. Use it as a LaTeX diagram generator for
+            flowcharts, block diagrams and state machines, or as a LaTeX graph generator for
+            trees, networks and other node-and-edge drawings; plots of functions and data are
+            better served by the pgfplots generator.
           </p>
           <p>
             The preview compiles the code with a full TeX Live distribution on the Octree compile

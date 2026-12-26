@@ -47,9 +47,9 @@ const faq: FaqJsonLdItem[] = [
       "Paste the contents of your .tex file into the editor and click Convert to Word. The converter reads the LaTeX structure, rebuilds it as a Word document with real headings, lists, tables and text formatting, and downloads document.docx to your computer. Open it in Microsoft Word, Google Docs, LibreOffice or Pages.",
   },
   {
-    question: "What happens to equations when converting LaTeX to Word?",
+    question: "Does it convert equations?",
     answer:
-      "Inline and display math are converted to readable plain text with Unicode symbols (for example x² + y² = r² or ∫ f(x) dx), with display equations centred on their own line. They are not native Word equation objects. If you need editable Word equations (OMML), run Pandoc locally: pandoc paper.tex -o paper.docx. For a picture-perfect formula, render it with the LaTeX to PNG tool and paste the image.",
+      "Partly. Inline and display math are converted to readable plain text with Unicode symbols, superscripts and subscripts (for example x² + y² = r² or ∫ f(x) dx), and each display equation is centred on its own line with its number. They are not native Word equation objects, so this is not a LaTeX to Word equation converter in the sense of producing editable OMML equations. If you need those, run Pandoc locally: pandoc paper.tex -o paper.docx. For a picture-perfect formula, render it with the LaTeX to PNG tool and paste the image.",
   },
   {
     question: "Are tables, lists and bibliographies preserved?",
@@ -72,8 +72,8 @@ export default function LatexToWordSeoContent({ locale }: { locale?: string }) {
       intro={
         <>
           <p>
-            This LaTeX to Word converter turns a .tex document into an editable Microsoft Word
-            .docx file. It works in two passes. First, an AI model (OpenAI gpt-5.4-nano) reads
+            This LaTeX to Word converter (LaTeX to DOCX) turns a .tex document into an editable
+            Microsoft Word .docx file. It works in two passes. First, an AI model (OpenAI gpt-5.4-nano) reads
             your LaTeX and rewrites it as clean semantic HTML, keeping <GuideCode>\section</GuideCode>{" "}
             headings, lists, <GuideCode>tabular</GuideCode> tables, bold and italic text, links
             and footnotes, and dropping the preamble and layout commands that mean nothing in

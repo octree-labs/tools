@@ -19,7 +19,14 @@ const SITE = "https://tools.useoctree.com";
  * copy predates components/ToolSeoContent and keeps its own markup; locales
  * with a translation in lib/tool-seo/locales render that through
  * ToolSeoContent instead.
+ *
+ * This page targets typed and pasted equations, formulas and plain-English
+ * descriptions. Handwritten, photographed and scanned math is the subject of
+ * /tools/math-to-latex, which it links to, so the two pages do not compete
+ * for the same searches.
  */
+
+const linkClass = "text-blue-600 hover:text-blue-700 underline underline-offset-2";
 
 const commonEquations: QuickRefRow[] = [
   { latex: "x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}", use: "Quadratic formula" },
@@ -36,9 +43,9 @@ const commonEquations: QuickRefRow[] = [
 
 const steps = [
   {
-    title: "Enter or upload your equation",
+    title: "Type, paste or describe your equation",
     body:
-      "Type the equation in plain language (\"integral of x squared from 0 to 1\"), paste a formula from Word or a web page, or drop in an image: a screenshot of a textbook formula, a photo of a whiteboard, or a handwritten equation from your iPad or phone.",
+      "Type the equation the way you would say it (\"integral of x squared from 0 to 1\"), paste a formula copied from Word, a PDF or a web page, or write it in calculator notation such as (-b +/- sqrt(b^2 - 4ac)) / (2a). If all you have is a picture, you can also drop in a screenshot; for photos of handwriting, the math to LaTeX converter is built for that.",
   },
   {
     title: "Convert to LaTeX",
@@ -54,24 +61,24 @@ const steps = [
 
 const useCases = [
   {
-    title: "Homework and problem sets",
-    body: "Turn a handwritten solution into a typed submission without learning every LaTeX command first.",
+    title: "Formulas you can describe but not write",
+    body: "Say what the equation is in plain English and get the LaTeX, without looking up \\frac, \\sqrt, \\sum or \\int first.",
+  },
+  {
+    title: "Word equations and web formulas",
+    body: "Paste a formula copied from Microsoft Word, Google Docs, a PDF or a web page and turn it into clean, editable LaTeX code.",
+  },
+  {
+    title: "Calculator and code notation",
+    body: "Convert expressions written like a^2 + b^2 = c^2 or sum(i=1..n) i^2 into properly typeset math for a paper or problem set.",
   },
   {
     title: "Research papers and theses",
-    body: "Move equations from notes, slides or older PDFs into your manuscript as clean, editable LaTeX.",
-  },
-  {
-    title: "Word equations and MathML",
-    body: "Paste a formula copied from Microsoft Word or screenshot a complex equation to turn it into clean LaTeX code.",
+    body: "Move equations from notes, slides or older PDFs into your manuscript as LaTeX you can edit, number and reference.",
   },
   {
     title: "Screenshots of textbook formulas",
     body: "Upload a crop of a textbook or journal page and get the LaTeX behind the formula instead of retyping it.",
-  },
-  {
-    title: "Handwriting on iPad or tablet",
-    body: "Export your handwritten equations from GoodNotes, Notability or OneNote as images and convert them in one step.",
   },
 ];
 
@@ -79,17 +86,27 @@ const faq: FaqJsonLdItem[] = [
   {
     question: "How do I convert an equation to LaTeX?",
     answer:
-      "Type the equation in plain text or math notation, or upload an image of it, then click Convert to LaTeX. The converter returns LaTeX code that uses amsmath and shows a rendered preview so you can check it before copying it into your document.",
+      "Type or paste the equation in plain text or math notation, or describe it in words, then click Convert to LaTeX. The converter returns LaTeX code that uses amsmath and shows a rendered preview so you can check it before copying it into your document.",
+  },
+  {
+    question: "Is this a LaTeX translator?",
+    answer:
+      "Yes, in the sense most people mean: it translates an equation written in plain English, calculator notation or a Word formula into LaTeX math code. It does not translate the natural-language text of a document; for that, write the text in LaTeX directly and use this tool for the equations.",
+  },
+  {
+    question: "How do I convert to LaTeX from a plain-English description?",
+    answer:
+      "Write the equation the way you would read it aloud, for example \"the sum from i equals 1 to n of i squared equals n times n plus 1 times 2n plus 1 over 6\", and click Convert to LaTeX. The AI turns that description into \\sum_{i=1}^{n} i^2 = \\frac{n(n+1)(2n+1)}{6}. Use brackets or the words \"all over\" when a fraction's extent could be read two ways.",
+  },
+  {
+    question: "Can I convert a Microsoft Word equation to LaTeX?",
+    answer:
+      "Yes. Copy the equation from Word and paste it as text, or screenshot it and drop the PNG/JPEG above. If you copied raw MathML markup from Word or a web page, the dedicated MathML to LaTeX converter handles that markup directly.",
   },
   {
     question: "Can it convert a handwritten equation to LaTeX?",
     answer:
-      "Yes. Upload a photo or scan of a handwritten equation as JPEG, PNG, GIF or WebP, including handwriting exported from an iPad or tablet app. Clear, high-contrast images with one equation per picture give the most accurate LaTeX.",
-  },
-  {
-    question: "Can I convert a Microsoft Word equation or textbook screenshot to LaTeX?",
-    answer:
-      "Yes. Screenshot the Word equation or textbook formula and drop the PNG/JPEG above, or paste plain math text directly. If you copied raw MathML markup from Word or a webpage, you can also use our dedicated MathML to LaTeX converter.",
+      "It accepts images, so a clear photo of a handwritten equation will usually convert. For handwriting, whiteboard photos, scans and tablet notes, use the math to LaTeX converter at tools.useoctree.com/tools/math-to-latex, which is built around image input and gives tips for accurate recognition.",
   },
   {
     question: "Is the equation to LaTeX converter free?",
@@ -134,9 +151,14 @@ export default function EquationToLatexSeoContent({ locale = "en" }: { locale?: 
           How the equation to LaTeX converter works
         </h2>
         <p className="mb-6">
-          Convert any math equation or formula to LaTeX code online in three steps. The tool
-          accepts typed equations, Word formulas, screenshots and handwritten math, and produces
-          clean LaTeX you can paste straight into a paper, homework or set of notes.
+          Convert any equation to LaTeX online in three steps. Type the formula, paste it from
+          Word or a web page, or describe it in plain English, and the converter writes clean
+          LaTeX you can paste straight into a paper, homework or set of notes. Images work too,
+          but if your equation is handwritten or photographed, start from the{" "}
+          <Link href="/tools/math-to-latex" className={linkClass}>
+            math to LaTeX converter for handwritten and photographed equations
+          </Link>
+          .
         </p>
         <ol className="list-decimal pl-6 space-y-3 mb-12">
           {steps.map((step) => (
@@ -145,6 +167,35 @@ export default function EquationToLatexSeoContent({ locale = "en" }: { locale?: 
             </li>
           ))}
         </ol>
+
+        <h2 className="text-2xl font-semibold text-gray-900 mb-3">
+          A LaTeX translator for typed and pasted equations
+        </h2>
+        <p className="mb-4">
+          Think of this page as a LaTeX translator: on one side goes an equation in whatever
+          form you have it, on the other comes out LaTeX. You do not need to know that a
+          fraction is <code>\frac{"{a}{b}"}</code> or that a square root is{" "}
+          <code>\sqrt{"{x}"}</code>; write <code>a/b</code> or &quot;square root of x&quot; and
+          the converter chooses the commands. It also understands calculator and programming
+          notation (<code>x^2</code>, <code>sqrt()</code>, <code>sum()</code>) and the
+          Unicode symbols that Word and Google Docs paste as text (<code>≤</code>,{" "}
+          <code>∞</code>, <code>α</code>), so most formulas convert to LaTeX without
+          cleaning them up first.
+        </p>
+        <p className="mb-6">
+          Once you have the code, the{" "}
+          <Link href="/tools/latex-preview" className={linkClass}>
+            online LaTeX equation editor
+          </Link>{" "}
+          compiles it inside a full document as you type, which is the quickest way to tweak
+          spacing, add equation numbers or line up an <code>align</code> block. To convert
+          whole files rather than equations, Markdown, HTML, CSV tables and PDFs each have
+          their own{" "}
+          <Link href="/tools/latex-converter" className={linkClass}>
+            LaTeX converter
+          </Link>
+          .
+        </p>
 
         <h2 className="text-2xl font-semibold text-gray-900 mb-3">
           Common LaTeX equations (copy &amp; paste)
@@ -182,23 +233,27 @@ export default function EquationToLatexSeoContent({ locale = "en" }: { locale?: 
 
         <p className="text-sm text-gray-600">
           Looking for individual commands? Browse{" "}
-          <Link href="/symbols/math" className="text-blue-600 hover:text-blue-700 underline underline-offset-2">
+          <Link href="/symbols/math" className={linkClass}>
             math symbols
           </Link>{" "}
           and{" "}
-          <Link href="/symbols/arrows" className="text-blue-600 hover:text-blue-700 underline underline-offset-2">
+          <Link href="/symbols/arrows" className={linkClass}>
             LaTeX arrows
           </Link>
-          . You can also convert full papers with{" "}
-          <Link href="/tools/pdf-to-latex" className="text-blue-600 hover:text-blue-700 underline underline-offset-2">
+          . Convert a photo of handwritten math with the{" "}
+          <Link href="/tools/math-to-latex" className={linkClass}>
+            math to LaTeX converter
+          </Link>
+          , convert full papers with{" "}
+          <Link href="/tools/pdf-to-latex" className={linkClass}>
             PDF to LaTeX
           </Link>
           , convert MathML with{" "}
-          <Link href="/tools/mathml-to-latex" className="text-blue-600 hover:text-blue-700 underline underline-offset-2">
+          <Link href="/tools/mathml-to-latex" className={linkClass}>
             MathML to LaTeX
           </Link>
           , or compile a full document in the{" "}
-          <Link href="/tools/latex-preview" className="text-blue-600 hover:text-blue-700 underline underline-offset-2">
+          <Link href="/tools/latex-preview" className={linkClass}>
             online LaTeX preview
           </Link>
           .

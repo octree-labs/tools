@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next'
 import { templates as templateList } from '@/lib/templates'
+import { templateCategorySlugs } from '@/lib/template-categories'
 import { LOCALES, DEFAULT_LOCALE } from '@/lib/i18n/config'
 import { toLanguageTag } from '@/lib/seo'
 import { SYMBOL_PAGES, symbolPagePath } from '@/lib/symbol-pages'
@@ -134,6 +135,11 @@ export default async function sitemap({ id }: { id: number | string }): Promise<
     generateLocalizedUrls(`/templates/${template}`, 'monthly', 0.7)
   )
 
+  // Category landing pages (lib/template-categories), e.g. /templates/resume-cv
+  const templateCategoryUrls = templateCategorySlugs.flatMap(slug =>
+    generateLocalizedUrls(`/templates/${slug}`, 'weekly', 0.8)
+  )
+
   // One page per distinct command (lib/symbol-pages), under its home category
   if (index > 0) {
     const start = (index - 1) * SYMBOL_PAGES_PER_SITEMAP
@@ -161,6 +167,7 @@ export default async function sitemap({ id }: { id: number | string }): Promise<
     ...conferenceDeadlineUrls,
     ...toolUrls,
     ...symbolUrls,
+    ...templateCategoryUrls,
     ...templateUrls,
   ]
 }

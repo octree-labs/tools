@@ -97,9 +97,9 @@ We have demonstrated [conclusion].
     slug: "beamer-presentation",
     previewUrl: "/templates/beamer-presentation.pdf",
     category: "Presentations",
-    seoTitle: "Beamer Template for LaTeX & Overleaf | Free Download",
+    seoTitle: "Beamer Template: Free LaTeX Beamer Presentation Template",
     seoDescription:
-      "Free Beamer presentation template (Madrid theme) that compiles unchanged in Overleaf, Octree or any TeX install. Preview the slides, copy the source, swap themes.",
+      "Free Beamer presentation template (Madrid theme) for LaTeX and Overleaf. Download or edit online, swap any of the 27 Beamer themes and 14 colour themes.",
     code: String.raw`\documentclass{beamer}
 \usetheme{Madrid}
 \usecolortheme{default}
@@ -6094,6 +6094,9 @@ the American Heart Association}
     slug: "neurips-2026",
     previewUrl: "/templates/neurips-2026.pdf",
     category: "Academic",
+    seoTitle: "NeurIPS 2026 LaTeX Template (neurips_2026.sty) | Free",
+    seoDescription:
+      "NeurIPS 2026 LaTeX template that compiles in Overleaf and Octree, with the neurips_2026.sty options, NeurIPS format requirements and the paper checklist.",
     code: String.raw`\documentclass[11pt]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -7229,9 +7232,9 @@ Answer: \reveal{q6}{30-60\% (roughly one-third to one-half)}
     slug: "apa-title-page",
     previewUrl: "/templates/apa-title-page.pdf",
     category: "Academic",
-    seoTitle: "APA Title Page / Cover Page Template (7th Edition) | Free LaTeX",
+    seoTitle: "APA Title Page Generator & Template (7th Edition)",
     seoDescription:
-      "Free APA title page template in LaTeX (APA 7 student format). Works as an APA cover page with title, author, course, instructor and due date fields.",
+      "Free APA 7 title page template in LaTeX: fill in title, author, course, instructor and due date, compile and download the PDF. Student and professional.",
     code: String.raw`% APA 7th Edition Title Page (Student Paper)
 % ------------------------------------------
 % This template uses the apa7 class in STUDENT mode (stu), which produces

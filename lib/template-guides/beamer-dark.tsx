@@ -306,8 +306,13 @@ pdflatex slides.tex      # second pass for TOC and frame totals
         ]}
       />
       <GuideP>
-        The light <GuideLink href="/templates/beamer-presentation">Beamer template</GuideLink>{" "}
-        and this one share the Madrid layout, so you can move frames between them freely.
+        The light{" "}
+        <GuideLink href="/templates/beamer-presentation">
+          standard Beamer presentation template (Madrid theme)
+        </GuideLink>{" "}
+        and this one share the Madrid layout, so you can move frames between them freely;
+        its guide also lists every standard Beamer theme and colour theme if you want a
+        different look.
       </GuideP>
 
       <GuideH2 id="faq">Frequently asked questions</GuideH2>

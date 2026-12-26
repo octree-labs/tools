@@ -76,8 +76,12 @@ export default function LinearAlgebraIntro() {
       <QuickRefTable rows={quickRef} />
       <IntroP>
         Separate columns with <Cmd>{"&"}</Cmd> and rows with <Cmd>{"\\\\"}</Cmd>. For large matrices
-        with dots use <Cmd>{"\\cdots"}</Cmd>, <Cmd>{"\\vdots"}</Cmd> and <Cmd>{"\\ddots"}</Cmd>;
-        Kronecker and tensor products are on the <IntroLink href="/symbols/operators">operators</IntroLink> page
+        with dots use <Cmd>{"\\cdots"}</Cmd>, <Cmd>{"\\vdots"}</Cmd> and <Cmd>{"\\ddots"}</Cmd>. The{" "}
+        <IntroLink href="/symbols/linear-algebra/matrix">matrix in LaTeX</IntroLink> page compares all
+        six amsmath environments (<Cmd>{"matrix"}</Cmd>, <Cmd>{"pmatrix"}</Cmd>, <Cmd>{"bmatrix"}</Cmd>,{" "}
+        <Cmd>{"Bmatrix"}</Cmd>, <Cmd>{"vmatrix"}</Cmd>, <Cmd>{"Vmatrix"}</Cmd>) with step-by-step
+        instructions; the <IntroLink href="/symbols/operators/tensor-product">tensor and Kronecker
+        product</IntroLink> is on the <IntroLink href="/symbols/operators">operators</IntroLink> page
         and index notation on the <IntroLink href="/symbols/tensors">tensor notation</IntroLink> page.
       </IntroP>
 

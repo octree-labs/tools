@@ -30,7 +30,7 @@ const faq: GuideFaqItem[] = [
   {
     question: "What is the NeurIPS 2026 page limit?",
     answer:
-      "The sample abstract in this template mentions nine pages of main content with references and the checklist not counted, which matches recent NeurIPS calls. Page limits can change between years, so confirm the number in the official NeurIPS 2026 call for papers before you submit.",
+      "Nine content pages for the main text, including figures and tables; references, technical appendices and the paper checklist do not count, and accepted papers get one more content page for the camera-ready version (NeurIPS 2026 Main Track Handbook). Page limits can change between years, so confirm the number in the official call before you submit.",
   },
   {
     question: "Should I use \\citep or \\citet?",
@@ -68,6 +68,79 @@ export default function Neurips2026Guide() {
         for the submission PDF, which takes a few minutes because the commands are the
         same. Next year&apos;s version is the{" "}
         <GuideLink href="/templates/neurips-2027">NeurIPS 2027 template</GuideLink>.
+      </GuideP>
+
+      <GuideH2 id="style-file">neurips_2026.sty: the official style file</GuideH2>
+      <GuideP>
+        NeurIPS accepts only papers formatted with its own LaTeX style file,{" "}
+        <GuideCode>neurips_2026.sty</GuideCode>, and no longer offers a Word template. The
+        file is in the paper template zip linked from the{" "}
+        <GuideLink href="https://neurips.cc/Conferences/2026/CallForPapers" external>
+          NeurIPS 2026 Call for Papers
+        </GuideLink>{" "}
+        (the &quot;Formatting Instructions for NeurIPS 2026&quot; archive), together with
+        a sample <GuideCode>.tex</GuideCode> file and the instructions PDF. The same
+        template is also published in Overleaf&apos;s template gallery under NeurIPS 2026,
+        so you can open it there without downloading anything. Put the{" "}
+        <GuideCode>.sty</GuideCode> file next to your <GuideCode>.tex</GuideCode> file and
+        load it in the preamble; the options follow the pattern of the previous years&apos;
+        style files:
+      </GuideP>
+      <GuideTable
+        headers={["Preamble line", "Use"]}
+        rows={[
+          [<GuideCode key="c">{"\\usepackage{neurips_2026}"}</GuideCode>, "Anonymous submission: author block hidden, line numbers on. The default for review."],
+          [<GuideCode key="c">{"\\usepackage[final]{neurips_2026}"}</GuideCode>, "Camera-ready: author names and affiliations shown, line numbers off."],
+          [<GuideCode key="c">{"\\usepackage[preprint]{neurips_2026}"}</GuideCode>, "Non-anonymous preprint for arXiv: authors shown, no 'Submitted to NeurIPS' footer."],
+          [<GuideCode key="c">{"\\usepackage[nonatbib]{neurips_2026}"}</GuideCode>, "Do not load natbib, so you can use biblatex or plain BibTeX citation commands instead."],
+        ]}
+      />
+      <GuideP>
+        Options combine, for example <GuideCode>[final,nonatbib]</GuideCode>. Check the
+        instructions PDF inside the kit for the exact option names, because they can
+        change from year to year. To move this draft into the official file, replace the
+        preamble (everything before <GuideCode>{"\\begin{document}"}</GuideCode>) with the
+        one from the kit&apos;s sample file and keep your body text; the{" "}
+        <GuideCode>\title</GuideCode>, <GuideCode>\author</GuideCode>, abstract and section
+        commands are the same.
+      </GuideP>
+
+      <GuideH2 id="format">NeurIPS format requirements</GuideH2>
+      <GuideP>
+        The NeurIPS 2026 Main Track Handbook states the rules that matter for layout; the
+        style file enforces most of them, and submissions that shrink margins or fonts to
+        fit can be desk rejected.
+      </GuideP>
+      <GuideUl>
+        <li>
+          <strong>Page limit.</strong> The main text is limited to nine content pages,
+          including all figures and tables. References, optional technical appendices and
+          the mandatory paper checklist do not count. Accepted papers get one additional
+          content page for the camera-ready version.
+        </li>
+        <li>
+          <strong>Style file.</strong> You must use that year&apos;s LaTeX style file; any
+          LaTeX engine is fine as long as the PDF obeys the page limit. The maximum file
+          size is 50 MB.
+        </li>
+        <li>
+          <strong>Page layout.</strong> As in recent years, the style sets US letter paper,
+          a single column 5.5 inches wide and 9 inches tall, 10-point Times text, and
+          numbered sections with a bold 12-point title block; do not change these.
+        </li>
+        <li>
+          <strong>Anonymity.</strong> Submissions are double-blind: compile without{" "}
+          <GuideCode>final</GuideCode>, remove acknowledgements and identifying links, and
+          cite your own earlier work in the third person.
+        </li>
+        <li>
+          <strong>Checklist.</strong> The paper checklist is mandatory and goes after the
+          references and appendices; answer every item with a short justification.
+        </li>
+      </GuideUl>
+      <GuideP>
+        Confirm the numbers in the official call before you submit; the Handbook is the
+        source of truth if anything here differs.
       </GuideP>
 
       <GuideH2 id="included">What is included</GuideH2>

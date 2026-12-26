@@ -2,9 +2,13 @@ import { Metadata } from "next";
 import { generateSymbolMetadata } from '@/lib/generate-symbol-metadata';
 
 const defaultMetadata: Metadata = {
-  title: "LaTeX Operators - Circle Plus ⊕, Otimes ⊗, Odot ⊙, Times",
-  description: "LaTeX operator symbols, copy-ready: circle plus \\oplus, \\otimes, \\odot, \\times, \\cdot, \\circ, big operators like \\bigoplus, and \\DeclareMathOperator.",
+  title: "LaTeX Math Operators: XOR ⊕, Tensor Product ⊗, Odot ⊙, Times",
+  description: "LaTeX math operators, copy-ready: XOR \\oplus, tensor product \\otimes, \\odot, \\times, \\cdot, \\circ, big operators like \\bigoplus, and \\DeclareMathOperator.",
   keywords: [
+    "latex math operators",
+    "xor latex",
+    "tensor product latex",
+    "latex mathoperator",
     "latex circle plus",
     "declaremathoperator",
     "math operators symbols",
@@ -29,8 +33,8 @@ const defaultMetadata: Metadata = {
     "symbol copy paste",
   ],
   openGraph: {
-    title: "LaTeX Operators - Circle Plus ⊕, Otimes ⊗, Odot ⊙, Times",
-    description: "Binary and big operators in LaTeX, and how to declare your own.",
+    title: "LaTeX Math Operators: XOR ⊕, Tensor Product ⊗, Odot ⊙, Times",
+    description: "Binary and big operators in LaTeX, XOR and the tensor product, and how to declare your own with \\DeclareMathOperator.",
   },
 };
 

@@ -71,6 +71,64 @@ export default function ApaTitlePageGuide() {
         <GuideCode>biblatex-apa</GuideCode> expect to be present.
       </GuideP>
 
+      <GuideH2 id="generator">Use it as an APA title page generator</GuideH2>
+      <GuideP>
+        If you searched for an APA title page generator, this template does that job,
+        with one honest difference: it is a LaTeX file with a live editor, not a web form.
+        You fill in six commands instead of six text boxes, and the{" "}
+        <GuideCode>apa7</GuideCode> class generates the page with APA 7 spacing, font size
+        and placement. The flow is:
+      </GuideP>
+      <GuideOl>
+        <li>
+          Click <em>Open as Template</em> above. The source opens in Octree with a PDF
+          preview beside it (no download or install).
+        </li>
+        <li>
+          Replace the values of <GuideCode>\title</GuideCode>,{" "}
+          <GuideCode>\author</GuideCode>, <GuideCode>\authorsaffiliations</GuideCode>,{" "}
+          <GuideCode>\course</GuideCode>, <GuideCode>\professor</GuideCode> and{" "}
+          <GuideCode>\duedate</GuideCode> near the top of the file. Keep the braces.
+        </li>
+        <li>
+          Compile. The preview shows the finished APA 7 title page, and the headings below
+          it start your paper.
+        </li>
+        <li>
+          Download the PDF, or keep writing in the same file. The same code works in
+          Overleaf or a local TeX install if you prefer those.
+        </li>
+      </GuideOl>
+      <GuideP>
+        Unlike a form-based generator, the result is editable afterwards and stays attached
+        to your paper, so the title page and the running text share one file, one font and
+        one page-numbering sequence.
+      </GuideP>
+
+      <GuideH2 id="example">APA cover page example: what appears, in order</GuideH2>
+      <GuideP>
+        This is what the compiled student title page looks like, top to bottom, with the
+        template values that produce each line. Everything is double spaced, centred, in
+        the body font, with one-inch margins.
+      </GuideP>
+      <GuideTable
+        headers={["Position", "Element", "Comes from"]}
+        rows={[
+          ["Top right corner", "Page number (1)", "Automatic"],
+          ["3–4 double-spaced lines from the top", "Paper title, bold, title case", <GuideCode key="c">\title</GuideCode>],
+          ["One blank double-spaced line", "", ""],
+          ["Next line", "Author name (First Middle Last)", <GuideCode key="c">\author</GuideCode>],
+          ["Next line", "Department, University", <GuideCode key="c">\authorsaffiliations</GuideCode>],
+          ["Next line", "Course number and name", <GuideCode key="c">\course</GuideCode>],
+          ["Next line", "Instructor name", <GuideCode key="c">\professor</GuideCode>],
+          ["Next line", "Assignment due date", <GuideCode key="c">\duedate</GuideCode>],
+        ]}
+      />
+      <GuideP>
+        A professional title page swaps the last three lines for an author note and adds a
+        running head; the table in the next section shows the two side by side.
+      </GuideP>
+
       <GuideH2 id="apa-rules">APA 7 title page (cover page) rules: student vs professional</GuideH2>
       <GuideP>
         APA calls this page the title page; many course guides call it the APA cover
