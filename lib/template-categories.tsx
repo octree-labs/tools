@@ -219,7 +219,7 @@ export const TEMPLATE_CATEGORY_PAGES: TemplateCategoryPage[] = [
       {
         question: "Can I use these for homework?",
         answer:
-          "Yes. The Math Problem Set template has numbered problems each followed by a solution block, and Math Exercises lists numbered exercises to hand out. The Homework and Assignment templates under Education add a course header and due date.",
+          "Yes. The Math Problem Set template lists numbered problems with sub-parts and a bonus problem (no answer blocks, so it prints as a clean hand-out), and Math Exercises lists numbered exercises. For write-ups with answers, use the Homework template under Education, which puts a Solution label under each problem. The Homework and Assignment templates under Education add a course header and due date.",
       },
       {
         question: "Do the math templates work in Overleaf?",
@@ -367,8 +367,8 @@ export const TEMPLATE_CATEGORY_PAGES: TemplateCategoryPage[] = [
       <>
         Templates for students and teachers. The{" "}
         <GuideLink href="/templates/homework">LaTeX homework template</GuideLink> has a course
-        header with name, course and due date, numbered problems and <code>amsthm</code>{" "}
-        solution environments; the{" "}
+        header with name, course and due date and a numbered Problem section with a{" "}
+        <code>\textbf{"{"}Solution:{"}"}</code> label under each one; the{" "}
         <GuideLink href="/templates/assignment">LaTeX assignment template</GuideLink> is a
         lighter version for written assignments; and the{" "}
         <GuideLink href="/templates/worksheet">worksheet</GuideLink> lays out practice
@@ -388,7 +388,7 @@ export const TEMPLATE_CATEGORY_PAGES: TemplateCategoryPage[] = [
       {
         question: "Which LaTeX homework template should I use?",
         answer:
-          "Use the Homework Template for math, physics or computer science problem sets: it numbers problems, provides solution environments and prints your name, course and due date in the header. Use the Assignment template for essays and written responses that need only a title block and sections.",
+          "Use the Homework Template for math, physics or computer science problem sets: it numbers problems, puts a bold Solution: label under each one and prints your name, course and due date in the header. Use the Assignment template for essays and written responses that need only a title block and sections.",
       },
       {
         question: "Do the homework and assignment templates work in Overleaf?",
@@ -398,7 +398,7 @@ export const TEMPLATE_CATEGORY_PAGES: TemplateCategoryPage[] = [
       {
         question: "How do I add a new problem?",
         answer:
-          "Copy an existing \\section*{Problem 1} block and change the number. In the Homework template, solutions go in the solution environment below each problem, so they are easy to remove when printing a blank version.",
+          "Copy an existing \\section*{Problem 1} block and change the number. In the Homework template, each problem is followed by a \\textbf{Solution:} label and your answer, so a blank version is just the file with the text after each label deleted.",
       },
     ],
   },
