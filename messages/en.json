@@ -499,7 +499,7 @@
       "description": "IEEE-style research paper template"
     },
     "beamer-presentation": {
-      "title": "Beamer Presentation",
+      "title": "Beamer Presentation Template",
       "description": "Academic presentation slides"
     },
     "academic-cv": {
@@ -723,7 +723,7 @@
       "description": "Monthly and yearly calendar template"
     },
     "neurips-2026": {
-      "title": "NeurIPS 2026",
+      "title": "NeurIPS 2026 LaTeX Template",
       "description": "NeurIPS 2026 conference paper template with 9-page limit and paper checklist"
     },
     "icml-2026": {
