@@ -135,8 +135,8 @@
   },
   "toolsSpecific": {
     "mathToLatex": {
-      "title": "Math to LaTeX",
-      "subtitle": "Convert typed math into clean LaTeX.",
+      "title": "Math to LaTeX Converter",
+      "subtitle": "Upload a photo, scan or screenshot of handwritten or printed math and get clean LaTeX",
       "inputLabel": "Math input",
       "inputPlaceholder": "e.g. integral from 0 to 1 of x^2 dx",
       "convert": "Convert",
@@ -326,7 +326,7 @@
     },
     "latexWordCounter": {
       "title": "LaTeX Word Counter",
-      "subtitle": "Accurate TeXcount word count for LaTeX documents, excluding commands and math",
+      "subtitle": "Accurate texcount word count for .tex files and Overleaf projects, excluding commands and math",
       "inputLabel": "LaTeX Document",
       "inputHint": "Paste or type your LaTeX code",
       "resultsLabel": "Word Count",
@@ -343,14 +343,14 @@
       "failedToCount": "Failed to count words"
     },
     "tableToLatex": {
-      "title": "CSV to LaTeX Converter",
-      "subtitle": "Upload a .csv file and instantly get clean LaTeX table code.",
+      "title": "Excel & CSV to LaTeX Table Converter",
+      "subtitle": "Export your Excel or Google Sheets table as .csv, upload it and get clean LaTeX table code.",
       "inputLabel": "Upload CSV File",
       "outputLabel": "LaTeX Table Output"
     },
     "equationToLatex": {
       "title": "Equation to LaTeX Converter",
-      "subtitle": "Convert any math equation to LaTeX: type it, paste a screenshot, or upload a photo of a handwritten equation",
+      "subtitle": "Type, paste or describe any equation and get clean LaTeX code; images work too",
       "inputLabel": "Equation Description or Image",
       "inputHint": "Describe your equation in plain text or upload an image",
       "placeholder": "Example: quadratic formula, integral of x squared from 0 to 1, sum of n from 1 to infinity of 1 over n squared...",
@@ -1146,8 +1146,8 @@
         "keywords": "image to LaTeX, photo to LaTeX, picture to LaTeX, handwritten math to LaTeX, scan math to LaTeX, OCR LaTeX, math image converter, screenshot to LaTeX, math OCR, equation OCR, formula to LaTeX, math photo converter, handwriting to LaTeX, scan equation"
       },
       "mathToLatex": {
-        "title": "Math to LaTeX Converter - Free Online Tool",
-        "description": "Convert mathematical expressions to LaTeX code. Type or paste math and get clean LaTeX output.",
+        "title": "Math to LaTeX Converter: Handwritten & Image Equations",
+        "description": "Convert handwritten math to LaTeX. Upload a photo, scan or screenshot of an equation and get clean LaTeX with a compiled PDF preview. Free, no account.",
         "keywords": "math to LaTeX, convert math to LaTeX, math expression to LaTeX, formula to LaTeX, math converter, equation converter, math notation LaTeX, mathematical expression converter"
       },
       "equationToLatex": {
@@ -1181,8 +1181,8 @@
         "keywords": "PDF to LaTeX, convert PDF to LaTeX, extract LaTeX from PDF, PDF math converter, PDF equation extractor, PDF to TeX, OCR PDF to LaTeX, PDF formula extractor, scan PDF to LaTeX"
       },
       "tableToLatex": {
-        "title": "Table to LaTeX Converter - Excel to LaTeX",
-        "description": "Convert tables from Excel, Google Sheets, or CSV to LaTeX format. Free table generator.",
+        "title": "Excel to LaTeX Table Converter (CSV, Excel, Google Sheets)",
+        "description": "Convert Excel, Google Sheets or CSV tables to LaTeX. Export the sheet as CSV, upload it and get a booktabs tabular with a PDF preview. Free, no sign-up.",
         "keywords": "table to LaTeX, Excel to LaTeX, CSV to LaTeX, spreadsheet to LaTeX, LaTeX table generator, tabular LaTeX, LaTeX table maker, Google Sheets to LaTeX, copy paste table LaTeX, LaTeX tabular generator"
       },
       "markdownToLatex": {
@@ -1226,8 +1226,8 @@
         "keywords": "Mermaid to LaTeX, Mermaid to TikZ, convert Mermaid diagram, flowchart to LaTeX, sequence diagram to LaTeX, Mermaid LaTeX, diagram to TikZ"
       },
       "latexWordCounter": {
-        "title": "LaTeX Word Counter - Free Online Tool",
-        "description": "Count words in LaTeX documents excluding commands and comments. Accurate academic word count.",
+        "title": "LaTeX Word Count: Free Word Counter for .tex & Overleaf",
+        "description": "Free LaTeX word count online. Paste .tex source from your editor or Overleaf project to count words with texcount, excluding commands, math and comments.",
         "keywords": "LaTeX word counter, count words LaTeX, TeX word count, LaTeX character count, academic word counter, thesis word count, paper word count LaTeX, LaTeX text counter"
       },
       "aiLatexGenerator": {

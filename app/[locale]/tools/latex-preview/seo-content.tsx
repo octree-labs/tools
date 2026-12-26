@@ -125,7 +125,9 @@ export default function LatexPreviewSeoContent({ locale }: { locale?: string }) 
           Look up commands in the{" "}
           <IntroLink href="/symbols">LaTeX symbol reference</IntroLink>, start from ready-made{" "}
           <IntroLink href="/templates">LaTeX templates</IntroLink>, convert a paper with{" "}
-          <IntroLink href="/tools/pdf-to-latex">PDF to LaTeX</IntroLink>, check document length in
+          <IntroLink href="/tools/pdf-to-latex">PDF to LaTeX</IntroLink>, turn a typed or
+          pasted formula into code with the{" "}
+          <IntroLink href="/tools/equation-to-latex">equation to LaTeX converter</IntroLink>, check document length in
           the <IntroLink href="/tools/latex-word-counter">LaTeX word counter</IntroLink>, or
           generate a draft with the{" "}
           <IntroLink href="/tools/ai-latex-generator">AI LaTeX generator</IntroLink>.

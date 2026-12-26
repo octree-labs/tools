@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { generateToolMetadata } from '@/lib/generate-tool-metadata';
 
 const defaultMetadata: Metadata = {
-  title: "Handwritten Math to LaTeX Converter - Free Equation to LaTeX",
-  description: "Free AI-powered tool to convert handwritten math equations and formulas to LaTeX. Upload an image of your equation and get clean LaTeX with a PDF preview.",
+  title: "Math to LaTeX Converter: Handwritten & Image Equations",
+  description: "Convert handwritten math to LaTeX. Upload a photo, scan or screenshot of an equation and get clean LaTeX with a compiled PDF preview. Free, no account.",
   keywords: [
     "convert handwritten math to LaTeX",
     "math into latex",
@@ -35,8 +35,8 @@ const defaultMetadata: Metadata = {
     canonical: '/tools/math-to-latex',
   },
   openGraph: {
-    title: "Convert Handwritten Math to LaTeX - Free Online Converter",
-    description: "AI-powered converter for handwritten math equations and formulas to LaTeX code with instant preview",
+    title: "Math to LaTeX Converter: Handwritten & Image Equations",
+    description: "Convert handwritten math to LaTeX. Upload a photo, scan or screenshot of an equation and get clean LaTeX with a compiled PDF preview. Free, no account.",
     url: 'https://tools.useoctree.com/tools/math-to-latex',
     siteName: 'Octree LaTeX Tools',
     locale: 'en_US',
@@ -44,8 +44,8 @@ const defaultMetadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Convert Handwritten Math to LaTeX - Free Online Converter",
-    description: "AI-powered converter for handwritten math equations and formulas to LaTeX code with instant preview",
+    title: "Math to LaTeX Converter: Handwritten & Image Equations",
+    description: "Convert handwritten math to LaTeX. Upload a photo, scan or screenshot of an equation and get clean LaTeX with a compiled PDF preview. Free, no account.",
   },
 };
 

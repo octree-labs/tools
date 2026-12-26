@@ -92,7 +92,11 @@ export default function LatexConverterSeoContent({ locale }: { locale?: string }
           <IntroLink href="https://www.useoctree.com/learn/latex" external>
             introduction to LaTeX
           </IntroLink>
-          , edit a document in the{" "}
+          , convert a typed formula with the{" "}
+          <IntroLink href="/tools/equation-to-latex">equation to LaTeX converter</IntroLink> or a
+          photo of handwritten math with the{" "}
+          <IntroLink href="/tools/math-to-latex">math to LaTeX converter</IntroLink>, edit a
+          document in the{" "}
           <IntroLink href="/tools/latex-preview">online LaTeX editor</IntroLink>, or browse the{" "}
           <IntroLink href="/">full list of LaTeX tools</IntroLink>.
         </>

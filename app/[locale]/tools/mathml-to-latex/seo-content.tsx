@@ -64,6 +64,16 @@ const faq: FaqJsonLdItem[] = [
       "Yes. Paste several math elements one after another and they are converted into one document. Each conversion returns up to about 1,500 tokens of LaTeX, so split very long files.",
   },
   {
+    question: "Can I convert LaTeX to MathML?",
+    answer:
+      "Not on this page: the converter is one-way, from MathML to LaTeX. To go the other way, run Pandoc locally (pandoc -f latex -t html --mathml) or paste the LaTeX into a MathJax or KaTeX page and copy the MathML they render. Octree does not currently offer a LaTeX to MathML tool.",
+  },
+  {
+    question: "Is there a MathML editor?",
+    answer:
+      "The input box is a code editor with XML highlighting, so you can paste MathML, correct a tag and convert again until the preview matches. It does not render MathML visually or let you build equations by clicking; the rendered check is the compiled LaTeX in the Preview tab.",
+  },
+  {
     question: "Is the MathML to LaTeX converter free?",
     answer:
       "Yes, it is free and needs no account. The conversion uses OpenAI gpt-5.4-nano, and the preview compiles with a full TeX Live distribution, so you can confirm the equation before using it.",
