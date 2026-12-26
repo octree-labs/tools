@@ -21,6 +21,7 @@ import {
   templateCategories,
   type TemplateCategory,
 } from "@/lib/templates";
+import { TEMPLATE_CATEGORY_PAGES, templateCategoryPath } from "@/lib/template-categories";
 import { openInOctree } from "@/lib/open-in-octree";
 import { templateFiles } from "@/lib/template-files";
 import { RedditIcon } from "@/components/icons/reddit";
@@ -224,6 +225,19 @@ export default function TemplatesPage() {
                 />
               </div>
             </div>
+
+            {/* Indexable category landing pages (lib/template-categories). */}
+            <nav aria-label="Template categories" className="mt-6 flex flex-wrap justify-center gap-2">
+              {TEMPLATE_CATEGORY_PAGES.map((page) => (
+                <Link
+                  key={page.slug}
+                  href={templateCategoryPath(page)}
+                  className="inline-block px-3 py-1.5 text-xs sm:text-sm rounded-full border border-gray-200 bg-white text-gray-700 hover:border-gray-300 hover:bg-gray-50 transition-colors"
+                >
+                  {page.h1}
+                </Link>
+              ))}
+            </nav>
           </div>
         </div>
 

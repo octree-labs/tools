@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { templates } from '@/lib/templates';
+import { getTemplateCategoryPage, templateCategorySlugs } from '@/lib/template-categories';
 import { serializeJsonLd, templateJsonLdName } from '@/lib/json-ld';
 import { generateAlternates, withDefaultOgImage } from '@/lib/seo';
 
@@ -69,9 +70,11 @@ const localeToOgLocale: Record<string, string> = {
 
 // Generate static params for all template pages at build time
 export function generateStaticParams() {
-  return templates.map((template) => ({
-    slug: template.slug,
-  }));
+  return [
+    ...templates.map((template) => ({ slug: template.slug })),
+    // Category landing pages share this route (lib/template-categories).
+    ...templateCategorySlugs.map((slug) => ({ slug })),
+  ];
 }
 
 async function generateMetadataBase({
@@ -80,6 +83,23 @@ async function generateMetadataBase({
   params: Promise<{ slug: string; locale: string }>;
 }): Promise<Metadata> {
   const { slug, locale } = await params;
+  const categoryPage = getTemplateCategoryPage(slug);
+  if (categoryPage) {
+    const url = `https://tools.useoctree.com${locale === 'en' ? '' : `/${locale}`}/templates/${slug}`;
+    return {
+      title: categoryPage.title,
+      description: categoryPage.description,
+      alternates: generateAlternates(`/templates/${slug}`, locale),
+      openGraph: {
+        title: categoryPage.title,
+        description: categoryPage.description,
+        type: 'website',
+        url,
+        locale: localeToOgLocale[locale] || 'en_US',
+      },
+      twitter: { card: 'summary_large_image', title: categoryPage.title, description: categoryPage.description },
+    };
+  }
   const template = templates.find((t) => t.slug === slug);
 
   if (!template) notFound();
@@ -977,6 +997,8 @@ export default async function TemplateLayout({
   params: Promise<{ slug: string; locale: string }>;
 }) {
   const { slug, locale } = await params;
+  // Category landing pages emit their own JSON-LD (components/templates).
+  if (getTemplateCategoryPage(slug)) return <>{children}</>;
   const template = templates.find((t) => t.slug === slug);
 
   if (!template) notFound();

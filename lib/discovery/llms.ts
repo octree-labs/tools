@@ -7,6 +7,7 @@
 import { LOCALES } from "@/lib/i18n/config";
 import { SYMBOL_CATEGORIES, SYMBOL_PAGES } from "@/lib/symbol-pages";
 import { templates } from "@/lib/templates";
+import { TEMPLATE_CATEGORY_PAGES, templatesInCategory } from "@/lib/template-categories";
 import { TOOL_SUMMARIES } from "@/lib/discovery/tools";
 
 const TOOLS = "https://tools.useoctree.com";
@@ -42,6 +43,9 @@ const crossSite = [
 
 const resources = [
   link("Templates", `${TOOLS}/templates`, `Browse all ${templates.length} LaTeX document templates.`),
+  ...TEMPLATE_CATEGORY_PAGES.map((page) =>
+    link(page.h1, `${TOOLS}/templates/${page.slug}`, `${templatesInCategory(page.category).length} ${page.category} templates.`),
+  ),
   link("Symbols", `${TOOLS}/symbols`, `LaTeX commands for ${SYMBOL_PAGES.length} symbols in ${SYMBOL_CATEGORIES.length} categories.`),
   link("Conference deadlines", `${TOOLS}/conference-deadlines`, "Conference deadline listings; verify dates with the organizer."),
   link("Learn LaTeX", `${WWW}/learn`, "Code-based LaTeX guides on www.useoctree.com."),

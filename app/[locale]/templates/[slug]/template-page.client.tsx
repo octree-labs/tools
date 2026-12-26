@@ -1,6 +1,6 @@
 "use client";
 
-import { use, useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { ArrowLeft, Code, FileText, Sparkles } from "lucide-react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
@@ -50,11 +50,8 @@ function getTags(title: string, category: string) {
   return tags;
 }
 
-export default function TemplatePage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+/** The template detail page (client: PDF preview, source toggle, Open in Octree). */
+export default function TemplateDetailPage({ slug }: { slug: string }) {
   const t = useTranslations('templates');
   const locale = useLocale();
   const tTemplatesList = useTranslations('templatesList');
@@ -63,7 +60,6 @@ export default function TemplatePage({
   
   const [mounted, setMounted] = useState(false);
   const [showSource, setShowSource] = useState(false);
-  const { slug } = use(params);
   const template = templates.find((t) => t.slug === slug);
 
   useEffect(() => setMounted(true), []);
