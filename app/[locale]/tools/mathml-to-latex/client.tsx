@@ -195,26 +195,26 @@ export default function MathMLToLatex() {
 
   return (
     <div className={cn("min-h-screen bg-gray-50", dmSans.className)}>
-      <div className="mx-auto max-w-7xl px-6 py-12">
+      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:py-12">
         {/* testing purposes only */}
         {/* <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4">
           <LanguageSwitcher currentLocale={locale} />
         </div> */}
-        <div className="mb-12">
-          <div className="relative flex items-start justify-center mb-3">
-            <Link href="/" className="absolute left-0 inline-flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors">
+        <div className="mb-6 lg:mb-12">
+          <div className="relative flex flex-col items-start justify-center gap-4 mb-3 lg:flex-row">
+            <Link href="/" className="lg:absolute left-0 inline-flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors">
               <ArrowLeft className="h-5 w-5" />
               <span className="text-sm font-medium">{tCommon('backToTools')}</span>
             </Link>
-            <h1 className="text-4xl font-light text-gray-900">{t('title')}</h1>
+            <h1 className="self-center text-center text-2xl sm:text-4xl font-light text-gray-900">{t('title')}</h1>
           </div>
-          <p className="text-lg text-gray-600 text-center">{t('subtitle')}</p>
+          <p className="text-base sm:text-lg text-gray-600 text-center">{t('subtitle')}</p>
         </div>
 
-        <div className="grid grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Input Section */}
           <div className="flex flex-col">
-            <div className="h-[72px] mb-6 flex flex-col justify-start">
+            <div className="mb-4 lg:mb-6 lg:h-[72px] flex flex-col justify-start">
               <div className="mb-2 flex items-center gap-3">
                 <span className="inline-flex items-center rounded-md bg-orange-50 px-3 py-1.5 text-sm font-medium text-orange-900 border border-orange-200">
                   {tTools('input')}
@@ -226,7 +226,7 @@ export default function MathMLToLatex() {
               </p>
             </div>
 
-            <div className="bg-white border border-gray-200 rounded-xl h-[520px] w-full flex flex-col overflow-hidden">
+            <div className="bg-white border border-gray-200 rounded-xl h-64 sm:h-[520px] w-full flex flex-col overflow-hidden">
               <div className="flex-1 overflow-hidden">
                 <Editor
                   height="100%"
@@ -264,8 +264,8 @@ export default function MathMLToLatex() {
           </div>
 
           {/* Output Section */}
-          <div className="flex flex-col">
-            <div className="h-[72px] mb-6 flex flex-col justify-start">
+          <div className="flex flex-col max-sm:[&>[data-cta-placement]]:flex-col">
+            <div className="mb-4 lg:mb-6 lg:h-[72px] flex flex-col justify-start">
               <div className="mb-2 flex items-center gap-3">
                 <span className="inline-flex items-center rounded-md bg-green-50 px-3 py-1.5 text-sm font-medium text-green-900 border border-green-200">
                   {tTools('output')}
@@ -277,9 +277,9 @@ export default function MathMLToLatex() {
               </p>
             </div>
 
-            <div className="bg-white border border-gray-200 rounded-xl h-[520px] w-full flex flex-col overflow-hidden">
+            <div className="bg-white border border-gray-200 rounded-xl h-80 sm:h-[520px] w-full flex flex-col overflow-hidden">
               <div className="border-b border-gray-200 flex-shrink-0">
-                <div className="flex gap-1 px-6 pt-4">
+                <div className="flex flex-wrap gap-1 px-2 pt-2 sm:px-6 sm:pt-4">
                   <button
                     onClick={() => setActiveTab('code')}
                     className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium border-b-2 transition-colors ${
@@ -318,7 +318,7 @@ export default function MathMLToLatex() {
                 </div>
               </div>
 
-              <div className="p-6 flex-1 flex flex-col overflow-hidden">
+              <div className="p-2 sm:p-6 flex-1 flex flex-col overflow-hidden">
                 {!latexCode && isProcessing ? (
                   <div className="flex items-center justify-center flex-1">
                     <div className="text-center">

@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import { generateToolMetadata } from '@/lib/generate-tool-metadata';
 
+const title = "MathML to LaTeX Converter: Copy Equations from the Web";
+const description =
+  "Copy an equation from a web page or paste MathML from Word or MathType. Find the original TeX, convert MathML to LaTeX and check the result in a PDF preview.";
+
 const defaultMetadata: Metadata = {
-  title: "MathML to LaTeX Converter Online: Free & Instant",
-  description: "Paste MathML, get clean LaTeX in one click. Convert Word equations, MathType and Office Math to LaTeX instantly. Free online tool with live preview.",
+  title,
+  description,
   keywords: [
     "mathml to latex",
     "mathml latex",
@@ -28,8 +32,8 @@ const defaultMetadata: Metadata = {
     canonical: '/tools/mathml-to-latex',
   },
   openGraph: {
-    title: "MathML to LaTeX Converter Online: Free & Instant",
-    description: "Paste MathML, get perfect LaTeX in one click. Convert Word equations & MathType to LaTeX instantly.",
+    title,
+    description,
     url: 'https://tools.useoctree.com/tools/mathml-to-latex',
     siteName: 'Octree LaTeX Tools',
     locale: 'en_US',
@@ -37,8 +41,8 @@ const defaultMetadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "MathML to LaTeX Converter Online: Free & Instant",
-    description: "Paste MathML, get perfect LaTeX in one click. Convert Word equations & MathType to LaTeX instantly.",
+    title,
+    description,
   },
 };
 

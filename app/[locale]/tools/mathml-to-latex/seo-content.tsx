@@ -1,6 +1,150 @@
+import KatexPreview from "@/components/KatexPreview";
 import { Cmd, IntroLink } from "@/lib/symbol-intros/ui";
+import { GuidePre, GuideTable } from "@/lib/template-guides/ui";
 import type { FaqJsonLdItem } from "@/lib/json-ld";
 import { LocalizedToolSeoContent } from "@/lib/tool-seo";
+
+const inequality = String.raw`\frac{1}{x+1} < 1`;
+
+function WebEquationGuide() {
+  return (
+    <section id="copy-web-equation" className="scroll-mt-8">
+      <h3 className="text-xl font-semibold text-gray-900 mb-3">
+        How do I copy an equation from a website to LaTeX?
+      </h3>
+      <p className="mb-4">
+        Right-click the equation. If the page offers the original TeX, paste it into your
+        document in math mode. If it offers MathML instead, copy the whole <Cmd>{"<math>"}</Cmd> element,
+        replace the example in <strong>MathML Code</strong> above and click{" "}
+        <strong>Convert to LaTeX</strong>.
+      </p>
+      <GuideTable
+        headers={["What you see", "What to copy"]}
+        rows={[
+          [
+            <IntroLink key="mathjax" href="https://docs.mathjax.org/en/stable/options/menu.html" external>
+              MathJax menu
+            </IntroLink>,
+            <>
+              Under <strong>Show Math As</strong>, use <strong>Original Form</strong> if it
+              shows TeX. Otherwise copy <strong>MathML Code</strong>.
+            </>,
+          ],
+          [
+            "Browser menu",
+            <>
+              In desktop Chrome, choose{" "}
+              <IntroLink href="https://developer.chrome.com/docs/devtools/dom" external>
+                Inspect
+              </IntroLink>
+              . In Elements, look for embedded TeX first. If there’s none, right-click{" "}
+              <Cmd>{"<math>"}</Cmd> and choose <strong>Copy → Copy outerHTML</strong>.
+            </>,
+          ],
+          [
+            "Plain text",
+            <>
+              Paste text like <Cmd>1/(x+1)</Cmd> into the{" "}
+              <IntroLink href="/tools/equation-to-latex">typed equation converter</IntroLink>.
+            </>,
+          ],
+          [
+            "Image only",
+            <>
+              Crop a screenshot to the equation and use the{" "}
+              <IntroLink href="/tools/math-to-latex">math image converter</IntroLink>.
+            </>,
+          ],
+        ]}
+      />
+
+      <h3 className="text-xl font-semibold text-gray-900 mb-3">
+        Where does KaTeX keep the original equation?
+      </h3>
+      <p className="mb-4">
+        Right-click the fraction below and choose <strong>Inspect</strong>. If Chrome selects
+        a <Cmd>{"<span>"}</Cmd>, you’re looking at the visible part of the formula. By default,{" "}
+        <IntroLink href="https://katex.org/docs/options" external>KaTeX</IntroLink> creates
+        both HTML and a MathML copy for accessibility.
+      </p>
+      <figure className="rounded-lg border border-gray-200 bg-white mb-4">
+        <KatexPreview latex={inequality} className="text-xl py-2" />
+        <figcaption className="border-t border-gray-200 px-4 py-3 text-center text-sm">
+          TeX inside the annotation: <Cmd>{inequality}</Cmd>
+        </figcaption>
+      </figure>
+      <p className="mb-4">
+        Move up to the enclosing <Cmd>span.katex</Cmd>. Expand <Cmd>katex-mathml</Cmd> instead
+        of <Cmd>katex-html</Cmd>, then open <Cmd>{"<math>"}</Cmd> and <Cmd>{"<semantics>"}</Cmd>.
+        Find the{" "}
+        <IntroLink href="https://developer.mozilla.org/en-US/docs/Web/MathML/Reference/Element/annotation" external>
+          annotation
+        </IntroLink>{" "}
+        marked <Cmd>application/x-tex</Cmd>. Copy just the text between its tags, not the
+        surrounding spans.
+      </p>
+
+      <h3 className="text-xl font-semibold text-gray-900 mt-8 mb-3">
+        How do I check a conversion without the original TeX?
+      </h3>
+      <p className="mb-4">
+        Here’s the same inequality as MathML without an annotation. Paste this block into the
+        converter, including the opening and closing tags.
+      </p>
+      <GuidePre>{`<math>
+  <mfrac>
+    <mn>1</mn>
+    <mrow>
+      <mi>x</mi>
+      <mo>+</mo><mn>1</mn>
+    </mrow>
+  </mfrac>
+  <mo>&lt;</mo><mn>1</mn>
+</math>`}</GuidePre>
+      <p className="mb-4">
+        Keep <Cmd>{"&lt;"}</Cmd> in the markup. This{" "}
+        <IntroLink href="https://developer.mozilla.org/en-US/docs/Glossary/Character_reference" external>
+          character reference
+        </IntroLink>{" "}
+        stands for <Cmd>{"<"}</Cmd>. In the <strong>Code</strong> tab, look for math equivalent to{" "}
+        <Cmd>{inequality}</Cmd>, not the literal text <Cmd>{"&lt;"}</Cmd>.
+      </p>
+      <p className="mb-4">
+        In <strong>Preview</strong>, check that <Cmd>x + 1</Cmd> sits entirely under the bar.
+        The second child of{" "}
+        <IntroLink href="https://developer.mozilla.org/en-US/docs/Web/MathML/Reference/Element/mfrac" external>
+          <Cmd>{"<mfrac>"}</Cmd>
+        </IntroLink>{" "}
+        is the denominator. Here that’s the whole <Cmd>{"<mrow>"}</Cmd>, so both terms belong
+        in the second pair of braces in the{" "}
+        <IntroLink href="/symbols/math/fraction">LaTeX fraction</IntroLink>.
+      </p>
+      <p className="mb-4">
+        <strong>Quick check:</strong> set <Cmd>x = 1</Cmd>. The left side should be ½. A misplaced
+        brace in <Cmd>{String.raw`\frac{1}{x}+1`}</Cmd> still lets the document compile, but the
+        left side becomes 2 and the inequality is false.
+      </p>
+      <p>
+        Choose <strong>Export → Export as LaTeX</strong> for <Cmd>document.tex</Cmd>. For a PDF,
+        open <strong>Preview</strong> first, wait for compilation, then choose{" "}
+        <strong>Export → Export as PDF</strong>.
+      </p>
+    </section>
+  );
+}
+
+const webEquationFaq: FaqJsonLdItem[] = [
+  {
+    question: "Can I paste a web page URL instead of MathML?",
+    answer:
+      "No. The converter reads what you paste into MathML Code. It does not open a URL to find equations.",
+  },
+  {
+    question: "Why does the same equation appear twice when I copy it?",
+    answer:
+      "You may have copied both the visible formula and its accessibility markup. Use the TeX annotation alone or copy one math element.",
+  },
+];
 
 const steps = [
   {
@@ -80,46 +224,64 @@ const faq: FaqJsonLdItem[] = [
   },
 ];
 
-export default function MathmlToLatexSeoContent({ locale }: { locale?: string }) {
+export default function MathmlToLatexSeoContent({ locale = "en" }: { locale?: string }) {
+  const showWebGuide = locale === "en";
   return (
     <LocalizedToolSeoContent
       slug="mathml-to-latex"
       locale={locale}
       heading="MathML to LaTeX"
       intro={
-        <>
+        showWebGuide ? (
           <p>
-            This MathML to LaTeX converter turns MathML markup into LaTeX math you can paste into
-            a paper. Paste a <Cmd>{"<math>"}</Cmd> element and an AI model (OpenAI gpt-5.4-nano)
-            rewrites the tree as amsmath code: <Cmd>{"<mfrac>"}</Cmd> becomes <Cmd>\frac</Cmd>,{" "}
-            <Cmd>{"<msqrt>"}</Cmd> becomes <Cmd>\sqrt</Cmd>, <Cmd>{"<msup>"}</Cmd> and{" "}
-            <Cmd>{"<msub>"}</Cmd> become superscripts and subscripts, and <Cmd>{"<mtable>"}</Cmd>{" "}
-            becomes a matrix or aligned block. Greek letters and operators given as Unicode
-            characters usually come back as their LaTeX commands.
+            Paste a complete <Cmd>{"<math>"}</Cmd> element to convert MathML into a LaTeX
+            document. The converter uses AI, so check the result against the original in{" "}
+            <strong>Preview</strong>. If you’re{" "}
+            <IntroLink href="#copy-web-equation">copying an equation from a website</IntroLink>,
+            look for the original TeX first. You may not need to convert it at all.
           </p>
-          <p>
-            The output is a complete LaTeX document, and the Preview tab compiles it with a full
-            TeX Live distribution on the Octree compile service so you can check every symbol.
-            The editor highlights the XML, so it doubles as a simple online MathML editor. Each
-            conversion returns up to about 1,500 tokens of LaTeX, plenty for a few equations. It
-            is free and needs no account.
-          </p>
-        </>
+        ) : (
+          <>
+            <p>
+              This MathML to LaTeX converter turns MathML markup into LaTeX math you can paste into
+              a paper. Paste a <Cmd>{"<math>"}</Cmd> element and an AI model (OpenAI gpt-5.4-nano)
+              rewrites the tree as amsmath code: <Cmd>{"<mfrac>"}</Cmd> becomes <Cmd>\frac</Cmd>,{" "}
+              <Cmd>{"<msqrt>"}</Cmd> becomes <Cmd>\sqrt</Cmd>, <Cmd>{"<msup>"}</Cmd> and{" "}
+              <Cmd>{"<msub>"}</Cmd> become superscripts and subscripts, and <Cmd>{"<mtable>"}</Cmd>{" "}
+              becomes a matrix or aligned block. Greek letters and operators given as Unicode
+              characters usually come back as their LaTeX commands.
+            </p>
+            <p>
+              The output is a complete LaTeX document, and the Preview tab compiles it with a full
+              TeX Live distribution on the Octree compile service so you can check every symbol.
+              The editor highlights the XML, so it doubles as a simple online MathML editor. Each
+              conversion returns up to about 1,500 tokens of LaTeX, plenty for a few equations. It
+              is free and needs no account.
+            </p>
+          </>
+        )
       }
       stepsHeading="How to convert MathML to LaTeX"
       steps={steps}
+      extraSection={showWebGuide ? <WebEquationGuide /> : undefined}
       tipsHeading="Tips for MathML conversion"
       tips={tips}
       faqHeading="MathML to LaTeX FAQ"
-      faq={faq}
+      faq={showWebGuide ? [...webEquationFaq, ...faq] : faq}
       related={
         <>
           Write equations by hand with the{" "}
           <IntroLink href="https://www.useoctree.com/learn/mathematical-expressions" external>
             LaTeX math guide
           </IntroLink>
-          , convert a picture of an equation with{" "}
-          <IntroLink href="/tools/math-to-latex">math to LaTeX</IntroLink>, or see all{" "}
+          , {showWebGuide ? (
+            <IntroLink href="/tools/latex-preview">edit the converted LaTeX</IntroLink>
+          ) : (
+            <>
+              convert a picture of an equation with{" "}
+              <IntroLink href="/tools/math-to-latex">math to LaTeX</IntroLink>
+            </>
+          )}, or see all{" "}
           <IntroLink href="/tools/latex-converter">LaTeX converters</IntroLink>.
         </>
       }
